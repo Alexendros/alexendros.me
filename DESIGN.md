@@ -1,365 +1,273 @@
----
-version: "1.0"
-name: "Alexendros.me Design System"
-description: >
-  Design system propio para alexendros.me. Atmósfera violeta profunda con
-  acento de latón mate. Dark-first, oklch exclusivo, tokens CSS custom properties
-  con namespace --ax-*. Light mode activo: papel cálido + texto violeta.
+# Perfil del design system de alexendros.me
 
-colors:
-  # --- Surface scale (elevation via luminosity, hue 315) ---
-  surface-0: oklch(0.1 0.014 315)
-  surface-50: oklch(0.12 0.016 315)
-  surface-100: oklch(0.14 0.018 315)
-  surface-200: oklch(0.17 0.02 315)
-  surface-300: oklch(0.2 0.022 315)
-  surface-400: oklch(0.23 0.024 315)
-  surface-500: oklch(0.26 0.026 315)
-  surface-600: oklch(0.29 0.028 315)
-  surface-700: oklch(0.33 0.03 315)
-  surface-800: oklch(0.37 0.032 315)
-  surface-900: oklch(0.42 0.034 315)
+Este archivo es el perfil del sitio. No es la fuente visual autónoma.
 
-  # --- Text ---
-  text-primary: oklch(0.97 0.008 310)
-  text-secondary: oklch(0.8 0.01 310)
-  text-tertiary: oklch(0.75 0.01 310)
-  text-disabled: oklch(0.46 0.014 310)
-  text-inverse: oklch(0.07 0.012 315)
+La gramática (cromo, botón, borde, foco, estados, espacio, movimiento) la
+fija el manual en <https://visualmanual.alexendros.dev>. No se copia a este
+repositorio y no se importa su `tokens.css`: el export estático no depende
+de ese origen y el sitio no carga Geist.
 
-  # --- Border ---
-  border-subtle: "{colors.surface-300}"
-  border-default: "{colors.surface-500}"
-  border-strong: "{colors.surface-700}"
-  border-focus: "{colors.accent}"
+Los valores de abajo son el contrato (los de «después»). `app/styles/tokens/`
+no cambia con este perfil: el CSS sigue con los literales anteriores hasta
+el cambio que los aplique. Lo que no está aquí y no contradice al manual
+sigue declarado en esas hojas. Este perfil no borra tokens.
 
-  # --- Accent (brand) ---
-  accent: oklch(0.76 0.12 85)
-  accent-dim: oklch(0.58 0.1 85)
-  accent-bright: oklch(0.88 0.08 88)
-  accent-fg: oklch(0.12 0.014 50)
+La gramática anterior de este archivo (lienzo de hue 315, botón de latón,
+borde como alias de una superficie) no es el contrato.
 
-  brand-primary: "{colors.accent}"
-  brand-primary-hc: "{colors.accent}"
-  brand-primary-fg: "{colors.accent-fg}"
-  brand-accent: "{colors.accent-dim}"
-  brand-accent-fg: "{colors.accent-fg}"
+## Regla de desempate
 
-  # --- Semantic states ---
-  success-fg: oklch(0.78 0.16 130)
-  success-bg: oklch(0.2 0.06 130)
-  success-border: oklch(0.4 0.12 130)
-  warning-fg: oklch(0.82 0.16 82)
-  warning-bg: oklch(0.22 0.06 82)
-  warning-border: oklch(0.42 0.12 82)
-  error-fg: oklch(0.72 0.22 25)
-  error-bg: oklch(0.22 0.07 25)
-  error-border: oklch(0.42 0.16 25)
-  info-fg: oklch(0.78 0.14 230)
-  info-bg: oklch(0.2 0.05 230)
-  info-border: oklch(0.4 0.1 230)
+1. Contraste y control nativo (WCAG 2.2 AA y el orden del propio manual).
+2. Gramática del manual: tinta invertida, cromo neutro, borde de control
+   distinto del filete, radio de 8 px en controles y fichas, foco con
+   `outline` de 2 px y offset de 2 px, diana mínima de 24 px, y color de
+   estado siempre acompañado de palabra.
+3. Hechos de producto que el manual no cubre o deja fuera: prefijo
+   `--ax-*`, color en OKLCH, dark-first, acento latón solo en la tabla
+   «Marca», tres familias del ADR 0005, colección única `opinion`, sin
+   monetización.
 
-  # --- Atmosphere (radial, hero/landing) ---
-  atmo-haze: oklch(0.32 0.09 318)
-  atmo-velvet: oklch(0.18 0.06 315)
-  atmo-vignette: oklch(0.04 0.02 315)
+Si un literal de componente contradice ese orden, gana el orden. El manual
+arranca `:root` en claro; aquí el producto gana el valor por defecto y
+`:root` sigue siendo el tema oscuro.
 
-  # --- Glass (translucent panels) ---
-  glass-bg: "linear-gradient(140deg, oklch(1 0 0 / 0.06), oklch(1 0 0 / 0.02), oklch(1 0 0 / 0.04))"
-  glass-border: oklch(1 0 0 / 0.08)
+## Hechos de producto
 
-  # --- Shadows (overlays only) ---
-  shadow-overlay: "0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5), 0 0 0 1px {colors.border-default}"
-  shadow-popover: "0 1px 2px oklch(0 0 0 / 0.2), 0 8px 24px -6px oklch(0 0 0 / 0.4), 0 0 0 1px {colors.border-default}"
-  shadow-toast: "0 1px 2px oklch(0 0 0 / 0.25), 0 10px 28px -6px oklch(0 0 0 / 0.45), 0 0 0 1px {colors.border-default}"
-  shadow-glow-brand: "0 0 56px color-mix(in oklch, {colors.accent} 32%, transparent)"
+- Prefijo `--ax-*`. Paleta en OKLCH. Sin hex de marca.
+- Dark-first. El tema claro existe; no es el arranque.
+- Tipografía del ADR 0005: Source Serif 4, Source Sans 3 e IBM Plex Mono.
+  No se carga Geist. Pesos 400 / 600 / 700.
+- Colección viva: solo `opinion` (ADR 0006). Sin anuncios ni afiliados.
+- El CTA principal se queda en `--ax-tap-target` (2,75 rem, 44 px). 24 px
+  es el suelo de la diana, no la altura de ese control.
+- `--ax-brand-primary` sigue siendo alias de `--ax-accent`. En el contrato,
+  `--primary` apunta a `--ax-primary` (tinta), no al latón.
 
-  # --- Focus ---
-  ring-focus: "0 0 0 2px {colors.surface-0}, 0 0 0 4px {colors.accent}"
+## Mapa `--ds-*` → `--ax-*`
 
-  # --- Special ---
-  accent-shimmer: "linear-gradient(180deg, oklch(0.88 0.08 88) 0%, oklch(0.78 0.11 85) 38%, oklch(0.58 0.1 85) 70%, oklch(0.74 0.11 85) 100%)"
+El manual nombra `--ds-*`. Este sitio no renombra sus tokens. La columna
+«Sitio» es el nombre `--ax-*` del contrato. Varios nombres (`--ax-primary`,
+`--ax-separator`, `--ax-ring`, `--ax-popover`, `--ax-danger-*`,
+`--ax-space-*`) todavía no están en el CSS; quedan escritos aquí para
+cuando se declaren. Ningún paso de superficie es alias del borde.
 
-  # --- Light mode (activo en colors.css) ---
-  light:
-    surface-0: oklch(0.985 0.006 85)
-    surface-100: oklch(0.94 0.007 85)
-    surface-300: oklch(0.86 0.009 85)
-    surface-500: oklch(0.74 0.011 85)
-    text-primary: oklch(0.18 0.01 315)
-    text-secondary: oklch(0.32 0.01 315)
-    text-tertiary: oklch(0.4 0.01 315)
-    accent: oklch(0.48 0.12 85)
-    accent-bright: oklch(0.4 0.12 85)
-    accent-fg: oklch(1 0 0)
+`--ds-accent` del manual es el lavado neutro del puntero (`oklch(0.94 0 0)`
+en claro, `oklch(0.32 0 0)` en oscuro). No se mapea a `--ax-accent`.
 
-motion:
-  duration-instant: 80ms
-  duration-fast: 120ms
-  duration-base: 180ms
-  duration-slow: 240ms
-  duration-slower: 400ms
-  ease-out-expo: "cubic-bezier(0.16, 1, 0.3, 1)"
-  ease-out-quart: "cubic-bezier(0.25, 1, 0.5, 1)"
-  ease-in-quart: "cubic-bezier(0.5, 0, 0.75, 0)"
-  ease-in-out: "cubic-bezier(0.65, 0, 0.35, 1)"
-  ease-spring: "linear(0, 0.009, 0.035 2.1%, 0.141, 0.292, 0.468, 0.653, 0.831, 0.945 38.7%, 0.987, 1.003, 1.008, 1.008, 1.004, 0.999, 0.994, 0.992, 0.996, 1)"
+### Superficies
 
-rounded:
-  none: 0
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 12px
-  xl: 16px
-  "2xl": 24px
-  full: 9999px
+Escala de once pasos, croma 0, en los dos temas. No es del manual: el
+manual no tiene once pasos. Existe para que `var(--ax-surface-*)` no quede
+huérfano. El paso que sí corresponde a un `--ds-*` lo dice la columna Papel.
 
-spacing:
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 32px
-  xl: 64px
-  "2xl": 96px
-  gutter: 24px
-  measure: 65ch
-  tap-target: 44px
-  safe-inset: "max(1rem, env(safe-area-inset-left))"
+Oscuro. Todos por debajo de la tinta `0.985`:
 
-z-index:
-  base: 0
-  dropdown: 1000
-  sticky: 1100
-  overlay: 1200
-  modal: 1300
-  popover: 1400
-  toast: 1500
-  tooltip: 1600
+| Token              | Valor              | Papel                                              |
+| ------------------ | ------------------ | -------------------------------------------------- |
+| `--ax-surface-0`   | `oklch(0.141 0 0)` | lienzo; `--ds-background`                          |
+| `--ax-surface-50`  | `oklch(0.175 0 0)` | sin equivalente `--ds-*`                           |
+| `--ax-surface-100` | `oklch(0.21 0 0)`  | ficha; `--ds-card`                                 |
+| `--ax-surface-200` | `oklch(0.274 0 0)` | muted y secundario; `--ds-muted`, `--ds-secondary` |
+| `--ax-surface-300` | `oklch(0.32 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-400` | `oklch(0.36 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-500` | `oklch(0.4 0 0)`   | no es el borde                                     |
+| `--ax-surface-600` | `oklch(0.44 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-700` | `oklch(0.48 0 0)`  | no es el borde                                     |
+| `--ax-surface-800` | `oklch(0.52 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-900` | `oklch(0.56 0 0)`  | sin equivalente `--ds-*`                           |
 
-typography:
-  display:
-    fontFamily: "Source Serif 4, Source Sans 3, Georgia, serif"
-    fontSize: "clamp(3rem, 2.5rem + 2.4vw, 4.75rem)"
-    fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: -0.025em
-  h1:
-    fontFamily: "Source Serif 4, Source Sans 3, Georgia, serif"
-    fontSize: "clamp(2.25rem, 2rem + 1.2vw, 3rem)"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: -0.022em
-  h2:
-    fontFamily: "Source Serif 4, Source Sans 3, Georgia, serif"
-    fontSize: "clamp(1.75rem, 1.6rem + 0.7vw, 2.125rem)"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: -0.022em
-  h3:
-    fontFamily: "Source Serif 4, Source Sans 3, Georgia, serif"
-    fontSize: "clamp(1.438rem, 1.35rem + 0.4vw, 1.625rem)"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: -0.022em
-  body:
-    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(0.938rem, 0.9rem + 0.18vw, 1rem)"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: -0.005em
-  body-sm:
-    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(0.813rem, 0.79rem + 0.14vw, 0.875rem)"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "clamp(0.8rem, 0.77rem + 0.12vw, 0.813rem)"
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: 0.08em
-  mono:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: 0.92em
-    letterSpacing: 0
+Claro, del más claro al más oscuro:
 
-components:
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface-0}"
-    rounded: "{rounded.md}"
-    padding: 12px 24px
-  button-secondary:
-    backgroundColor: "{colors.surface-300}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.md}"
-    padding: 12px 24px
-  card:
-    backgroundColor: "{colors.surface-100}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  badge:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface-0}"
-    rounded: "{rounded.full}"
----
+| Token              | Valor              | Papel                                              |
+| ------------------ | ------------------ | -------------------------------------------------- |
+| `--ax-surface-0`   | `oklch(1 0 0)`     | lienzo; `--ds-background`                          |
+| `--ax-surface-50`  | `oklch(0.992 0 0)` | sin equivalente `--ds-*`                           |
+| `--ax-surface-100` | `oklch(0.985 0 0)` | ficha; `--ds-card`                                 |
+| `--ax-surface-200` | `oklch(0.967 0 0)` | muted y secundario; `--ds-muted`, `--ds-secondary` |
+| `--ax-surface-300` | `oklch(0.92 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-400` | `oklch(0.86 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-500` | `oklch(0.78 0 0)`  | no es el borde                                     |
+| `--ax-surface-600` | `oklch(0.68 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-700` | `oklch(0.58 0 0)`  | no es el borde                                     |
+| `--ax-surface-800` | `oklch(0.48 0 0)`  | sin equivalente `--ds-*`                           |
+| `--ax-surface-900` | `oklch(0.36 0 0)`  | sin equivalente `--ds-*`                           |
 
-# Alexendros.me Design System
+`--ds-card-foreground` y `--ds-secondary-foreground` usan el mismo valor
+que `--ds-foreground`: `--ax-text-primary`. No hay un token de texto nuevo
+para la ficha ni para el secundario.
 
-Sistema de diseño propio para alexendros.me. Este documento sirve como fuente
-de verdad tanto para humanos como para agentes IA. Los tokens canónicos viven
-aquí (`--ax-*` en `app/styles/tokens/`); un paquete privado de design system
-puede sincronizarse más adelante, sin sustituir esta fuente.
+### Bordes
 
-## Overview
+Literales propios. No `var(--ax-surface-*)`.
 
-La interfaz transmite una atmósfera **violeta profunda** con acentos
-**de latón**. El resultado evoca un acabado mate premium — una publicación de
-alta gama o una galería contemporánea.
+| Manual                        | Sitio                 | Oscuro             | Claro              | Papel                                          |
+| ----------------------------- | --------------------- | ------------------ | ------------------ | ---------------------------------------------- |
+| `--ds-border`, `--ds-input`   | `--ax-border-default` | `oklch(0.712 0 0)` | `oklch(0.552 0 0)` | control, ≥ 3:1                                 |
+| —                             | `--ax-border-strong`  | `oklch(0.85 0 0)`  | `oklch(0.35 0 0)`  | control más marcado; no es el default          |
+| `--ds-separator`              | `--ax-separator`      | `oklch(0.32 0 0)`  | `oklch(0.92 0 0)`  | filete de región; puede quedar bajo 3:1        |
+| mismo número que el separador | `--ax-border-subtle`  | `oklch(0.32 0 0)`  | `oklch(0.92 0 0)`  | filete; propiedad distinta de `--ax-separator` |
 
-- **Dark-first** — el sitio es nativamente oscuro. Light mode activo:
-  papel cálido con texto violeta.
-- **Tokens OKLCH** — todos los colores usan oklch para contraste consistente
-  y manipulación perceptual uniforme.
-- **Elevación por luminosidad** — no se usan box-shadows en cards/inputs;
-  la profundidad se comunica variando la luminosidad de las superficies.
-- **Source Serif 4 + Source Sans 3 + IBM Plex Mono** — editorial / UI / código.
-- **Lucide** — iconografía unificada (20px por defecto).
+### Texto, tinta y anillo
 
-## Colors
+| Manual                        | Sitio                         | Oscuro                   | Claro                    |
+| ----------------------------- | ----------------------------- | ------------------------ | ------------------------ |
+| `--ds-foreground`             | `--ax-text-primary`           | `oklch(0.985 0 0)`       | `oklch(0.141 0 0)`       |
+| —                             | `--ax-text-secondary`         | `oklch(0.85 0 0)`        | `oklch(0.32 0 0)`        |
+| `--ds-muted-foreground`       | `--ax-text-tertiary`          | `oklch(0.712 0 0)`       | `oklch(0.442 0 0)`       |
+| `--ds-primary`                | `--ax-primary`                | `oklch(0.985 0 0)`       | `oklch(0.141 0 0)`       |
+| `--ds-primary-hover`          | `--ax-primary-hover`          | `oklch(0.85 0 0)`        | `oklch(0.28 0 0)`        |
+| `--ds-primary-foreground`     | `--ax-primary-foreground`     | `oklch(0.141 0 0)`       | `oklch(0.985 0 0)`       |
+| `--ds-popover`                | `--ax-popover`                | `oklch(0.21 0 0)`        | `oklch(1 0 0)`           |
+| `--ds-popover-foreground`     | `--ax-popover-foreground`     | `var(--ax-text-primary)` | `var(--ax-text-primary)` |
+| `--ds-ring`                   | `--ax-ring`                   | `var(--ax-text-primary)` | `var(--ax-text-primary)` |
+| `--ds-destructive`            | `--ax-destructive`            | `oklch(0.577 0.215 27)`  | `oklch(0.577 0.215 27)`  |
+| `--ds-destructive-hover`      | `--ax-destructive-hover`      | `oklch(0.48 0.18 27)`    | `oklch(0.48 0.18 27)`    |
+| `--ds-destructive-foreground` | `--ax-destructive-foreground` | `oklch(0.985 0 0)`       | `oklch(0.985 0 0)`       |
 
-La paleta se basa en neutros de alto contraste con un único acento cálido.
+El popover claro es blanco, no la ficha `oklch(0.985 0 0)`. El popover
+oscuro coincide con la ficha. `--ax-destructive-foreground` no es
+`--ax-text-primary`: en claro ese texto sobre el destructivo no llega a
+4,5:1. `--ax-ring` es la tinta de primer plano, no el latón. El foco del
+contrato es `outline` de 2 px con offset de 2 px (`--ds-focus-width`,
+`--ds-focus-offset`) pintado con `--ax-ring`.
 
-### Superficies (escala de elevación)
+`--ax-text-disabled` no es texto activo. Solo el control desactivado.
 
-La atmósfera se construye sobre una escala de 11 superficies violetas (hue 315),
-donde la elevación se comunica exclusivamente por diferencias de luminosidad:
+El literal de `--ax-accent` no cambia: `oklch(0.76 0.12 85)` en oscuro y
+`oklch(0.48 0.12 85)` en claro. `--ax-accent-bright` y `--ax-accent-dim`
+siguen siendo acento de marca, no tinta de botón.
 
-- **surface-0** (`oklch(0.1 0.014 315)`): fondo principal — noche profunda.
-- **surface-100** (`oklch(0.14 0.018 315)`): base de cards.
-- **surface-500** (`oklch(0.26 0.026 315)`): bordes por defecto.
-- **surface-900** (`oklch(0.42 0.034 315)`): elementos flotantes.
+### Estados
 
-### Acento (marca)
+El manual no publica un borde distinto del texto. En el contrato,
+`--ax-*-border` es `var(--ax-*-fg)`. `--ax-*-bg` es el fondo suave
+(`--ds-*-soft`). El nombre canónico del peligro es `--ax-danger-*`, no
+`--ax-error-*`.
 
-El acento dorado (hue 85) es el único motor de interacción:
+| Manual              | Sitio             | Oscuro                   | Claro                    |
+| ------------------- | ----------------- | ------------------------ | ------------------------ |
+| `--ds-success`      | `--ax-success-fg` | `oklch(0.787 0.104 158)` | `oklch(0.45 0.1 164)`    |
+| `--ds-success-soft` | `--ax-success-bg` | `oklch(0.28 0.04 158)`   | `oklch(0.96 0.02 164)`   |
+| `--ds-warning`      | `--ax-warning-fg` | `oklch(0.781 0.156 72)`  | `oklch(0.47 0.1 76)`     |
+| `--ds-warning-soft` | `--ax-warning-bg` | `oklch(0.3 0.05 72)`     | `oklch(0.96 0.03 76)`    |
+| `--ds-danger`       | `--ax-danger-fg`  | `oklch(0.757 0.146 31)`  | `oklch(0.505 0.19 27.5)` |
+| `--ds-danger-soft`  | `--ax-danger-bg`  | `oklch(0.3 0.05 31)`     | `oklch(0.96 0.02 27)`    |
+| `--ds-info`         | `--ax-info-fg`    | `oklch(0.809 0.096 252)` | `oklch(0.423 0.111 255)` |
+| `--ds-info-soft`    | `--ax-info-bg`    | `oklch(0.28 0.04 252)`   | `oklch(0.96 0.02 255)`   |
 
-- **accent** (`oklch(0.76 0.12 85)`): dorado batido — CTAs, links activos,
-  badges destacados.
-- **accent-dim** (`oklch(0.58 0.1 85)`): dorado grave — variante secundaria.
-- **accent-bright** (`oklch(0.88 0.08 88)`): brillo alto — hover states.
+Un estado no se dice solo con color: lleva palabra. El latón no es un
+estado.
 
-### Texto
+### Radio, diana, duración y medida
 
-Neutro tintado violeta mínimo (hue 310):
+| Manual               | Sitio                | Contrato                                                              |
+| -------------------- | -------------------- | --------------------------------------------------------------------- |
+| `--ds-radius`        | `--ax-radius-md`     | `0.5rem` (8 px). Radio de botón, campo, ficha, aviso y diálogo.       |
+| `--ds-radius-sm`     | `--ax-radius-sm`     | `0.375rem` (6 px). Enlace de banda, `kbd` y muestra de color.         |
+| `--ds-radius-pill`   | `--ax-radius-full`   | Píldora. El sitio conserva `9999px`; no se cambia el número.          |
+| `--ds-target-min`    | suelo de diana       | `1.5rem` (24 px). No sustituye a `--ax-tap-target` (44 px) en el CTA. |
+| `--ds-duration-fast` | `--ax-duration-fast` | `150ms`                                                               |
+| `--ds-duration-base` | `--ax-duration-base` | `250ms`                                                               |
+| `--ds-duration-slow` | `--ax-duration-slow` | `400ms`                                                               |
+| `--ds-measure`       | `--ax-measure`       | `68ch`                                                                |
 
-- **text-primary** (`oklch(0.97 0.008 310)`): casi blanco — texto principal.
-- **text-tertiary** (`oklch(0.75 0.01 310)`): muted — captions, metadata.
+`--ax-duration-slower` queda como alias de `--ax-duration-slow` (el mismo
+`400ms`). `--ds-ease-out` ya coincide con `--ax-ease-out-expo`
+(`cubic-bezier(0.16, 1, 0.3, 1)`); no se sustituye. Con
+`prefers-reduced-motion: reduce`, las tres duraciones del manual pasan a
+`0.01ms`. `--ax-duration-instant` (`80ms`) y `--ax-ease-spring` no son la
+curva por defecto de un control; el subrayado de la navegación los usa y
+se conservan.
 
-### Estados semánticos
+La medida escrita antes, `65ch`, queda sustituida por `68ch`. Todavía no
+está aplicada en CSS.
 
-- **success**: oliva (hue 130) — distinto del acento para no confundir "marca"
-  con "éxito".
-- **warning**: ámbar (hue 82).
-- **error**: rojo (hue 25).
-- **info**: azul (hue 230).
+## Marca: quién se queda en latón
 
-### Atmósfera
+Lista cerrada. Solo estos usos leen `--ax-accent`, `--ax-accent-bright` o
+`--ax-accent-dim`. Acción y estado siguen a `--ax-primary` (tinta
+invertida), no al latón.
 
-Gradientes radiales opcionales para hero/landing:
+| Uso                                    | Se queda en                                   |
+| -------------------------------------- | --------------------------------------------- |
+| `.nav-logo`                            | `--ax-accent`                                 |
+| `.sheet-logo`                          | `--ax-accent`                                 |
+| `.hero-name`, `.hero-eyebrow__dot`     | `--ax-accent`                                 |
+| `.prose h2`                            | `--ax-accent`                                 |
+| `.prose li::marker`                    | `--ax-accent-dim`                             |
+| `.prose a`, `.legal-doc a`             | `--ax-accent`                                 |
+| `.prose blockquote`                    | `--ax-accent`                                 |
+| `.manifiesto`                          | `--ax-accent`                                 |
+| `.brand-link`                          | `--ax-accent`                                 |
+| `Button` variante `link`               | `--ax-accent`                                 |
+| Banner (`::after`, `strong`, chips)    | `--ax-accent` / `--ax-accent-bright`          |
+| Icono y sombra del banner              | `--ax-brand-primary` (sigue siendo el acento) |
+| `::selection`, `.hero-section::before` | `--ax-brand-primary`                          |
+| `html { accent-color }`                | `--ax-accent`                                 |
+| `mesh-bg.tsx`                          | `--ax-accent`, `--ax-accent-bright`           |
+| `.spot-card` en hover                  | `--ax-accent`                                 |
+| `.fab-btn[data-state="copied"]`        | `--ax-accent`                                 |
 
-- **atmo-haze**: halo púrpura cálido sobre el hero.
-- **atmo-vignette**: viñeta oscura en los bordes.
+No son marca. En el contrato siguen a `--ax-primary`. Si el selector ya
+lee `--primary`, no se reescribe: ese alias es el que pasa a apuntar a
+`--ax-primary`.
 
-### Glass
+| Uso                                                                                    | Contrato    |
+| -------------------------------------------------------------------------------------- | ----------- |
+| `.skip-link:focus`                                                                     | `--primary` |
+| `Button` `default`, `.sw-toast__btn--primary`                                          | `--primary` |
+| `.site-nav__link::after`                                                               | `--primary` |
+| `.toc-link--active`                                                                    | `--primary` |
+| Hover de `.opinion-featured__title`, `.opinion-archive__title`, `.article-item__title` | `--primary` |
+| `.back-to-top:hover`                                                                   | `--primary` |
+| Borde de `.fab-btn`                                                                    | `--primary` |
+| `.icn-sm.icn-primary`, icono de búsqueda, check de los toggles                         | `--primary` |
+| `mark` de la búsqueda                                                                  | `--primary` |
+| `Badge` `default`                                                                      | `--primary` |
 
-Paneles translúcidos con backdrop-blur para overlays flotantes
-(nav sticky, dialog, popover):
+El subrayado de `.back-link` es `--ax-text-tertiary`: ni latón ni tinta de
+botón.
 
-- **glass-bg**: gradiente semi-transparente sutil.
-- **glass-blur**: `blur(20px) saturate(140%)`.
+## Obsoleto
 
-## Typography
+No se borra ningún token por estar en esta lista.
 
-La estrategia tipográfica usa **Source Serif 4** para display/titulares,
-**Source Sans 3** para cuerpo y UI, e **IBM Plex Mono** para datos técnicos
-(ver ADR 0005).
+### Escala de espacio
 
-- **Display**: Source Serif 4 Bold 700, clamp fluido 3rem→4.75rem.
-  Line-height 0.98, tracking -0.025em. Solo para hero principal.
-- **Headlines** (h1-h3): Source Serif 4 Semi-Bold 600, tracking -0.022em.
-  Tamaños fluidos con clamp.
-- **Body**: Source Sans 3 Regular 400, 16px base, line-height 1.6,
-  tracking -0.005em.
-- **Label**: IBM Plex Mono Medium 500, uppercase, letter-spacing 0.08em.
-  Para kickers, secciones, metadata técnica.
-- **Mono**: IBM Plex Mono, tabular-nums para cifras alineadas.
+La escala de 4 / 8 / 16 / 32 / 64 / 96 px (`xs` … `2xl` en la versión
+anterior de este archivo) queda obsoleta. No está en `spacing.css` y no se
+completa. La sustituye la del manual, todavía no aplicada en CSS:
 
-Los tokens tipográficos `--text-*` y `--tracking-*` se definen en el
-`@theme` block de Tailwind v4 y NO se renombran bajo `--ax-*` porque
-son la API de utility classes (`text-sm`, `tracking-heading`).
+| Manual          | Sitio           | Valor     |
+| --------------- | --------------- | --------- |
+| `--ds-space-1`  | `--ax-space-1`  | `0.25rem` |
+| `--ds-space-2`  | `--ax-space-2`  | `0.5rem`  |
+| `--ds-space-3`  | `--ax-space-3`  | `0.75rem` |
+| `--ds-space-4`  | `--ax-space-4`  | `1rem`    |
+| `--ds-space-5`  | `--ax-space-5`  | `1.5rem`  |
+| `--ds-space-6`  | `--ax-space-6`  | `2rem`    |
+| `--ds-space-8`  | `--ax-space-8`  | `3rem`    |
+| `--ds-space-10` | `--ax-space-10` | `4.5rem`  |
 
-## Layout
+### Nombres
 
-- **Grid**: contenedor centrado con `max-width` y padding lateral.
-- **Spacing scale**: escala de 8px base (4px, 8px, 16px, 32px, 64px, 96px).
-- **Measure**: `65ch` máximo para prosa legible.
-- **Tap target**: 44px mínimo como estándar del sistema (WCAG 2.2 AA exige
-  24px; 44px cubre el criterio AAA de tamaño de objetivo).
-- **Safe inset**: `max(1rem, env(safe-area-inset-left))` para notch.
+- `--ax-radius-lg` (12 px) deja de usarse en fichas. El radio de ficha del
+  contrato es `--ax-radius-md` (8 px). El token se conserva mientras haya
+  referencias.
+- `--ax-ring-focus` deja de ser el nombre canónico del foco. El contrato es
+  el `outline` de 2 px descrito arriba, con `--ax-ring`. El token no se
+  borra.
+- `--ax-error-*` deja de ser el nombre canónico del peligro. El nombre del
+  contrato es `--ax-danger-*`. `--ax-error-fg` puede seguir como alias de
+  `--ax-danger-fg`. No se borra aquí.
 
-## Elevation & Depth
+## Al aplicar el contrato
 
-La profundidad se comunica mediante **capas tonales** (luminosidad), nunca
-mediante box-shadows pesadas:
-
-- Cards usan `surface-100` sobre `surface-0` — la diferencia de luminosidad
-  crea la separación visual.
-- Un sutil `inner-highlight` (`inset 0 1px 0 oklch(1 0 0 / 0.04)`),
-  simula un pixel superior iluminado.
-- **Sombras solo para overlays**: Dialog, Popover, Toast, Tooltip.
-  Cards, inputs, nav items NUNCA llevan box-shadow.
-
-## Shapes
-
-El lenguaje de formas es de **precisión arquitectónica**:
-
-- Todos los elementos interactivos, contenedores e inputs usan
-  **radio de 8px** (`--ax-radius-md`).
-- Bordes redondeados mínimos: suficiente suavidad para sentirse moderno
-  manteniendo una estética rígida e ingenieril.
-- `--ax-radius-full` (9999px) reservado para badges y FABs circulares.
-
-## Components
-
-- **Botones**: variantes primary (dorado), secondary (superficie), y ghost.
-  Padding 12px 24px, radio md. El primary es el único con color de marca.
-- **Cards**: `surface-100` background, radio lg, padding 24px.
-  Sin box-shadow; elevación por contraste de superficie.
-- **Badges**: fondo dorado, texto surface-0, radio full.
-- **Nav**: header pegajoso con backdrop-blur glass. Links con underline
-  animado vía `--ax-ease-spring`.
-- **FAB Contacto**: acceso directo a email como enlace `mailto:`.
-- **Atmosphere**: capas CSS con animación `atm-drift`, respeta
-  `prefers-reduced-motion`.
-- **Iconos**: Lucide, tamaño por defecto 20px.
-- **Inventario y uso de `components/ui/`**: ver `docs/guides/components.md` (Button, Card, Input, Popover, Sheet, Separator, Badge).
-
-## Do's and Don'ts
-
-### Do
-
-- Usar `--ax-*` tokens para todos los colores, nunca hardcodear oklch.
-- Mantener contraste ≥ 4.5:1 en texto normal (WCAG AA).
-- Usar `--ax-ease-out-expo` como easing principal para transiciones.
-- Respetar `prefers-reduced-motion: reduce` — desactivar animaciones.
-- Aplicar el modo oscuro antes del primer paint (script inlined en head).
-
-### Don't
-
-- Mezclar radios redondeados y agudos en la misma vista.
-- Usar más de 2 pesos de fuente en una misma pantalla.
-- Aplicar box-shadow a cards, inputs o nav items.
-- Usar colores del acento para mensajes de estado (success/error).
-- Hardcodear valores de color en componentes — siempre vía tokens.
+- Usar el token `--ax-*`. No hardcodear un oklch de esta tabla en un
+  componente.
+- Texto activo ≥ 4,5:1. Borde de control (`--ax-border-default` y
+  `--ax-border-strong`) ≥ 3:1 sobre `--ax-surface-0`. El filete
+  (`--ax-separator`, `--ax-border-subtle`) no se exige a 3:1.
+- No usar `--ax-accent` como botón principal ni como éxito, aviso, peligro
+  o info.
+- No importar el Showcase de `webconfig` ni `tokens.css` del manual.

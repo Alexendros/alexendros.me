@@ -25,7 +25,8 @@ el lenguaje ni la UI del producto.
    stub [`DECISIONS.md`](./DECISIONS.md) apunta aquí
 5. [CONTRIBUTING.md](./CONTRIBUTING.md)
 6. [SECURITY.md](./SECURITY.md)
-7. [DESIGN.md](./DESIGN.md) / [STYLEGUIDE.md](./STYLEGUIDE.md) — tokens `--ax-*`
+7. [DESIGN.md](./DESIGN.md) / [STYLEGUIDE.md](./STYLEGUIDE.md) — perfil
+   `--ax-*`; la gramática visual está en el manual enlazado desde `DESIGN.md`
 
 No reinventes requisitos. Si falta ancla, paras y preguntas.
 
@@ -33,8 +34,8 @@ No reinventes requisitos. Si falta ancla, paras y preguntas.
 
 - Sitio personal estático: Next.js 16 (App Router), Tailwind v4, TypeScript
   strict, `output: "export"`, deploy en Vercel.
-- Colecciones activas: `proyectos` y `opinion` (sustituyen `ideas` y
-  `acciones`). Cambios de ruta **sin** redirecciones de las URLs antiguas.
+- Colección activa: `opinion`. El ADR 0006 retiró `proyectos` sin
+  redirección. Esas URLs no se restauran.
 - Contenido en voz humana y simplificado. Stack, devops y producto comercial
   viven en [alexendros.dev](https://alexendros.dev); aquí solo enlaces en
   banner, nav y footer.
@@ -102,7 +103,7 @@ en el mismo workflow y no se renombran (branch protection).
 ```
 app/            App Router (rutas + layouts + estilos)
 components/     UI (shadcn/ui + Radix + Lucide)
-content/        MDX: proyectos/ y opinion/
+content/        MDX: opinion/
 lib/            loader, i18n, seo, feed, theme
 public/         sitemaps, feeds, search-index, og/
 docs/           architecture/, guides/, runbooks/
