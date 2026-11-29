@@ -109,23 +109,24 @@ function resolveAll(map: TokenMap): TokenMap {
 
 // ── Dark (default :root) ──
 const DARK: TokenMap = resolveAll({
-  "--ax-surface-0": "oklch(0.1 0.014 315)",
-  "--ax-surface-100": "oklch(0.14 0.018 315)",
-  "--ax-surface-200": "oklch(0.17 0.02 315)",
-  "--ax-surface-300": "oklch(0.2 0.022 315)",
-  "--ax-surface-400": "oklch(0.23 0.024 315)",
-  "--ax-surface-500": "oklch(0.26 0.026 315)",
-  "--ax-surface-600": "oklch(0.29 0.028 315)",
-  "--ax-surface-700": "oklch(0.33 0.03 315)",
-  "--ax-surface-800": "oklch(0.37 0.032 315)",
-  "--ax-surface-900": "oklch(0.42 0.034 315)",
+  "--ax-surface-0": "oklch(0.141 0 0)",
+  "--ax-surface-50": "oklch(0.175 0 0)",
+  "--ax-surface-100": "oklch(0.21 0 0)",
+  "--ax-surface-200": "oklch(0.274 0 0)",
+  "--ax-surface-300": "oklch(0.32 0 0)",
+  "--ax-surface-400": "oklch(0.36 0 0)",
+  "--ax-surface-500": "oklch(0.4 0 0)",
+  "--ax-surface-600": "oklch(0.44 0 0)",
+  "--ax-surface-700": "oklch(0.48 0 0)",
+  "--ax-surface-800": "oklch(0.52 0 0)",
+  "--ax-surface-900": "oklch(0.56 0 0)",
   "--ax-accent": "oklch(0.76 0.12 85)",
   "--ax-accent-dim": "oklch(0.58 0.1 85)",
   "--ax-accent-bright": "oklch(0.88 0.08 88)",
   "--ax-accent-fg": "oklch(0.12 0.014 50)",
-  "--ax-text-primary": "oklch(0.97 0.008 310)",
-  "--ax-text-secondary": "oklch(0.8 0.01 310)",
-  "--ax-text-tertiary": "oklch(0.75 0.01 310)",
+  "--ax-text-primary": "oklch(0.985 0 0)",
+  "--ax-text-secondary": "oklch(0.85 0 0)",
+  "--ax-text-tertiary": "oklch(0.712 0 0)",
   "--ax-text-disabled": "oklch(0.46 0.014 310)",
   "--ax-text-inverse": "oklch(0.07 0.012 315)",
   // Brand aliases
@@ -146,23 +147,24 @@ const DARK: TokenMap = resolveAll({
 
 // ── Light (media query / [data-theme="light"]) ──
 const LIGHT: TokenMap = resolveAll({
-  "--ax-surface-0": "oklch(0.985 0.006 85)",
-  "--ax-surface-100": "oklch(0.94 0.007 85)",
-  "--ax-surface-200": "oklch(0.9 0.008 85)",
-  "--ax-surface-300": "oklch(0.86 0.009 85)",
-  "--ax-surface-400": "oklch(0.8 0.01 85)",
-  "--ax-surface-500": "oklch(0.74 0.011 85)",
-  "--ax-surface-600": "oklch(0.66 0.012 85)",
-  "--ax-surface-700": "oklch(0.58 0.013 85)",
-  "--ax-surface-800": "oklch(0.5 0.014 85)",
-  "--ax-surface-900": "oklch(0.42 0.015 85)",
+  "--ax-surface-0": "oklch(1 0 0)",
+  "--ax-surface-50": "oklch(0.992 0 0)",
+  "--ax-surface-100": "oklch(0.985 0 0)",
+  "--ax-surface-200": "oklch(0.967 0 0)",
+  "--ax-surface-300": "oklch(0.92 0 0)",
+  "--ax-surface-400": "oklch(0.86 0 0)",
+  "--ax-surface-500": "oklch(0.78 0 0)",
+  "--ax-surface-600": "oklch(0.68 0 0)",
+  "--ax-surface-700": "oklch(0.58 0 0)",
+  "--ax-surface-800": "oklch(0.48 0 0)",
+  "--ax-surface-900": "oklch(0.36 0 0)",
   "--ax-accent": "oklch(0.48 0.12 85)",
   "--ax-accent-dim": "oklch(0.4 0.1 85)",
   "--ax-accent-bright": "oklch(0.4 0.12 85)",
   "--ax-accent-fg": "oklch(1 0 0)",
-  "--ax-text-primary": "oklch(0.18 0.01 315)",
-  "--ax-text-secondary": "oklch(0.32 0.01 315)",
-  "--ax-text-tertiary": "oklch(0.4 0.01 315)",
+  "--ax-text-primary": "oklch(0.141 0 0)",
+  "--ax-text-secondary": "oklch(0.32 0 0)",
+  "--ax-text-tertiary": "oklch(0.442 0 0)",
   "--ax-text-disabled": "oklch(0.62 0.012 315)",
   "--ax-text-inverse": "oklch(0.97 0.004 85)",
   // Brand aliases
@@ -339,8 +341,8 @@ describe("WCAG 2.1 AA contrast ratio — ax tokens", () => {
   checkScheme("Light ([data-theme=light])", LIGHT);
 });
 
-/* Los mapas DARK/LIGHT de arriba son el oráculo de los pares de texto.
-   El contraste del borde se lee de colors.css, no de esos mapas. */
+/* Los mapas DARK/LIGHT de arriba son el oráculo de los pares y de los
+   literales de superficie y texto. El contraste del borde se lee de colors.css. */
 
 const COLORS_CSS = join(process.cwd(), "app/styles/tokens/colors.css");
 
@@ -486,16 +488,11 @@ const SURFACE_STEPS = [
   "--ax-surface-900",
 ] as const;
 
-/** Oscuro: :root y data-theme=dark. El resto de bloques es el claro. */
-function isDarkColorBlock(name: string): boolean {
-  return name === ":root" || name === '[data-theme="dark"]';
-}
-
 describe("colors.css — cromo neutro y acento", () => {
   const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
 
   for (const block of blocks) {
-    const dark = isDarkColorBlock(block.name);
+    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
 
     describe(block.name, () => {
       it("declara --ax-popover como literal, no como alias", () => {
@@ -510,12 +507,14 @@ describe("colors.css — cromo neutro y acento", () => {
         );
       });
 
-      it("los 11 pasos de superficie no son alias de un borde", () => {
+      it("superficies y texto coinciden con el oráculo", () => {
+        const oracle = dark ? DARK : LIGHT;
         for (const name of SURFACE_STEPS) {
-          const raw = requireToken(block.tokens, name);
-          expect(raw.startsWith("oklch("), name).toBe(true);
-          expect(raw.includes("var("), name).toBe(false);
+          expect(block.tokens[name], name).toBe(oracle[name]);
         }
+        expect(block.tokens["--ax-text-primary"]).toBe(oracle["--ax-text-primary"]);
+        expect(block.tokens["--ax-text-secondary"]).toBe(oracle["--ax-text-secondary"]);
+        expect(block.tokens["--ax-text-tertiary"]).toBe(oracle["--ax-text-tertiary"]);
       });
 
       it("el acento sobre surface-0 mantiene el ratio publicado", () => {
