@@ -175,9 +175,10 @@ estado.
 `400ms`). `--ds-ease-out` ya coincide con `--ax-ease-out-expo`
 (`cubic-bezier(0.16, 1, 0.3, 1)`); no se sustituye. Con
 `prefers-reduced-motion: reduce`, las tres duraciones del manual pasan a
-`0.01ms`. `--ax-duration-instant` (`80ms`) y `--ax-ease-spring` no son la
-curva por defecto de un control; el subrayado de la navegación los usa y
-se conservan.
+`0.01ms`. `--ax-ease-spring` no es la curva por defecto de un control: el
+subrayado de `.site-nav__link` lo usa con `--ax-duration-base`, y se
+conserva. `--ax-duration-instant` (`80ms`) no tiene call sites; el token no
+se borra.
 
 La medida escrita antes, `65ch`, queda sustituida por `68ch`. Todavía no
 está aplicada en CSS.
