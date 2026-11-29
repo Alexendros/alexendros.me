@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 
 const DISMISS_KEY = "anti-monetization-dismissed";
 /** Debe coincidir con --ax-duration-slow (colapso animado antes de desmontar). */
-const COLLAPSE_MS = 360;
+const COLLAPSE_MS = 400;
 
 /** localStorage puede lanzar (Safari privado, cookies bloqueadas): nunca debe romper la UI. */
 function readDismissed(): boolean {

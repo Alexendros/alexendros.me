@@ -5,10 +5,10 @@
      1. MOTION — 5 durations + easings custom (nunca ease-in-out nativo)
      ===================================================================== */
   --ax-duration-instant: 80ms;
-  --ax-duration-fast: 120ms;
-  --ax-duration-base: 180ms;
-  --ax-duration-slow: 240ms;
-  --ax-duration-slower: 400ms;
+  --ax-duration-fast: 150ms;
+  --ax-duration-base: 250ms;
+  --ax-duration-slow: 400ms;
+  --ax-duration-slower: var(--ax-duration-slow);
 
   --ax-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ax-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -41,37 +41,8 @@
 }
 
 /* =====================================================================
-   KEYFRAMES — animaciones globales
+   KEYFRAMES — accordion siempre; el resto espacial solo sin preferencia
    ===================================================================== */
-
-@keyframes atm-drift {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(4%, 3%) scale(1.08);
-  }
-}
-
-@keyframes pulse-dot {
-  0% {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.8);
-  }
-}
-
-@keyframes hero-shimmer {
-  from {
-    background-position: 50% 0%;
-  }
-  to {
-    background-position: 50% 100%;
-  }
-}
 
 @keyframes accordion-down {
   from {
@@ -91,6 +62,38 @@
   }
 }
 
+/* Desplazamiento: no existen si el sistema pide menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes atm-drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(4%, 3%) scale(1.08);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.8);
+    }
+  }
+
+  @keyframes hero-shimmer {
+    from {
+      background-position: 50% 0%;
+    }
+    to {
+      background-position: 50% 100%;
+    }
+  }
+}
+
 /* =====================================================================
    MOBILE — ocultar capa pesada en pantallas pequeñas
    ===================================================================== */
@@ -101,22 +104,23 @@
 }
 
 /* =====================================================================
-   REDUCED MOTION — respeta prefers-reduced-motion
+   REDUCED MOTION — solo las tres duraciones de control, no el universo
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  :root {
+    --ax-duration-fast: 0.01ms;
+    --ax-duration-base: 0.01ms;
+    --ax-duration-slow: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 
   .atm__haze,
   .atm__spark,
   .atm__dust {
-    animation: none !important;
+    animation: none;
   }
 
   body::before {

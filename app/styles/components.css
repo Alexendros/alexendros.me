@@ -370,8 +370,6 @@
       color-mix(in oklab, var(--ax-atmo-haze) 35%, transparent),
       transparent 65%
     );
-    animation: atm-drift 18s ease-in-out infinite alternate;
-    will-change: transform;
   }
   .atm__spark {
     position: absolute;
@@ -385,8 +383,6 @@
       color-mix(in oklab, var(--ax-accent) 12%, transparent),
       transparent 60%
     );
-    animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
-    will-change: transform;
   }
   .atm__dust {
     position: absolute;
@@ -399,8 +395,20 @@
       color-mix(in oklab, var(--ax-atmo-velvet) 25%, transparent),
       transparent 70%
     );
-    animation: atm-drift 26s ease-in-out 8s infinite alternate;
-    will-change: transform;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .atm__haze {
+      animation: atm-drift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .atm__spark {
+      animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
+      will-change: transform;
+    }
+    .atm__dust {
+      animation: atm-drift 26s ease-in-out 8s infinite alternate;
+      will-change: transform;
+    }
   }
   .atm__vignette {
     position: absolute;
@@ -1188,7 +1196,11 @@
     inset: 0;
     border-radius: inherit;
     background: var(--ax-accent);
-    animation: pulse-dot 2.4s var(--ax-ease-out-expo) infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow__dot::after {
+      animation: pulse-dot 2.4s var(--ax-ease-out-expo) infinite;
+    }
   }
 
   /* ── Tarjetas de pieza: foco de luz que sigue al puntero (--mx/--my vía CSSOM) ── */
@@ -1763,7 +1775,6 @@
   transition:
     grid-template-rows var(--ax-duration-slow) var(--ax-ease-out-expo),
     opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
-  animation: anti-monetization-banner--slide-down var(--ax-duration-slow) var(--ax-ease-spring);
 }
 [data-theme="light"] .anti-monetization-banner {
   --banner-tint: 7%;
@@ -1791,7 +1802,6 @@
   background: linear-gradient(90deg, transparent, var(--ax-accent), transparent) no-repeat;
   background-size: 28% 100%;
   background-position: -40% 0;
-  animation: anti-monetization-banner--sweep 8s ease-in-out 1.2s infinite;
 }
 
 .anti-monetization-banner__inner {
@@ -1816,7 +1826,6 @@
   height: 1.25rem;
   color: var(--ax-brand-primary);
   filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ax-brand-primary) 55%, transparent));
-  animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
 }
 
 .anti-monetization-banner__text {
@@ -1849,16 +1858,30 @@
   background: color-mix(in oklab, var(--ax-accent) 8%, transparent);
   color: var(--ax-text-secondary);
   white-space: nowrap;
-  animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo) both;
 }
-.anti-monetization-banner__chip:nth-child(1) {
-  animation-delay: 140ms;
-}
-.anti-monetization-banner__chip:nth-child(2) {
-  animation-delay: 230ms;
-}
-.anti-monetization-banner__chip:nth-child(3) {
-  animation-delay: 320ms;
+@media (prefers-reduced-motion: no-preference) {
+  .anti-monetization-banner {
+    animation: anti-monetization-banner--slide-down var(--ax-duration-slow) var(--ax-ease-spring);
+  }
+  .anti-monetization-banner::after {
+    animation: anti-monetization-banner--sweep 8s ease-in-out 1.2s infinite;
+  }
+  .anti-monetization-banner__icon {
+    animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
+  }
+  .anti-monetization-banner__chip {
+    animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo)
+      both;
+  }
+  .anti-monetization-banner__chip:nth-child(1) {
+    animation-delay: 140ms;
+  }
+  .anti-monetization-banner__chip:nth-child(2) {
+    animation-delay: 230ms;
+  }
+  .anti-monetization-banner__chip:nth-child(3) {
+    animation-delay: 320ms;
+  }
 }
 
 /* CTA: botón píldora (antes, un enlace subrayado). */
