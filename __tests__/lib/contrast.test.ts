@@ -345,6 +345,18 @@ describe("WCAG 2.1 AA contrast ratio — ax tokens", () => {
    literales de superficie y texto. El contraste del borde se lee de colors.css. */
 
 const COLORS_CSS = join(process.cwd(), "app/styles/tokens/colors.css");
+const SPACING_CSS = join(process.cwd(), "app/styles/tokens/spacing.css");
+
+const SPACE_SCALE = {
+  "--ax-space-1": "0.25rem",
+  "--ax-space-2": "0.5rem",
+  "--ax-space-3": "0.75rem",
+  "--ax-space-4": "1rem",
+  "--ax-space-5": "1.5rem",
+  "--ax-space-6": "2rem",
+  "--ax-space-8": "3rem",
+  "--ax-space-10": "4.5rem",
+} as const;
 
 const COLOR_BLOCKS: { name: string; pattern: RegExp }[] = [
   { name: ":root", pattern: /(?:^|\n):root\s*\{/ },
@@ -529,4 +541,21 @@ describe("colors.css — cromo neutro y acento", () => {
       });
     });
   }
+});
+
+describe("spacing.css — medida y escala", () => {
+  const css = readFileSync(SPACING_CSS, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const match = /(?:^|\n):root\s*\{/.exec(css);
+  if (!match) throw new Error("Falta :root en spacing.css");
+  const tokens = parseDeclarations(sliceBalanced(css, match.index + match[0].length - 1));
+
+  it("declara --ax-space-1 … --ax-space-10", () => {
+    for (const name of Object.keys(SPACE_SCALE) as (keyof typeof SPACE_SCALE)[]) {
+      expect(tokens[name], name).toBe(SPACE_SCALE[name]);
+    }
+  });
+
+  it("fija --ax-measure en 68ch", () => {
+    expect(tokens["--ax-measure"]).toBe("68ch");
+  });
 });

@@ -2,7 +2,7 @@
 
 @layer components {
   .prose {
-    max-width: 65ch;
+    max-width: var(--ax-measure);
   }
 
   .prose h1,

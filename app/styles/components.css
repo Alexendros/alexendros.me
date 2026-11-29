@@ -695,7 +695,7 @@
     line-height: 1.65;
     color: var(--ax-text-secondary);
     margin: 0 0 2rem;
-    max-width: 65ch;
+    max-width: var(--ax-measure);
   }
 
   /* ── Artículo: detalle ───────────────────────────── */
