@@ -71,7 +71,7 @@ index 7d9bd9a..2b8e355 100644
 -      color: inherit;
 -      text-decoration: underline;
 -      text-underline-offset: 0.25em;
--      text-decoration-color: color-mix(in oklab, var(--primary) 60%, transparent);
+-      text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
 -    }
 +  /* ── Páginas legales (antes anidadas por error en .section-below-fold,
 +     por lo que NUNCA se aplicaban: las páginas /legal/* salían sin estilo) ── */
@@ -122,7 +122,7 @@ index 7d9bd9a..2b8e355 100644
 +    color: inherit;
 +    text-decoration: underline;
 +    text-underline-offset: 0.25em;
-+    text-decoration-color: color-mix(in oklab, var(--primary) 60%, transparent);
++    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
 +  }
  
 -    /* ── Legal table → stacks to <dl>-like on small screens ─── */
@@ -205,7 +205,7 @@ index 7d9bd9a..2b8e355 100644
 -      padding: 1.5rem 1.25rem;
 -      margin-block: 1.5rem 2.5rem;
 -      border-left: 3px solid var(--primary);
--      background: color-mix(in oklab, var(--primary) 6%, transparent);
+-      background: color-mix(in oklch, var(--primary) 6%, transparent);
 -      border-radius: 0 var(--ax-radius-md) var(--ax-radius-md) 0;
 +    .legal-table thead {
 +      display: none;
@@ -232,7 +232,7 @@ index 7d9bd9a..2b8e355 100644
 -      background: linear-gradient(
 -        to right,
 -        var(--border) 0%,
--        color-mix(in oklab, var(--primary) 40%, var(--border)) 50%,
+-        color-mix(in oklch, var(--primary) 40%, var(--border)) 50%,
 -        var(--border) 100%
 -      );
 +      padding: 0.25rem 0;
@@ -268,7 +268,7 @@ index 7d9bd9a..2b8e355 100644
 +    padding: 1.5rem 1.25rem;
 +    margin-block: 1.5rem 2.5rem;
 +    border-left: 3px solid var(--primary);
-+    background: color-mix(in oklab, var(--primary) 6%, transparent);
++    background: color-mix(in oklch, var(--primary) 6%, transparent);
 +    border-radius: 0 var(--ax-radius-md) var(--ax-radius-md) 0;
    }
 -  .marquee-viewport:hover .marquee-track,
@@ -298,7 +298,7 @@ index 7d9bd9a..2b8e355 100644
 -      #000 90%,
 -      transparent 100%
 +      var(--border) 0%,
-+      color-mix(in oklab, var(--primary) 40%, var(--border)) 50%,
++      color-mix(in oklch, var(--primary) 40%, var(--border)) 50%,
 +      var(--border) 100%
      );
 -    mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
@@ -574,7 +574,7 @@ index 7d9bd9a..2b8e355 100644
 +    pointer-events: none;
 +    background: radial-gradient(
 +      22rem circle at var(--mx, 50%) var(--my, 30%),
-+      color-mix(in oklab, var(--ax-accent) 13%, transparent),
++      color-mix(in oklch, var(--ax-accent) 13%, transparent),
 +      transparent 70%
 +    );
 +    transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
@@ -646,7 +646,7 @@ index 7d9bd9a..2b8e355 100644
 +    background: linear-gradient(
 +      to right,
 +      transparent,
-+      color-mix(in oklab, var(--ax-accent) 55%, var(--border)),
++      color-mix(in oklch, var(--ax-accent) 55%, var(--border)),
 +      transparent
 +    );
 +  }
@@ -828,7 +828,7 @@ index 57deacc..5878073 100644
    .prose ol li {
      color: var(--ax-text-secondary);
 @@ -69,6 +108,8 @@
-     border-left: 2px solid color-mix(in oklab, var(--primary) 25%, transparent);
+     border-left: 2px solid color-mix(in oklch, var(--primary) 25%, transparent);
      padding-left: 1rem;
      font-style: italic;
 +    font-family: var(--font-display);
