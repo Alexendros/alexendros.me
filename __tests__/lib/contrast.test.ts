@@ -7,6 +7,8 @@
  * pair for a minimum ratio of 4.5:1 (AA normal text).
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -335,4 +337,96 @@ describe("WCAG 2.1 AA contrast ratio — ax tokens", () => {
 
   checkScheme("Dark (:root)", DARK);
   checkScheme("Light ([data-theme=light])", LIGHT);
+});
+
+/* Los mapas DARK/LIGHT de arriba son el oráculo de los pares de texto.
+   El contraste del borde se lee de colors.css, no de esos mapas. */
+
+const COLORS_CSS = join(process.cwd(), "app/styles/tokens/colors.css");
+
+const COLOR_BLOCKS: { name: string; pattern: RegExp }[] = [
+  { name: ":root", pattern: /(?:^|\n):root\s*\{/ },
+  {
+    name: "@media (prefers-color-scheme: light)",
+    pattern: /@media\s*\(\s*prefers-color-scheme:\s*light\s*\)\s*\{/,
+  },
+  { name: '[data-theme="light"]', pattern: /\[data-theme="light"\]\s*\{/ },
+  { name: '[data-theme="dark"]', pattern: /\[data-theme="dark"\]\s*\{/ },
+];
+
+const FORBIDDEN_BORDER_ALIASES = ["var(--ax-surface-500)", "var(--ax-surface-700)"];
+
+function sliceBalanced(css: string, openBrace: number): string {
+  let depth = 0;
+  for (let i = openBrace; i < css.length; i++) {
+    const ch = css[i];
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) return css.slice(openBrace + 1, i);
+    }
+  }
+  throw new Error("Bloque CSS sin cierre");
+}
+
+function parseDeclarations(body: string): TokenMap {
+  const map: TokenMap = {};
+  const re = /(--[\w-]+)\s*:\s*([^;]+);/g;
+  for (const match of body.matchAll(re)) {
+    const name = match[1];
+    const value = match[2];
+    if (!name || !value) continue;
+    map[name] = value.trim().replace(/\s+/g, " ");
+  }
+  return map;
+}
+
+function readColorBlocks(css: string): { name: string; tokens: TokenMap }[] {
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  return COLOR_BLOCKS.map((block) => {
+    const match = block.pattern.exec(stripped);
+    if (!match) throw new Error(`Bloque no encontrado: ${block.name}`);
+    const openBrace = match.index + match[0].length - 1;
+    return { name: block.name, tokens: parseDeclarations(sliceBalanced(stripped, openBrace)) };
+  });
+}
+
+function requireToken(tokens: TokenMap, name: string): string {
+  const value = tokens[name];
+  if (!value) throw new Error(`Falta ${name}`);
+  return value;
+}
+
+describe("colors.css — borde de control", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  it("encuentra los cuatro bloques", () => {
+    expect(blocks.map((block) => block.name)).toEqual(COLOR_BLOCKS.map((block) => block.name));
+  });
+
+  for (const block of blocks) {
+    describe(block.name, () => {
+      it("declara --ax-separator", () => {
+        expect(block.tokens["--ax-separator"]).toBeTruthy();
+      });
+
+      it("default y strong no son alias de surface-500 ni surface-700", () => {
+        for (const name of ["--ax-border-default", "--ax-border-strong"] as const) {
+          const raw = requireToken(block.tokens, name).replace(/\s+/g, "");
+          for (const alias of FORBIDDEN_BORDER_ALIASES) {
+            expect(raw, name).not.toBe(alias);
+          }
+        }
+      });
+
+      it("default y strong contrastan ≥ 3:1 sobre surface-0", () => {
+        const resolved = resolveAll(block.tokens);
+        const surface = oklchToLuminance(requireToken(resolved, "--ax-surface-0"));
+        for (const name of ["--ax-border-default", "--ax-border-strong"] as const) {
+          const ratio = contrastRatio(oklchToLuminance(requireToken(resolved, name)), surface);
+          expect(ratio, name).toBeGreaterThanOrEqual(3);
+        }
+      });
+    });
+  }
 });

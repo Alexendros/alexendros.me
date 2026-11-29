@@ -31,7 +31,7 @@ describe("Card", () => {
   it("consume exclusivamente tokens --ax-* (sin colores/spacing/radii hardcodeados)", () => {
     const html = htmlOf(<Card>Hola</Card>);
     expect(html).toContain("var(--ax-surface-100)");
-    expect(html).toContain("var(--ax-border-subtle)");
+    expect(html).toContain("var(--ax-border-default)");
     expect(html).toContain("var(--ax-radius-lg)");
     expect(html).toContain("var(--ax-shadow-inner-highlight)");
     expect(html).toContain("var(--ax-text-primary)");

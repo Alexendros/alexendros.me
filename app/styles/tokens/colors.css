@@ -62,9 +62,10 @@
   /* =====================================================================
      4. BORDER OSCURO — alineados con la escala surface
      ===================================================================== */
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
+  --ax-border-subtle: oklch(0.32 0 0);
+  --ax-border-default: oklch(0.712 0 0);
+  --ax-border-strong: oklch(0.85 0 0);
+  --ax-separator: oklch(0.32 0 0);
   --ax-border-focus: var(--ax-accent);
 
   /* =====================================================================
@@ -181,9 +182,10 @@
     --ax-text-disabled: oklch(0.62 0.012 315);
     --ax-text-inverse: oklch(0.97 0.004 85);
 
-    --ax-border-subtle: var(--ax-surface-300);
-    --ax-border-default: var(--ax-surface-500);
-    --ax-border-strong: var(--ax-surface-700);
+    --ax-border-subtle: oklch(0.92 0 0);
+    --ax-border-default: oklch(0.552 0 0);
+    --ax-border-strong: oklch(0.35 0 0);
+    --ax-separator: oklch(0.92 0 0);
     --ax-border-focus: var(--ax-accent);
 
     --ax-success-fg: oklch(0.3 0.12 130);
@@ -278,9 +280,10 @@
   --ax-text-disabled: oklch(0.62 0.012 315);
   --ax-text-inverse: oklch(0.97 0.004 85);
 
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
+  --ax-border-subtle: oklch(0.92 0 0);
+  --ax-border-default: oklch(0.552 0 0);
+  --ax-border-strong: oklch(0.35 0 0);
+  --ax-separator: oklch(0.92 0 0);
   --ax-border-focus: var(--ax-accent);
 
   --ax-success-fg: oklch(0.3 0.12 130);
@@ -374,9 +377,10 @@
   --ax-text-disabled: oklch(0.46 0.014 310);
   --ax-text-inverse: oklch(0.07 0.012 315);
 
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
+  --ax-border-subtle: oklch(0.32 0 0);
+  --ax-border-default: oklch(0.712 0 0);
+  --ax-border-strong: oklch(0.85 0 0);
+  --ax-separator: oklch(0.32 0 0);
   --ax-border-focus: var(--ax-accent);
 
   --ax-success-fg: oklch(0.78 0.16 130);

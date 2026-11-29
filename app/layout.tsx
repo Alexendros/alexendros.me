@@ -105,7 +105,7 @@ body{background:var(--ax-surface-0);color:var(--ax-text-primary)}
 html{--ax-banner-offset:0px}
 html[data-ax-banner="1"]{--ax-banner-offset:3.25rem}
 body{padding-top:var(--ax-banner-offset)}
-.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;height:3.5rem;border-bottom:1px solid var(--border);background:color-mix(in oklch, var(--background) 88%, transparent)}
+.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;height:3.5rem;border-bottom:1px solid var(--ax-separator);background:color-mix(in oklch, var(--background) 88%, transparent)}
 @media(min-width:40rem){.site-nav{height:4rem}html[data-ax-banner="1"]{--ax-banner-offset:3.5rem}}
 .site-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:100%;max-width:48rem}
 .site-nav__links{display:none;align-items:center;gap:.5rem}

@@ -45,7 +45,7 @@
     z-index: var(--ax-z-sticky);
     width: 100%;
     height: 3.5rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--ax-separator);
     background: color-mix(in oklch, var(--background) 88%, transparent);
   }
   @media (min-width: 40rem) {
@@ -114,7 +114,7 @@
   }
 
   .site-nav[data-scrolled="true"] {
-    border-bottom-color: var(--ax-border-default);
+    border-bottom-color: var(--ax-separator);
     background: color-mix(in oklch, var(--background) 88%, transparent);
     transition:
       border-color var(--ax-duration-base) var(--ax-ease-out-expo),
@@ -143,7 +143,7 @@
 
   /* ── Footer ────────────────────────────────────────────── */
   .site-footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     padding-block: 2rem;
     margin-top: 4rem;
   }
@@ -290,7 +290,7 @@
   .legal-table td {
     padding: 0.75rem 0.5rem;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--ax-separator);
     vertical-align: top;
   }
   .legal-table th {
@@ -311,7 +311,7 @@
     }
     .legal-table tr {
       padding-block: 0.75rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--ax-separator);
     }
     .legal-table tr:last-child {
       border-bottom: 0;
@@ -489,7 +489,7 @@
   /* ── Contenedores de sección ─────────────────────── */
   .section-footer {
     margin-top: 4rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     padding-top: 2rem;
   }
 
@@ -731,7 +731,7 @@
   }
   .opinion-featured__card {
     background: var(--ax-surface-100);
-    border: 1px solid var(--ax-border-subtle);
+    border: 1px solid var(--ax-border-default);
     border-radius: var(--ax-radius-lg);
     box-shadow: var(--ax-shadow-inner-highlight);
   }
@@ -793,10 +793,10 @@
     grid-template-columns: 1fr;
     gap: 0.35rem 1rem;
     padding-block: 1rem;
-    border-bottom: 1px solid var(--ax-border-subtle);
+    border-bottom: 1px solid var(--ax-separator);
   }
   .opinion-archive__row:first-child {
-    border-top: 1px solid var(--ax-border-subtle);
+    border-top: 1px solid var(--ax-separator);
   }
   @media (min-width: 40rem) {
     .opinion-archive__row {
@@ -1029,7 +1029,7 @@
     max-height: calc(100dvh - 7rem - var(--ax-banner-offset, 0px));
     overflow-y: auto;
     padding: 0.75rem 0 0.75rem 1rem;
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--ax-separator);
     width: 14rem;
     flex-shrink: 0;
     display: none;
@@ -1044,7 +1044,7 @@
     margin-bottom: 0;
     padding: 0.75rem 1rem;
     background: var(--ax-surface-100);
-    border: 1px solid var(--ax-border-subtle);
+    border: 1px solid var(--ax-border-default);
     border-radius: var(--ax-radius-md);
     box-shadow: var(--ax-shadow-inner-highlight);
   }

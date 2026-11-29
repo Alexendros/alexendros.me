@@ -160,7 +160,7 @@
     padding-right: 0;
   }
   .prose tr {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--ax-separator);
   }
   .prose tr:last-child {
     border-bottom: 0;
@@ -168,7 +168,7 @@
 
   .prose hr {
     border: 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     margin-block: 2rem;
   }
 
