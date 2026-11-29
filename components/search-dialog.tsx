@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useId, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Dialog as DialogPrimitive } from "radix-ui";
 import { Search, FileText, Command, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -56,13 +55,54 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [fetched, setFetched] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const openRef = useRef(open);
+  const titleId = useId();
   const router = useRouter();
   const { t } = useI18n();
+
+  openRef.current = open;
 
   useEffect(() => {
     if (!open) {
       setQuery("");
+    }
+  }, [open]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open) {
+      if (!dialog.open) {
+        const active = document.activeElement;
+        if (active instanceof HTMLElement && !dialog.contains(active)) {
+          triggerRef.current = active;
+        }
+        dialog.showModal();
+      }
+      inputRef.current?.focus();
+      wasOpenRef.current = true;
+      return;
+    }
+
+    if (dialog.open) {
+      dialog.close();
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    const trigger = triggerRef.current;
+    triggerRef.current = null;
+    if (trigger?.isConnected && trigger !== document.body && trigger !== document.documentElement) {
+      trigger.focus();
     }
   }, [open]);
 
@@ -131,130 +171,147 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
   const scored = results();
   const opinionResults = scored.filter((r) => r.item.type === "opinion");
+  const selectedIndex =
+    opinionResults.length === 0 ? -1 : Math.min(activeIndex, opinionResults.length - 1);
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === "Escape") {
+      onOpenChange(false);
+      return;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (opinionResults.length === 0) return;
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      setActiveIndex((current) => {
+        const count = opinionResults.length;
+        return (Math.min(current, count - 1) + delta + count) % count;
+      });
+      return;
+    }
+    if (event.key === "Enter" && event.target === inputRef.current) {
+      const selected = opinionResults[selectedIndex];
+      if (!selected) return;
+      event.preventDefault();
+      handleSelect(selected.item.slug, selected.item.type);
+    }
+  };
 
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay
-          className={cn(
-            "fixed inset-0 z-[var(--ax-z-overlay)]",
-            "bg-black/50 backdrop-blur-sm",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out",
-            "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-          )}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className={cn(
+        "search-dialog search-dialog__content",
+        "fixed top-[15vh] left-1/2 z-[var(--ax-z-modal)] m-0 w-full max-w-lg -translate-x-1/2 p-0",
+        "border border-border bg-popover",
+      )}
+      onKeyDown={onKeyDown}
+      onClose={() => {
+        if (openRef.current) onOpenChange(false);
+      }}
+    >
+      <h2 id={titleId} className="sr-only">
+        {t("search.trigger")}
+      </h2>
+      <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+        <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <input
+          ref={inputRef}
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("search.placeholder")}
+          className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+          aria-label={t("search.placeholder")}
+          disabled={loadError}
         />
-        <DialogPrimitive.Content
-          className={cn(
-            "search-dialog__content fixed left-1/2 top-[15vh] z-[var(--ax-z-modal)] w-full max-w-lg -translate-x-1/2",
-            "border border-border bg-popover",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out",
-            "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-            "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-            "data-[state=closed]:slide-out-to-top-[5%] data-[state=open]:slide-in-from-top-[5%]",
-            "transition-[opacity,transform] duration-200 ease-out-expo",
-          )}
-          onOpenAutoFocus={(e) => {
-            e.preventDefault();
-            inputRef.current?.focus();
-          }}
-        >
-          <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-            <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <input
-              ref={inputRef}
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("search.placeholder")}
-              className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
-              aria-label={t("search.placeholder")}
-              disabled={loadError}
-            />
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 [border-radius:var(--ax-radius-sm)] border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-mono">
-              <Command className="size-3" aria-hidden="true" />K
-            </kbd>
-            {query && (
+        <kbd className="hidden sm:inline-flex items-center gap-0.5 [border-radius:var(--ax-radius-sm)] border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-mono">
+          <Command className="size-3" aria-hidden="true" />K
+        </kbd>
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            className="inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+            aria-label={t("search.clear")}
+          >
+            <X className="size-4 text-muted-foreground" />
+          </button>
+        )}
+      </div>
+
+      <div className="overflow-y-auto max-h-[60vh] p-2">
+        {loading && (
+          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {t("search.loading")}
+          </p>
+        )}
+
+        {!loading && loadError && (
+          <p role="alert" className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {t("search.loadError")}
+          </p>
+        )}
+
+        {!loading && !loadError && query.trim() && scored.length === 0 && (
+          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {t("search.noResults").replace("{query}", query)}
+          </p>
+        )}
+
+        {!loading && !loadError && !query.trim() && (
+          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {t("search.shortcut")}
+          </p>
+        )}
+
+        {opinionResults.length > 0 && (
+          <div>
+            <p className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              {t("search.sectionOpinion")}
+            </p>
+            {opinionResults.map(({ item }, index) => (
               <button
+                key={`opinion-${item.slug}`}
                 type="button"
-                onClick={() => setQuery("")}
-                className="inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
-                aria-label={t("search.clear")}
+                data-result-slug={item.slug}
+                data-active={index === selectedIndex ? "true" : undefined}
+                onClick={() => handleSelect(item.slug, item.type)}
+                className={cn(
+                  "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
+                  "transition-colors duration-100",
+                  "hover:bg-muted focus-visible:bg-muted",
+                  index === selectedIndex && "bg-muted",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
+                )}
               >
-                <X className="size-4 text-muted-foreground" />
-              </button>
-            )}
-          </div>
-
-          <div className="overflow-y-auto max-h-[60vh] p-2">
-            {loading && (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                {t("search.loading")}
-              </p>
-            )}
-
-            {!loading && loadError && (
-              <p role="alert" className="px-3 py-8 text-center text-sm text-muted-foreground">
-                {t("search.loadError")}
-              </p>
-            )}
-
-            {!loading && !loadError && query.trim() && scored.length === 0 && (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                {t("search.noResults").replace("{query}", query)}
-              </p>
-            )}
-
-            {!loading && !loadError && !query.trim() && (
-              <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                {t("search.shortcut")}
-              </p>
-            )}
-
-            {opinionResults.length > 0 && (
-              <div>
-                <p className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                  {t("search.sectionOpinion")}
+                <div className="flex items-center gap-2">
+                  <FileText className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="font-medium text-foreground text-sm">
+                    {highlightMatches(item.title, query)}
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground line-clamp-1">
+                  {highlightMatches(getContentSnippet(item.content, query), query)}
                 </p>
-                {opinionResults.map(({ item }) => (
-                  <button
-                    key={`opinion-${item.slug}`}
-                    type="button"
-                    onClick={() => handleSelect(item.slug, item.type)}
-                    className={cn(
-                      "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
-                      "transition-colors duration-100",
-                      "hover:bg-muted focus-visible:bg-muted",
-                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
-                      <FileText className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span className="font-medium text-foreground text-sm">
-                        {highlightMatches(item.title, query)}
+                {item.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex text-[10px] font-mono text-muted-foreground/60"
+                      >
+                        #{highlightMatches(tag, query)}
                       </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground line-clamp-1">
-                      {highlightMatches(getContentSnippet(item.content, query), query)}
-                    </p>
-                    {item.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex text-[10px] font-mono text-muted-foreground/60"
-                          >
-                            #{highlightMatches(tag, query)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
+                    ))}
+                  </div>
+                )}
+              </button>
+            ))}
           </div>
-        </DialogPrimitive.Content>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+        )}
+      </div>
+    </dialog>
   );
 }

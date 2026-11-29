@@ -634,3 +634,13 @@ describe("colors.css — sombra de ficha", () => {
     });
   }
 });
+
+describe("colors.css — scrim", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  for (const block of blocks) {
+    it(`${block.name} declara --ax-scrim`, () => {
+      expect(requireToken(block.tokens, "--ax-scrim")).toBe("oklch(0 0 0 / 0.55)");
+    });
+  }
+});

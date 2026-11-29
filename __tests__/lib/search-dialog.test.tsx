@@ -1,13 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import React from "react";
+import React, { useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createRoot, type Root } from "react-dom/client";
 import { highlightMatches, SearchDialog } from "@/components/search-dialog";
 import { I18nProvider } from "@/lib/i18n";
 
+const routerPush = vi.hoisted(() => vi.fn());
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
-    push: vi.fn(),
+    push: routerPush,
     replace: vi.fn(),
     prefetch: vi.fn(),
   }),
@@ -166,5 +170,145 @@ describe("SearchDialog load error state", () => {
     await flushEffects();
 
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+const SEARCH_INDEX = [
+  {
+    slug: "soberania-uno",
+    type: "opinion" as const,
+    title: "Soberania uno",
+    description: "Primera",
+    tags: ["soberania"],
+    content: "texto uno",
+  },
+  {
+    slug: "soberania-dos",
+    type: "opinion" as const,
+    title: "Soberania dos",
+    description: "Segunda",
+    tags: ["soberania"],
+    content: "texto dos",
+  },
+  {
+    slug: "otra-pieza",
+    type: "opinion" as const,
+    title: "Otra pieza",
+    description: "Sin coincidencia",
+    tags: ["archivo"],
+    content: "nada que ver",
+  },
+];
+
+function setNativeValue(input: HTMLInputElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+  setter?.call(input, value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function keydown(target: Element, key: string) {
+  target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+}
+
+describe("SearchDialog dialog nativo", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  const originalFetch = globalThis.fetch;
+
+  beforeEach(() => {
+    routerPush.mockReset();
+    container = document.createElement("div");
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    root?.unmount();
+    container.remove();
+    globalThis.fetch = originalFetch;
+  });
+
+  function SearchHarness() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button type="button" data-search-trigger onClick={() => setOpen(true)}>
+          Abrir búsqueda
+        </button>
+        <SearchDialog open={open} onOpenChange={setOpen} />
+      </>
+    );
+  }
+
+  it("declara el velo y oculta el diálogo cerrado", () => {
+    const css = readFileSync(join(process.cwd(), "app/styles/components.css"), "utf8");
+    expect(css).toMatch(/\.search-dialog::backdrop\s*\{[^}]*background:\s*var\(--ax-scrim\)/);
+    expect(css).toMatch(/\.search-dialog:not\(\[open\]\)\s*\{[^}]*display:\s*none/);
+  });
+
+  it("abre, escribe, mueve con la flecha, confirma con enter y cierra con escape", async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => SEARCH_INDEX,
+    }) as typeof fetch;
+
+    root = createRoot(container);
+    root.render(
+      <I18nProvider>
+        <SearchHarness />
+      </I18nProvider>,
+    );
+    await flushEffects();
+
+    const trigger = container.querySelector<HTMLButtonElement>("[data-search-trigger]");
+    const dialog = container.querySelector("dialog");
+    expect(trigger).not.toBeNull();
+    expect(dialog).not.toBeNull();
+    expect(dialog?.open).toBe(false);
+    expect(dialog?.getAttribute("role")).toBeNull();
+    expect(dialog?.hasAttribute("inert")).toBe(false);
+    expect(dialog?.className).not.toContain("bg-black/50");
+
+    trigger?.focus();
+    trigger?.click();
+    await flushEffects();
+
+    expect(dialog?.open).toBe(true);
+    const input = dialog?.querySelector("input");
+    expect(input).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+
+    setNativeValue(input as HTMLInputElement, "sober");
+    await flushEffects();
+
+    const results = dialog?.querySelectorAll<HTMLButtonElement>("[data-result-slug]");
+    expect(results).toHaveLength(2);
+    expect(results?.[0]?.getAttribute("data-active")).toBe("true");
+
+    keydown(input as HTMLInputElement, "ArrowDown");
+    await flushEffects();
+    expect(dialog?.querySelector("[data-active='true']")?.getAttribute("data-result-slug")).toBe(
+      "soberania-dos",
+    );
+
+    keydown(input as HTMLInputElement, "Enter");
+    await flushEffects();
+
+    expect(routerPush).toHaveBeenCalledWith("/opinion/soberania-dos");
+    expect(dialog?.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+
+    trigger?.focus();
+    trigger?.click();
+    await flushEffects();
+    expect(dialog?.open).toBe(true);
+
+    const reopenedInput = dialog?.querySelector("input");
+    keydown(reopenedInput as HTMLInputElement, "Escape");
+    await flushEffects();
+
+    expect(dialog?.open).toBe(false);
+    expect(dialog?.hasAttribute("inert")).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 });

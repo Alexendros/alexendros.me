@@ -141,6 +141,17 @@
     box-shadow: var(--ax-shadow-popover);
   }
 
+  .search-dialog::backdrop {
+    background: var(--ax-scrim);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Cerrado: fuera del orden de tabulación. Sin atributo inert. */
+  .search-dialog:not([open]) {
+    display: none;
+  }
+
   /* ── Footer ────────────────────────────────────────────── */
   .site-footer {
     border-top: 1px solid var(--ax-separator);
