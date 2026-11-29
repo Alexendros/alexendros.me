@@ -158,10 +158,11 @@ const es: TranslationDict = {
 
   errors: {
     notFoundTitle: "Página no encontrada",
-    notFoundDesc: "Este enlace no lleva a ninguna parte: la página no existe o se ha mudado.",
+    notFoundDesc: "La página que buscas no existe o ha sido movida.",
     notFoundCta: "Volver al inicio",
-    errorTitle: "Algo ha fallado",
-    errorDesc: "Ha ocurrido un error inesperado. Vuelve a intentarlo o regresa al inicio.",
+    errorTitle: "Algo ha ido mal",
+    errorDesc: "Se ha producido un error inesperado. Puedes reintentarlo o volver al inicio.",
+    errorRetry: "Reintentar",
     errorCta: "Volver al inicio",
   },
 
