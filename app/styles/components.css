@@ -437,8 +437,8 @@
     transform: translateY(-1px);
   }
   .fab-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .fab-btn:active {
     transform: translateY(0);
@@ -749,8 +749,8 @@
     color: var(--primary);
   }
   .opinion-featured__link:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .opinion-featured__title {
     font-family: var(--font-sans);
@@ -827,8 +827,8 @@
     color: var(--primary);
   }
   .opinion-archive__title:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
     border-radius: var(--ax-radius-sm);
   }
   .opinion-archive__desc {
@@ -1496,8 +1496,8 @@
     opacity: 1;
   }
   .spot-card:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   @media (hover: none) {
     .spot-card::before {
@@ -1613,8 +1613,8 @@
     transform: translateY(-2px);
   }
   .back-to-top:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .back-to-top__ring {
     position: absolute;
@@ -1898,8 +1898,8 @@
   transform: translateY(0) scale(0.98);
 }
 .anti-monetization-banner__link:focus-visible {
-  outline: none;
-  box-shadow: var(--ax-ring-focus);
+  outline: 2px solid var(--ax-ring);
+  outline-offset: 2px;
 }
 
 .anti-monetization-banner__dismiss {
@@ -1933,9 +1933,18 @@
   transform: translateY(-50%) rotate(90deg) scale(0.92);
 }
 .anti-monetization-banner__dismiss:focus-visible {
-  outline: none;
-  box-shadow: var(--ax-ring-focus);
+  outline: 2px solid var(--ax-ring);
+  outline-offset: 2px;
   color: var(--ax-text-primary);
+}
+
+@media (forced-colors: active) {
+  .anti-monetization-banner__link:focus-visible,
+  .anti-monetization-banner__dismiss:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }
 
 @keyframes anti-monetization-banner--slide-down {

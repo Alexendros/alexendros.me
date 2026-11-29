@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 
 /* Button · Patrón axds §8.2
    - Hover y active de default/destructive: token sólido, sin mezcla con blanco
-   - Focus-visible: outline 2px brand + 2px offset surface-0
+   - Focus-visible: outline 2px solid var(--ax-ring), offset 2px
    - Radius: --ax-radius-md
    - Transitions: --ax-duration-fast --ax-ease-out-expo */
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-md)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo),transform_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:[box-shadow:var(--ax-ring-focus)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-md)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo),transform_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

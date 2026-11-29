@@ -61,22 +61,6 @@
     color: var(--ax-text-primary);
   }
 
-  /* Focus ring axds — 2px brand + 2px offset surface-0. Solo :focus-visible. */
-  :focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
-    border-radius: var(--ax-radius-sm);
-  }
-
-  /* forced-colors (alto contraste): box-shadow es invisible; outline sí pinta. */
-  @media (forced-colors: active) {
-    :focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
-
   /* Grain noise sutil — textura de pergamino, no ruido digital */
   body::after {
     content: "";
@@ -87,6 +71,15 @@
     opacity: 0.035;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
+  }
+}
+
+/* Alto contraste: fuera de capa para ganar a la utilidad de outline. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
   }
 }
 

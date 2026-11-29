@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
    - Tokens exclusivos: --ax-surface-100, --ax-border-default, --ax-radius-md, --ax-shadow, --ax-text-* (sin hardcode). */
 
 const cardVariants = cva(
-  "group/card flex flex-col rounded-[var(--ax-radius-md)] border border-[var(--ax-border-default)] bg-[var(--ax-surface-100)] text-[var(--ax-text-primary)] [box-shadow:var(--ax-shadow)] [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo)] focus-visible:[box-shadow:var(--ax-ring-focus)] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:cursor-not-allowed",
+  "group/card flex flex-col rounded-[var(--ax-radius-md)] border border-[var(--ax-border-default)] bg-[var(--ax-surface-100)] text-[var(--ax-text-primary)] [box-shadow:var(--ax-shadow)] [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[disabled=true]:cursor-not-allowed aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:cursor-not-allowed",
   {
     variants: {
       variant: {

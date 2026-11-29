@@ -166,7 +166,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("search.placeholder")}
-              className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground outline-none"
+              className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
               aria-label={t("search.placeholder")}
               disabled={loadError}
             />
@@ -177,7 +177,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors"
+                className="inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
                 aria-label={t("search.clear")}
               >
                 <X className="size-4 text-muted-foreground" />
@@ -224,7 +224,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                       "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
                       "transition-colors duration-100",
                       "hover:bg-muted focus-visible:bg-muted",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
                     )}
                   >
                     <div className="flex items-center gap-2">

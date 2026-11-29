@@ -40,9 +40,13 @@ describe("Card", () => {
     expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
   });
 
-  it("incluye la clase focus-visible con el anillo de marca", () => {
+  it("incluye el outline de foco de 2 px", () => {
     const html = htmlOf(<Card tabIndex={0}>Foco</Card>);
-    expect(html).toContain("focus-visible:[box-shadow:var(--ax-ring-focus)]");
+    expect(html).toContain("focus-visible:outline-2");
+    expect(html).toContain("focus-visible:outline-offset-2");
+    expect(html).toContain("focus-visible:[outline-color:var(--ax-ring)]");
+    expect(html).not.toContain("ax-ring-focus");
+    expect(html).not.toContain("outline-none");
   });
 
   it("expone estilos de estado disabled vía data-disabled", () => {

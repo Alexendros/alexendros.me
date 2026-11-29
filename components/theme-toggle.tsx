@@ -41,7 +41,7 @@ export function ThemeToggle() {
             "inline-flex items-center gap-2 [border-radius:var(--ax-radius-sm)] px-3 py-1.5 text-sm font-medium theme-toggle-trigger",
             "transition-colors duration-fast ease-out-expo",
             "bg-muted hover:[background:color-mix(in_oklab,var(--muted)_88%,var(--primary)_12%)]",
-            "focus-visible:outline-none focus-visible:[box-shadow:var(--ax-ring-focus)]",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
             "data-[state=open]:bg-muted",
             "aria-invalid:border-destructive",
           )}
@@ -77,7 +77,7 @@ export function ThemeToggle() {
               className={cn(
                 "flex w-full items-center gap-3 [border-radius:var(--ax-radius-sm)] px-3 py-2 text-sm theme-toggle-option",
                 "transition-colors duration-fast ease-out-expo",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
                 "hover:bg-muted",
                 theme === option.value ? "bg-muted text-foreground" : "text-muted-foreground",
               )}
