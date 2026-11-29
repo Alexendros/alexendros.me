@@ -1,29 +1,32 @@
 /* colors.css — Alexendros.me Design System v1 · Paleta completa
-   Atmósfera violeta profunda (hue 315) + acento latón mate (hue 85, croma baja).
+   Cromo neutro (croma 0) + acento latón mate (hue 85).
    Dark-first. oklch exclusivo. Profundidad por luminosidad.
-   Light mode: calidez dorada (hue 85) + texto violeta (hue 315). */
+   Light mode: papel neutro. El acento no cambia. */
 
 :root {
   /* =====================================================================
-     1. ATMÓSFERA OSCURA — violeta profunda hue 315, +0.02 L por paso.
+     1. CROMO NEUTRO — croma 0. Ningún paso es alias de un borde.
      Elevación = diferencia de luminosidad, NUNCA box-shadow.
      ===================================================================== */
-  --ax-surface-0: oklch(0.1 0.014 315); /* noche profunda púrpura */
-  --ax-surface-50: oklch(0.12 0.016 315);
-  --ax-surface-100: oklch(0.14 0.018 315); /* card base */
-  --ax-surface-200: oklch(0.17 0.02 315);
-  --ax-surface-300: oklch(0.2 0.022 315); /* border subtle */
-  --ax-surface-400: oklch(0.23 0.024 315);
-  --ax-surface-500: oklch(0.26 0.026 315); /* border default */
-  --ax-surface-600: oklch(0.29 0.028 315);
-  --ax-surface-700: oklch(0.33 0.03 315); /* border strong */
-  --ax-surface-800: oklch(0.37 0.032 315);
-  --ax-surface-900: oklch(0.42 0.034 315); /* elementos flotantes máx */
+  --ax-surface-0: oklch(0.141 0 0);
+  --ax-surface-50: oklch(0.175 0 0);
+  --ax-surface-100: oklch(0.21 0 0);
+  --ax-surface-200: oklch(0.274 0 0);
+  --ax-surface-300: oklch(0.32 0 0);
+  --ax-surface-400: oklch(0.36 0 0);
+  --ax-surface-500: oklch(0.4 0 0);
+  --ax-surface-600: oklch(0.44 0 0);
+  --ax-surface-700: oklch(0.48 0 0);
+  --ax-surface-800: oklch(0.52 0 0);
+  --ax-surface-900: oklch(0.56 0 0);
 
-  /* Atmósfera radial (focos PurpleAtmosphere) — opcional para hero/landing */
-  --ax-atmo-haze: oklch(0.32 0.09 318);
-  --ax-atmo-velvet: oklch(0.18 0.06 315);
-  --ax-atmo-vignette: oklch(0.04 0.02 315);
+  --ax-popover: oklch(0.21 0 0);
+  --ax-popover-foreground: var(--ax-text-primary);
+
+  /* Atmósfera radial — croma 0. El acento no se retinta aquí. */
+  --ax-atmo-haze: oklch(0.32 0 0);
+  --ax-atmo-velvet: oklch(0.18 0 0);
+  --ax-atmo-vignette: oklch(0.04 0 0);
 
   /* =====================================================================
      2. ACENTO OSCURO — dorado batido (default, hue 85, cálido)
@@ -45,17 +48,17 @@
 
   /* Alias de marca para componentes que lean tokens "brand" */
   --ax-brand-primary: var(--ax-accent);
-  --ax-brand-primary-hc: var(--ax-accent); /* AA sobre surface-0: 9.85:1 */
+  --ax-brand-primary-hc: var(--ax-accent); /* AA sobre surface-0: 9.20:1 */
   --ax-brand-primary-fg: var(--ax-accent-fg);
   --ax-brand-accent: var(--ax-accent-dim);
   --ax-brand-accent-fg: var(--ax-accent-fg);
 
   /* =====================================================================
-     3. TEXT OSCURO — neutro tintado púrpura mínimo
+     3. TEXTO OSCURO — croma 0
      ===================================================================== */
-  --ax-text-primary: oklch(0.97 0.008 310);
-  --ax-text-secondary: oklch(0.8 0.01 310);
-  --ax-text-tertiary: oklch(0.75 0.01 310); /* ≥7:1 vs surface-0 (AAA muted) */
+  --ax-text-primary: oklch(0.985 0 0);
+  --ax-text-secondary: oklch(0.85 0 0);
+  --ax-text-tertiary: oklch(0.712 0 0); /* ≥7:1 vs surface-0 */
   --ax-text-disabled: oklch(0.46 0.014 310);
   --ax-text-inverse: oklch(0.07 0.012 315);
 
@@ -139,30 +142,33 @@
 }
 
 /* ===========================================================================
-   LIGHT MODE — papel cálido (hue 85, croma baja) + texto violeta (hue 315).
+   LIGHT MODE — papel neutro (croma 0). El acento latón no cambia.
    Contraste ≥ 4.5:1 (WCAG AA) en combinaciones semánticas.
    Activado por: @media (prefers-color-scheme: light) O [data-theme="light"]
    =========================================================================== */
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    /* ----- Superficies: papel cálido (hue 85), croma baja; L 0.985 → 0.42 ----- */
-    --ax-surface-0: oklch(0.985 0.006 85);
-    --ax-surface-50: oklch(0.97 0.005 85);
-    --ax-surface-100: oklch(0.94 0.007 85); /* card base — salto claro vs page */
-    --ax-surface-200: oklch(0.9 0.008 85);
-    --ax-surface-300: oklch(0.86 0.009 85); /* border subtle */
-    --ax-surface-400: oklch(0.8 0.01 85);
-    --ax-surface-500: oklch(0.74 0.011 85); /* border default */
-    --ax-surface-600: oklch(0.66 0.012 85);
-    --ax-surface-700: oklch(0.58 0.013 85); /* border strong */
-    --ax-surface-800: oklch(0.5 0.014 85);
-    --ax-surface-900: oklch(0.42 0.015 85);
+    /* ----- Superficies: neutro, croma 0. Ningún paso es alias de un borde. ----- */
+    --ax-surface-0: oklch(1 0 0);
+    --ax-surface-50: oklch(0.992 0 0);
+    --ax-surface-100: oklch(0.985 0 0);
+    --ax-surface-200: oklch(0.967 0 0);
+    --ax-surface-300: oklch(0.92 0 0);
+    --ax-surface-400: oklch(0.86 0 0);
+    --ax-surface-500: oklch(0.78 0 0);
+    --ax-surface-600: oklch(0.68 0 0);
+    --ax-surface-700: oklch(0.58 0 0);
+    --ax-surface-800: oklch(0.48 0 0);
+    --ax-surface-900: oklch(0.36 0 0);
 
-    /* Atmósfera radial suave */
-    --ax-atmo-haze: oklch(0.9 0.03 85);
-    --ax-atmo-velvet: oklch(0.94 0.02 85);
-    --ax-atmo-vignette: oklch(0.97 0.008 85);
+    --ax-popover: oklch(1 0 0);
+    --ax-popover-foreground: var(--ax-text-primary);
+
+    /* Atmósfera radial — misma luminosidad, croma 0. */
+    --ax-atmo-haze: oklch(0.9 0 0);
+    --ax-atmo-velvet: oklch(0.94 0 0);
+    --ax-atmo-vignette: oklch(0.97 0 0);
 
     /* ----- Acento: oro cromático; hover = más oscuro (AA + texto blanco) ----- */
     --ax-accent: oklch(0.48 0.12 85);
@@ -184,10 +190,10 @@
       oklch(0.44 0.1 85) 100%
     );
 
-    /* ----- Texto: violeta (hue 315), croma suave ----- */
-    --ax-text-primary: oklch(0.18 0.01 315);
-    --ax-text-secondary: oklch(0.32 0.01 315);
-    --ax-text-tertiary: oklch(0.4 0.01 315);
+    /* ----- Texto: neutro, croma 0 ----- */
+    --ax-text-primary: oklch(0.141 0 0);
+    --ax-text-secondary: oklch(0.32 0 0);
+    --ax-text-tertiary: oklch(0.442 0 0);
     --ax-text-disabled: oklch(0.62 0.012 315);
     --ax-text-inverse: oklch(0.97 0.004 85);
 
@@ -256,21 +262,24 @@
 
 /* Selector manual para forzar light mode (data-theme="light" en <html>) */
 [data-theme="light"] {
-  --ax-surface-0: oklch(0.985 0.006 85);
-  --ax-surface-50: oklch(0.97 0.005 85);
-  --ax-surface-100: oklch(0.94 0.007 85);
-  --ax-surface-200: oklch(0.9 0.008 85);
-  --ax-surface-300: oklch(0.86 0.009 85);
-  --ax-surface-400: oklch(0.8 0.01 85);
-  --ax-surface-500: oklch(0.74 0.011 85);
-  --ax-surface-600: oklch(0.66 0.012 85);
-  --ax-surface-700: oklch(0.58 0.013 85);
-  --ax-surface-800: oklch(0.5 0.014 85);
-  --ax-surface-900: oklch(0.42 0.015 85);
+  --ax-surface-0: oklch(1 0 0);
+  --ax-surface-50: oklch(0.992 0 0);
+  --ax-surface-100: oklch(0.985 0 0);
+  --ax-surface-200: oklch(0.967 0 0);
+  --ax-surface-300: oklch(0.92 0 0);
+  --ax-surface-400: oklch(0.86 0 0);
+  --ax-surface-500: oklch(0.78 0 0);
+  --ax-surface-600: oklch(0.68 0 0);
+  --ax-surface-700: oklch(0.58 0 0);
+  --ax-surface-800: oklch(0.48 0 0);
+  --ax-surface-900: oklch(0.36 0 0);
 
-  --ax-atmo-haze: oklch(0.9 0.03 85);
-  --ax-atmo-velvet: oklch(0.94 0.02 85);
-  --ax-atmo-vignette: oklch(0.97 0.008 85);
+  --ax-popover: oklch(1 0 0);
+  --ax-popover-foreground: var(--ax-text-primary);
+
+  --ax-atmo-haze: oklch(0.9 0 0);
+  --ax-atmo-velvet: oklch(0.94 0 0);
+  --ax-atmo-vignette: oklch(0.97 0 0);
 
   --ax-accent: oklch(0.48 0.12 85);
   --ax-accent-dim: oklch(0.4 0.1 85);
@@ -291,9 +300,9 @@
     oklch(0.44 0.1 85) 100%
   );
 
-  --ax-text-primary: oklch(0.18 0.01 315);
-  --ax-text-secondary: oklch(0.32 0.01 315);
-  --ax-text-tertiary: oklch(0.4 0.01 315);
+  --ax-text-primary: oklch(0.141 0 0);
+  --ax-text-secondary: oklch(0.32 0 0);
+  --ax-text-tertiary: oklch(0.442 0 0);
   --ax-text-disabled: oklch(0.62 0.012 315);
   --ax-text-inverse: oklch(0.97 0.004 85);
 
@@ -361,21 +370,24 @@
 
 /* Forzar dark mode manual (data-theme="dark" en <html>) */
 [data-theme="dark"] {
-  --ax-surface-0: oklch(0.1 0.014 315);
-  --ax-surface-50: oklch(0.12 0.016 315);
-  --ax-surface-100: oklch(0.14 0.018 315);
-  --ax-surface-200: oklch(0.17 0.02 315);
-  --ax-surface-300: oklch(0.2 0.022 315);
-  --ax-surface-400: oklch(0.23 0.024 315);
-  --ax-surface-500: oklch(0.26 0.026 315);
-  --ax-surface-600: oklch(0.29 0.028 315);
-  --ax-surface-700: oklch(0.33 0.03 315);
-  --ax-surface-800: oklch(0.37 0.032 315);
-  --ax-surface-900: oklch(0.42 0.034 315);
+  --ax-surface-0: oklch(0.141 0 0);
+  --ax-surface-50: oklch(0.175 0 0);
+  --ax-surface-100: oklch(0.21 0 0);
+  --ax-surface-200: oklch(0.274 0 0);
+  --ax-surface-300: oklch(0.32 0 0);
+  --ax-surface-400: oklch(0.36 0 0);
+  --ax-surface-500: oklch(0.4 0 0);
+  --ax-surface-600: oklch(0.44 0 0);
+  --ax-surface-700: oklch(0.48 0 0);
+  --ax-surface-800: oklch(0.52 0 0);
+  --ax-surface-900: oklch(0.56 0 0);
 
-  --ax-atmo-haze: oklch(0.32 0.09 318);
-  --ax-atmo-velvet: oklch(0.18 0.06 315);
-  --ax-atmo-vignette: oklch(0.04 0.02 315);
+  --ax-popover: oklch(0.21 0 0);
+  --ax-popover-foreground: var(--ax-text-primary);
+
+  --ax-atmo-haze: oklch(0.32 0 0);
+  --ax-atmo-velvet: oklch(0.18 0 0);
+  --ax-atmo-vignette: oklch(0.04 0 0);
 
   --ax-accent: oklch(0.76 0.12 85);
   --ax-accent-dim: oklch(0.58 0.1 85);
@@ -396,9 +408,9 @@
     oklch(0.74 0.11 85) 100%
   );
 
-  --ax-text-primary: oklch(0.97 0.008 310);
-  --ax-text-secondary: oklch(0.8 0.01 310);
-  --ax-text-tertiary: oklch(0.75 0.01 310); /* ≥7:1 vs surface-0 (AAA muted) */
+  --ax-text-primary: oklch(0.985 0 0);
+  --ax-text-secondary: oklch(0.85 0 0);
+  --ax-text-tertiary: oklch(0.712 0 0); /* ≥7:1 vs surface-0 */
   --ax-text-disabled: oklch(0.46 0.014 310);
   --ax-text-inverse: oklch(0.07 0.012 315);
 

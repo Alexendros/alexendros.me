@@ -15,11 +15,11 @@
   --foreground: var(--ax-text-primary);
   --card: var(--ax-surface-100);
   --card-foreground: var(--ax-text-primary);
-  --popover: var(--ax-surface-200);
-  --popover-foreground: var(--ax-text-primary);
+  --popover: var(--ax-popover);
+  --popover-foreground: var(--ax-popover-foreground);
   --primary: var(--ax-primary);
   --primary-foreground: var(--ax-primary-foreground);
-  --secondary: var(--ax-surface-300);
+  --secondary: var(--ax-surface-200);
   --secondary-foreground: var(--ax-text-primary);
   --muted: var(--ax-surface-200);
   --muted-foreground: var(--ax-text-tertiary);

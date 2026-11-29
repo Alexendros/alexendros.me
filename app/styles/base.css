@@ -46,12 +46,12 @@
     background:
       radial-gradient(
         ellipse 60% 50% at 20% 0%,
-        color-mix(in oklab, var(--ax-brand-primary) 12%, transparent),
+        color-mix(in oklab, var(--ax-accent) 8%, transparent),
         transparent 60%
       ),
       radial-gradient(
         ellipse 55% 45% at 85% 100%,
-        color-mix(in oklab, var(--ax-brand-accent) 8%, transparent),
+        color-mix(in oklab, var(--ax-accent) 8%, transparent),
         transparent 60%
       );
   }

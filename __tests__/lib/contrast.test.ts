@@ -471,3 +471,63 @@ describe("colors.css — tinta y destructivo", () => {
     });
   }
 });
+
+const SURFACE_STEPS = [
+  "--ax-surface-0",
+  "--ax-surface-50",
+  "--ax-surface-100",
+  "--ax-surface-200",
+  "--ax-surface-300",
+  "--ax-surface-400",
+  "--ax-surface-500",
+  "--ax-surface-600",
+  "--ax-surface-700",
+  "--ax-surface-800",
+  "--ax-surface-900",
+] as const;
+
+/** Oscuro: :root y data-theme=dark. El resto de bloques es el claro. */
+function isDarkColorBlock(name: string): boolean {
+  return name === ":root" || name === '[data-theme="dark"]';
+}
+
+describe("colors.css — cromo neutro y acento", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  for (const block of blocks) {
+    const dark = isDarkColorBlock(block.name);
+
+    describe(block.name, () => {
+      it("declara --ax-popover como literal, no como alias", () => {
+        const raw = requireToken(block.tokens, "--ax-popover");
+        expect(raw.startsWith("var(")).toBe(false);
+        expect(raw).toBe(dark ? "oklch(0.21 0 0)" : "oklch(1 0 0)");
+      });
+
+      it("declara --ax-popover-foreground", () => {
+        expect(requireToken(block.tokens, "--ax-popover-foreground")).toBe(
+          "var(--ax-text-primary)",
+        );
+      });
+
+      it("los 11 pasos de superficie no son alias de un borde", () => {
+        for (const name of SURFACE_STEPS) {
+          const raw = requireToken(block.tokens, name);
+          expect(raw.startsWith("oklch("), name).toBe(true);
+          expect(raw.includes("var("), name).toBe(false);
+        }
+      });
+
+      it("el acento sobre surface-0 mantiene el ratio publicado", () => {
+        const resolved = resolveAll(block.tokens);
+        const accent = requireToken(resolved, "--ax-accent");
+        const surface = requireToken(resolved, "--ax-surface-0");
+        expect(accent).toBe(dark ? "oklch(0.76 0.12 85)" : "oklch(0.48 0.12 85)");
+        expect(surface).toBe(dark ? "oklch(0.141 0 0)" : "oklch(1 0 0)");
+        const ratio = contrastRatio(oklchToLuminance(accent), oklchToLuminance(surface));
+        const published = dark ? 9.2 : 6.62;
+        expect(Number(ratio.toFixed(2))).toBe(published);
+      });
+    });
+  }
+});
