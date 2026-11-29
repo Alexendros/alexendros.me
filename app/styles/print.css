@@ -13,9 +13,14 @@
     --foreground: #000000;
     --muted-foreground: #333333;
     --border: #cccccc;
-    --ax-separator: #cccccc;
     --ax-surface-0: #ffffff;
     --ax-text-primary: #000000;
+  }
+
+  /* 0,2,0: empata con :root:not([data-theme="dark"]) del claro y gana por orden. */
+  :root:not([data-theme="dark"]),
+  [data-theme="dark"] {
+    --ax-separator: #cccccc;
   }
 
   body {
