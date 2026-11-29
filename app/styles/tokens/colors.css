@@ -31,13 +31,13 @@
   --ax-accent-dim: light-dark(oklch(0.4 0.1 85), oklch(0.58 0.1 85));
   --ax-accent-bright: light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88));
   --ax-accent-fg: light-dark(oklch(1 0 0), oklch(0.12 0.014 50));
-  /* Gradiente: light-dark() de imagen no entra en el respaldo de color. */
+  /* Paradas de color: light-dark() de color, no el gradiente entero. */
   --ax-accent-shimmer: linear-gradient(
     180deg,
-    oklch(0.88 0.08 88) 0%,
-    oklch(0.78 0.11 85) 38%,
-    oklch(0.58 0.1 85) 70%,
-    oklch(0.74 0.11 85) 100%
+    light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88)) 0%,
+    light-dark(oklch(0.48 0.12 85), oklch(0.78 0.11 85)) 38%,
+    light-dark(oklch(0.52 0.1 85), oklch(0.58 0.1 85)) 70%,
+    light-dark(oklch(0.44 0.1 85), oklch(0.74 0.11 85)) 100%
   );
   /* Alias de marca. Siguen al acento. */
   --ax-brand-primary: var(--ax-accent);
@@ -79,17 +79,17 @@
   --ax-info-bg: light-dark(oklch(0.96 0.02 255), oklch(0.28 0.04 252));
   --ax-info-border: var(--ax-info-fg);
   /* Vidrio, sombras y velo. --ax-scrim no cambia de tema. */
-  /* Gradiente: light-dark() de imagen no entra en el respaldo de color. */
   --ax-glass-bg: linear-gradient(
     140deg,
-    oklch(1 0 0 / 0.06) 0%,
-    oklch(1 0 0 / 0.02) 50%,
-    oklch(1 0 0 / 0.04) 100%
+    light-dark(oklch(0 0 0 / 0.04), oklch(1 0 0 / 0.06)) 0%,
+    light-dark(oklch(0 0 0 / 0.015), oklch(1 0 0 / 0.02)) 50%,
+    light-dark(oklch(0 0 0 / 0.025), oklch(1 0 0 / 0.04)) 100%
   );
   --ax-glass-border: light-dark(oklch(0 0 0 / 0.06), oklch(1 0 0 / 0.08));
   --ax-glass-blur: blur(20px) saturate(140%);
-  /* light-dark() no admite esta sombra: cambian los largos y las capas van separadas por comas. */
+  /* El claro cambia el largo, no solo el color. El valor vive una vez. */
   --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
+  --ax-glass-shadow-light: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
   --ax-shadow: 0 1px 2px light-dark(oklch(0.141 0 0 / 0.06), oklch(0 0 0 / 0.4));
   --ax-scrim: oklch(0 0 0 / 0.55); /* Velo del diálogo. Igual en claro y oscuro. */
   --ax-shadow-overlay:
@@ -105,8 +105,8 @@
     0 10px 28px -6px light-dark(oklch(0 0 0 / 0.15), oklch(0 0 0 / 0.45)),
     0 0 0 1px var(--ax-border-default);
   --ax-shadow-inner-highlight: inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.3), oklch(1 0 0 / 0.04));
-  /* light-dark() no admite el glow: cambian el desenfoque y el porcentaje. */
   --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
+  --ax-shadow-glow-brand-light: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
   --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
   --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
 }
@@ -114,21 +114,8 @@
 /* color-scheme elige la rama de light-dark(). El atributo gana al sistema. */
 [data-theme="light"] {
   color-scheme: light;
-  --ax-accent-shimmer: linear-gradient(
-    180deg,
-    oklch(0.4 0.12 85) 0%,
-    oklch(0.48 0.12 85) 38%,
-    oklch(0.52 0.1 85) 70%,
-    oklch(0.44 0.1 85) 100%
-  );
-  --ax-glass-bg: linear-gradient(
-    140deg,
-    oklch(0 0 0 / 0.04) 0%,
-    oklch(0 0 0 / 0.015) 50%,
-    oklch(0 0 0 / 0.025) 100%
-  );
-  --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
-  --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
+  --ax-glass-shadow: var(--ax-glass-shadow-light);
+  --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
 }
 
 [data-theme="dark"] {
@@ -138,21 +125,8 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --ax-accent-shimmer: linear-gradient(
-      180deg,
-      oklch(0.4 0.12 85) 0%,
-      oklch(0.48 0.12 85) 38%,
-      oklch(0.52 0.1 85) 70%,
-      oklch(0.44 0.1 85) 100%
-    );
-    --ax-glass-bg: linear-gradient(
-      140deg,
-      oklch(0 0 0 / 0.04) 0%,
-      oklch(0 0 0 / 0.015) 50%,
-      oklch(0 0 0 / 0.025) 100%
-    );
-    --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
-    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
+    --ax-glass-shadow: var(--ax-glass-shadow-light);
+    --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
   }
 }
 

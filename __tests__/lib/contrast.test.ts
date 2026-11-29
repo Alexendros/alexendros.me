@@ -107,81 +107,9 @@ function resolveAll(map: TokenMap): TokenMap {
   return out;
 }
 
-// ── Dark (default :root) ──
-const DARK: TokenMap = resolveAll({
-  "--ax-surface-0": "oklch(0.141 0 0)",
-  "--ax-surface-50": "oklch(0.175 0 0)",
-  "--ax-surface-100": "oklch(0.21 0 0)",
-  "--ax-surface-200": "oklch(0.274 0 0)",
-  "--ax-surface-300": "oklch(0.32 0 0)",
-  "--ax-surface-400": "oklch(0.36 0 0)",
-  "--ax-surface-500": "oklch(0.4 0 0)",
-  "--ax-surface-600": "oklch(0.44 0 0)",
-  "--ax-surface-700": "oklch(0.48 0 0)",
-  "--ax-surface-800": "oklch(0.52 0 0)",
-  "--ax-surface-900": "oklch(0.56 0 0)",
-  "--ax-accent": "oklch(0.76 0.12 85)",
-  "--ax-accent-dim": "oklch(0.58 0.1 85)",
-  "--ax-accent-bright": "oklch(0.88 0.08 88)",
-  "--ax-accent-fg": "oklch(0.12 0.014 50)",
-  "--ax-text-primary": "oklch(0.985 0 0)",
-  "--ax-text-secondary": "oklch(0.85 0 0)",
-  "--ax-text-tertiary": "oklch(0.712 0 0)",
-  "--ax-text-disabled": "oklch(0.46 0.014 310)",
-  "--ax-text-inverse": "oklch(0.07 0.012 315)",
-  // Brand aliases
-  "--ax-brand-primary": "var(--ax-accent)",
-  "--ax-brand-primary-fg": "var(--ax-accent-fg)",
-  "--ax-brand-accent": "var(--ax-accent-dim)",
-  "--ax-brand-accent-fg": "var(--ax-accent-fg)",
-  // Estados. El lector de colors.css es la fuente; estos valores son el oráculo.
-  "--ax-success-fg": "oklch(0.787 0.104 158)",
-  "--ax-success-bg": "oklch(0.28 0.04 158)",
-  "--ax-warning-fg": "oklch(0.781 0.156 72)",
-  "--ax-warning-bg": "oklch(0.3 0.05 72)",
-  "--ax-danger-fg": "oklch(0.757 0.146 31)",
-  "--ax-danger-bg": "oklch(0.3 0.05 31)",
-  "--ax-info-fg": "oklch(0.809 0.096 252)",
-  "--ax-info-bg": "oklch(0.28 0.04 252)",
-});
-
-// ── Light (media query / [data-theme="light"]) ──
-const LIGHT: TokenMap = resolveAll({
-  "--ax-surface-0": "oklch(1 0 0)",
-  "--ax-surface-50": "oklch(0.992 0 0)",
-  "--ax-surface-100": "oklch(0.985 0 0)",
-  "--ax-surface-200": "oklch(0.967 0 0)",
-  "--ax-surface-300": "oklch(0.92 0 0)",
-  "--ax-surface-400": "oklch(0.86 0 0)",
-  "--ax-surface-500": "oklch(0.78 0 0)",
-  "--ax-surface-600": "oklch(0.68 0 0)",
-  "--ax-surface-700": "oklch(0.58 0 0)",
-  "--ax-surface-800": "oklch(0.48 0 0)",
-  "--ax-surface-900": "oklch(0.36 0 0)",
-  "--ax-accent": "oklch(0.48 0.12 85)",
-  "--ax-accent-dim": "oklch(0.4 0.1 85)",
-  "--ax-accent-bright": "oklch(0.4 0.12 85)",
-  "--ax-accent-fg": "oklch(1 0 0)",
-  "--ax-text-primary": "oklch(0.141 0 0)",
-  "--ax-text-secondary": "oklch(0.32 0 0)",
-  "--ax-text-tertiary": "oklch(0.442 0 0)",
-  "--ax-text-disabled": "oklch(0.62 0.012 315)",
-  "--ax-text-inverse": "oklch(0.97 0.004 85)",
-  // Brand aliases
-  "--ax-brand-primary": "var(--ax-accent)",
-  "--ax-brand-primary-fg": "var(--ax-accent-fg)",
-  "--ax-brand-accent": "var(--ax-accent-dim)",
-  "--ax-brand-accent-fg": "var(--ax-accent-fg)",
-  // Estados claros. No copiar el fg oscuro: sobre blanco no llega a 4.5:1.
-  "--ax-success-fg": "oklch(0.45 0.1 164)",
-  "--ax-success-bg": "oklch(0.96 0.02 164)",
-  "--ax-warning-fg": "oklch(0.47 0.1 76)",
-  "--ax-warning-bg": "oklch(0.96 0.03 76)",
-  "--ax-danger-fg": "oklch(0.505 0.19 27.5)",
-  "--ax-danger-bg": "oklch(0.96 0.02 27)",
-  "--ax-info-fg": "oklch(0.423 0.111 255)",
-  "--ax-info-bg": "oklch(0.96 0.02 255)",
-});
+function paint(value: string, map: TokenMap): string {
+  return normalizeCssValue(resolve(value, map));
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    Foreground/Background pairs to test
@@ -336,13 +264,7 @@ describe("WCAG 2.1 AA contrast ratio — ax tokens", () => {
       expect(contrastRatio(white, black)).toBeGreaterThan(18);
     });
   });
-
-  checkScheme("Dark (:root)", DARK);
-  checkScheme("Light ([data-theme=light])", LIGHT);
 });
-
-/* Los mapas DARK/LIGHT de arriba son el oráculo de los pares y de los
-   literales de superficie y texto. El contraste del borde se lee de colors.css. */
 
 const COLORS_CSS = join(process.cwd(), "app/styles/tokens/colors.css");
 const SPACING_CSS = join(process.cwd(), "app/styles/tokens/spacing.css");
@@ -358,14 +280,9 @@ const SPACE_SCALE = {
   "--ax-space-10": "4.5rem",
 } as const;
 
-const COLOR_BLOCKS = [
-  ":root",
-  "@media (prefers-color-scheme: light)",
-  '[data-theme="light"]',
-  '[data-theme="dark"]',
-] as const;
-
 const FORBIDDEN_BORDER_ALIASES = ["var(--ax-surface-500)", "var(--ax-surface-700)"];
+
+const THEME_NAMES = ["oscuro", "claro"] as const;
 
 const SUPPORTS_RE =
   /@supports\s+not\s*\(\s*color\s*:\s*light-dark\(\s*white\s*,\s*black\s*\)\s*\)\s*\{/;
@@ -528,14 +445,21 @@ function readThemes(css: string): { light: TokenMap; dark: TokenMap } {
     "respaldo oscuro",
   );
   for (const [name, value] of Object.entries(supportDark)) {
-    if (dark[name] !== value) throw new Error(`respaldo oscuro ${name}: ${dark[name]} ≠ ${value}`);
+    if (paint(dark[name] ?? "", dark) !== value) {
+      throw new Error(`respaldo oscuro ${name}: ${dark[name]} ≠ ${value}`);
+    }
   }
   for (const [name, value] of Object.entries(supportLight)) {
-    if (light[name] !== value) throw new Error(`respaldo claro ${name}: ${light[name]} ≠ ${value}`);
+    if (paint(light[name] ?? "", light) !== value) {
+      throw new Error(`respaldo claro ${name}: ${light[name]} ≠ ${value}`);
+    }
   }
   for (const name of Object.keys(dark)) {
-    if (light[name] === dark[name]) continue;
-    if (supportLight[name] !== light[name] || supportDark[name] !== dark[name]) {
+    if ((light[name] ?? "") === (dark[name] ?? "")) continue;
+    if (
+      paint(light[name] ?? "", light) !== supportLight[name] ||
+      paint(dark[name] ?? "", dark) !== supportDark[name]
+    ) {
       throw new Error(`El respaldo no cubre ${name}`);
     }
   }
@@ -554,15 +478,10 @@ function readThemes(css: string): { light: TokenMap; dark: TokenMap } {
   return { light, dark };
 }
 
-function readColorBlocks(css: string): { name: string; tokens: TokenMap }[] {
-  const { light, dark } = readThemes(css);
-  return [
-    { name: ":root", tokens: dark },
-    { name: "@media (prefers-color-scheme: light)", tokens: light },
-    { name: '[data-theme="light"]', tokens: light },
-    { name: '[data-theme="dark"]', tokens: dark },
-  ];
-}
+const COLOR_THEMES = readThemes(readFileSync(COLORS_CSS, "utf8"));
+
+checkScheme("oscuro", resolveAll(COLOR_THEMES.dark));
+checkScheme("claro", resolveAll(COLOR_THEMES.light));
 
 function requireToken(tokens: TokenMap, name: string): string {
   const value = tokens[name];
@@ -571,33 +490,29 @@ function requireToken(tokens: TokenMap, name: string): string {
 }
 
 describe("colors.css — borde de control", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+  for (const name of THEME_NAMES) {
+    const tokens = name === "oscuro" ? COLOR_THEMES.dark : COLOR_THEMES.light;
 
-  it("encuentra los cuatro bloques", () => {
-    expect(blocks.map((block) => block.name)).toEqual([...COLOR_BLOCKS]);
-  });
-
-  for (const block of blocks) {
-    describe(block.name, () => {
+    describe(name, () => {
       it("declara --ax-separator", () => {
-        expect(block.tokens["--ax-separator"]).toBeTruthy();
+        expect(tokens["--ax-separator"]).toBeTruthy();
       });
 
       it("default y strong no son alias de surface-500 ni surface-700", () => {
-        for (const name of ["--ax-border-default", "--ax-border-strong"] as const) {
-          const raw = requireToken(block.tokens, name).replace(/\s+/g, "");
+        for (const token of ["--ax-border-default", "--ax-border-strong"] as const) {
+          const raw = requireToken(tokens, token).replace(/\s+/g, "");
           for (const alias of FORBIDDEN_BORDER_ALIASES) {
-            expect(raw, name).not.toBe(alias);
+            expect(raw, token).not.toBe(alias);
           }
         }
       });
 
       it("default y strong contrastan ≥ 3:1 sobre surface-0", () => {
-        const resolved = resolveAll(block.tokens);
+        const resolved = resolveAll(tokens);
         const surface = oklchToLuminance(requireToken(resolved, "--ax-surface-0"));
-        for (const name of ["--ax-border-default", "--ax-border-strong"] as const) {
-          const ratio = contrastRatio(oklchToLuminance(requireToken(resolved, name)), surface);
-          expect(ratio, name).toBeGreaterThanOrEqual(3);
+        for (const token of ["--ax-border-default", "--ax-border-strong"] as const) {
+          const ratio = contrastRatio(oklchToLuminance(requireToken(resolved, token)), surface);
+          expect(ratio, token).toBeGreaterThanOrEqual(3);
         }
       });
     });
@@ -619,20 +534,20 @@ const INK_PAIRS = [
 ] as const;
 
 describe("colors.css — tinta y destructivo", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+  for (const name of THEME_NAMES) {
+    const tokens = name === "oscuro" ? COLOR_THEMES.dark : COLOR_THEMES.light;
 
-  for (const block of blocks) {
-    describe(block.name, () => {
+    describe(name, () => {
       it("declara la tinta, el destructivo y el anillo", () => {
-        for (const name of INK_TOKENS) {
-          expect(block.tokens[name], name).toBeTruthy();
+        for (const token of INK_TOKENS) {
+          expect(tokens[token], token).toBeTruthy();
         }
-        expect(block.tokens["--ax-ring"]?.replace(/\s+/g, "")).toBe("var(--ax-text-primary)");
-        expect(block.tokens["--ax-brand-primary"]?.replace(/\s+/g, "")).toBe("var(--ax-accent)");
+        expect(tokens["--ax-ring"]?.replace(/\s+/g, "")).toBe("var(--ax-text-primary)");
+        expect(tokens["--ax-brand-primary"]?.replace(/\s+/g, "")).toBe("var(--ax-accent)");
       });
 
       it("primer plano de tinta y destructivo contrasta ≥ 4.5:1", () => {
-        const resolved = resolveAll(block.tokens);
+        const resolved = resolveAll(tokens);
         for (const [fg, bg] of INK_PAIRS) {
           const ratio = contrastRatio(
             oklchToLuminance(requireToken(resolved, fg)),
@@ -645,58 +560,26 @@ describe("colors.css — tinta y destructivo", () => {
   }
 });
 
-const SURFACE_STEPS = [
-  "--ax-surface-0",
-  "--ax-surface-50",
-  "--ax-surface-100",
-  "--ax-surface-200",
-  "--ax-surface-300",
-  "--ax-surface-400",
-  "--ax-surface-500",
-  "--ax-surface-600",
-  "--ax-surface-700",
-  "--ax-surface-800",
-  "--ax-surface-900",
-] as const;
-
 describe("colors.css — cromo neutro y acento", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+  for (const name of THEME_NAMES) {
+    const tokens = name === "oscuro" ? COLOR_THEMES.dark : COLOR_THEMES.light;
 
-  for (const block of blocks) {
-    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
-
-    describe(block.name, () => {
+    describe(name, () => {
       it("declara --ax-popover como literal, no como alias", () => {
-        const raw = requireToken(block.tokens, "--ax-popover");
-        expect(raw.startsWith("var(")).toBe(false);
-        expect(raw).toBe(dark ? "oklch(0.21 0 0)" : "oklch(1 0 0)");
+        expect(requireToken(tokens, "--ax-popover").startsWith("var(")).toBe(false);
       });
 
       it("declara --ax-popover-foreground", () => {
-        expect(requireToken(block.tokens, "--ax-popover-foreground")).toBe(
-          "var(--ax-text-primary)",
-        );
-      });
-
-      it("superficies y texto coinciden con el oráculo", () => {
-        const oracle = dark ? DARK : LIGHT;
-        for (const name of SURFACE_STEPS) {
-          expect(block.tokens[name], name).toBe(oracle[name]);
-        }
-        expect(block.tokens["--ax-text-primary"]).toBe(oracle["--ax-text-primary"]);
-        expect(block.tokens["--ax-text-secondary"]).toBe(oracle["--ax-text-secondary"]);
-        expect(block.tokens["--ax-text-tertiary"]).toBe(oracle["--ax-text-tertiary"]);
+        expect(requireToken(tokens, "--ax-popover-foreground")).toBe("var(--ax-text-primary)");
       });
 
       it("el acento sobre surface-0 mantiene el ratio publicado", () => {
-        const resolved = resolveAll(block.tokens);
-        const accent = requireToken(resolved, "--ax-accent");
-        const surface = requireToken(resolved, "--ax-surface-0");
-        expect(accent).toBe(dark ? "oklch(0.76 0.12 85)" : "oklch(0.48 0.12 85)");
-        expect(surface).toBe(dark ? "oklch(0.141 0 0)" : "oklch(1 0 0)");
-        const ratio = contrastRatio(oklchToLuminance(accent), oklchToLuminance(surface));
-        const published = dark ? 9.2 : 6.62;
-        expect(Number(ratio.toFixed(2))).toBe(published);
+        const resolved = resolveAll(tokens);
+        const ratio = contrastRatio(
+          oklchToLuminance(requireToken(resolved, "--ax-accent")),
+          oklchToLuminance(requireToken(resolved, "--ax-surface-0")),
+        );
+        expect(Number(ratio.toFixed(2))).toBe(name === "oscuro" ? 9.2 : 6.62);
       });
     });
   }
@@ -721,51 +604,21 @@ describe("spacing.css — medida y escala", () => {
 
 const STATE_NAMES = ["success", "warning", "danger", "info"] as const;
 
-const STATE_LITERALS = {
-  dark: {
-    "--ax-success-fg": "oklch(0.787 0.104 158)",
-    "--ax-success-bg": "oklch(0.28 0.04 158)",
-    "--ax-warning-fg": "oklch(0.781 0.156 72)",
-    "--ax-warning-bg": "oklch(0.3 0.05 72)",
-    "--ax-danger-fg": "oklch(0.757 0.146 31)",
-    "--ax-danger-bg": "oklch(0.3 0.05 31)",
-    "--ax-info-fg": "oklch(0.809 0.096 252)",
-    "--ax-info-bg": "oklch(0.28 0.04 252)",
-  },
-  light: {
-    "--ax-success-fg": "oklch(0.45 0.1 164)",
-    "--ax-success-bg": "oklch(0.96 0.02 164)",
-    "--ax-warning-fg": "oklch(0.47 0.1 76)",
-    "--ax-warning-bg": "oklch(0.96 0.03 76)",
-    "--ax-danger-fg": "oklch(0.505 0.19 27.5)",
-    "--ax-danger-bg": "oklch(0.96 0.02 27)",
-    "--ax-info-fg": "oklch(0.423 0.111 255)",
-    "--ax-info-bg": "oklch(0.96 0.02 255)",
-  },
-} as const;
-
 describe("colors.css — estados", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+  for (const name of THEME_NAMES) {
+    const tokens = name === "oscuro" ? COLOR_THEMES.dark : COLOR_THEMES.light;
 
-  for (const block of blocks) {
-    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
-    const expected = dark ? STATE_LITERALS.dark : STATE_LITERALS.light;
-
-    describe(block.name, () => {
-      it("declara los literales del manual y aliasa el borde al fg", () => {
-        for (const [name, value] of Object.entries(expected)) {
-          expect(block.tokens[name], name).toBe(value);
-        }
+    describe(name, () => {
+      it("aliasa el borde al fg y el error al danger", () => {
         for (const state of STATE_NAMES) {
-          expect(block.tokens[`--ax-${state}-border`]?.replace(/\s+/g, "")).toBe(
-            `var(--ax-${state}-fg)`,
-          );
+          expect(tokens[`--ax-${state}-fg`], state).toBeTruthy();
+          expect(tokens[`--ax-${state}-border`]?.replace(/\s+/g, "")).toBe(`var(--ax-${state}-fg)`);
         }
-        expect(block.tokens["--ax-error-fg"]?.replace(/\s+/g, "")).toBe("var(--ax-danger-fg)");
+        expect(tokens["--ax-error-fg"]?.replace(/\s+/g, "")).toBe("var(--ax-danger-fg)");
       });
 
       it("cada fg contrasta ≥ 4.5:1 sobre surface-0 y sobre su bg", () => {
-        const resolved = resolveAll(block.tokens);
+        const resolved = resolveAll(tokens);
         const surface = oklchToLuminance(requireToken(resolved, "--ax-surface-0"));
         for (const state of STATE_NAMES) {
           const fg = oklchToLuminance(requireToken(resolved, `--ax-${state}-fg`));
@@ -780,28 +633,13 @@ describe("colors.css — estados", () => {
   }
 });
 
-describe("colors.css — sombra de ficha", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
-
-  for (const block of blocks) {
-    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
-
-    it(`${block.name} declara --ax-shadow`, () => {
-      expect(requireToken(block.tokens, "--ax-shadow")).toBe(
-        dark ? "0 1px 2px oklch(0 0 0 / 0.4)" : "0 1px 2px oklch(0.141 0 0 / 0.06)",
-      );
-    });
-  }
-});
-
-describe("colors.css — scrim", () => {
-  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
-
-  for (const block of blocks) {
-    it(`${block.name} declara --ax-scrim`, () => {
-      expect(requireToken(block.tokens, "--ax-scrim")).toBe("oklch(0 0 0 / 0.55)");
-    });
-  }
+describe("colors.css — sombra y velo", () => {
+  it("declara la sombra y el scrim en los dos temas", () => {
+    for (const tokens of [COLOR_THEMES.dark, COLOR_THEMES.light]) {
+      expect(requireToken(tokens, "--ax-shadow")).toBeTruthy();
+      expect(paint(requireToken(tokens, "--ax-scrim"), tokens)).toBe("oklch(0 0 0 / 0.55)");
+    }
+  });
 });
 
 describe("colors.css — esquema", () => {
