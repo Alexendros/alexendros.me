@@ -277,7 +277,7 @@
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklch, var(--ax-accent) 60%, transparent);
   }
 
   /* ── Legal table → stacks to <dl>-like on small screens ─── */
@@ -335,8 +335,8 @@
   .manifiesto {
     padding: 1.5rem 1.25rem;
     margin-block: 1.5rem 2.5rem;
-    border-left: 3px solid var(--primary);
-    background: color-mix(in oklch, var(--primary) 6%, transparent);
+    border-left: 3px solid var(--ax-accent);
+    background: color-mix(in oklch, var(--ax-accent) 6%, transparent);
     border-radius: 0 var(--ax-radius-md) var(--ax-radius-md) 0;
   }
   .manifiesto-lead {
@@ -382,7 +382,7 @@
     border-radius: 50%;
     background: radial-gradient(
       ellipse at center,
-      color-mix(in oklch, var(--primary) 12%, transparent),
+      color-mix(in oklch, var(--ax-accent) 12%, transparent),
       transparent 60%
     );
     animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
@@ -465,13 +465,13 @@
   .brand-link {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklch, var(--ax-accent) 60%, transparent);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .brand-link:hover {
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-accent);
   }
 
   /* ── Tag pill (etiquetas) ────────────────────────── */
@@ -552,7 +552,7 @@
     font-size: var(--text-lg);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--primary);
+    color: var(--ax-accent);
     transition: color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .nav-logo:hover {
@@ -594,7 +594,7 @@
     font-size: var(--text-lg);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--primary);
+    color: var(--ax-accent);
     margin-bottom: 1.5rem;
   }
 
@@ -993,14 +993,14 @@
     color: var(--muted-foreground);
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: var(--ax-text-tertiary);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .back-link:hover {
     color: var(--foreground);
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-text-tertiary);
   }
 
   /* ── Artículo: layout con ToC ───────────────────────── */
@@ -1303,7 +1303,7 @@
       transparent 0deg,
       color-mix(in oklch, var(--ax-atmo-haze) 24%, transparent) 70deg,
       transparent 150deg,
-      color-mix(in oklch, var(--primary) 13%, transparent) 230deg,
+      color-mix(in oklch, var(--ax-accent) 13%, transparent) 230deg,
       transparent 300deg
     );
     -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
@@ -1609,7 +1609,7 @@
     pointer-events: auto;
   }
   .back-to-top:hover {
-    color: var(--ax-accent);
+    color: var(--primary);
     transform: translateY(-2px);
   }
   .back-to-top:focus-visible {

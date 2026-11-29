@@ -430,3 +430,44 @@ describe("colors.css — borde de control", () => {
     });
   }
 });
+
+const INK_TOKENS = [
+  "--ax-primary",
+  "--ax-primary-hover",
+  "--ax-destructive",
+  "--ax-destructive-hover",
+  "--ax-ring",
+] as const;
+
+const INK_PAIRS = [
+  ["--ax-primary-foreground", "--ax-primary"],
+  ["--ax-primary-foreground", "--ax-primary-hover"],
+  ["--ax-destructive-foreground", "--ax-destructive"],
+] as const;
+
+describe("colors.css — tinta y destructivo", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  for (const block of blocks) {
+    describe(block.name, () => {
+      it("declara la tinta, el destructivo y el anillo", () => {
+        for (const name of INK_TOKENS) {
+          expect(block.tokens[name], name).toBeTruthy();
+        }
+        expect(block.tokens["--ax-ring"]?.replace(/\s+/g, "")).toBe("var(--ax-text-primary)");
+        expect(block.tokens["--ax-brand-primary"]?.replace(/\s+/g, "")).toBe("var(--ax-accent)");
+      });
+
+      it("primer plano de tinta y destructivo contrasta ≥ 4.5:1", () => {
+        const resolved = resolveAll(block.tokens);
+        for (const [fg, bg] of INK_PAIRS) {
+          const ratio = contrastRatio(
+            oklchToLuminance(requireToken(resolved, fg)),
+            oklchToLuminance(requireToken(resolved, bg)),
+          );
+          expect(ratio, `${fg} sobre ${bg}`).toBeGreaterThanOrEqual(4.5);
+        }
+      });
+    });
+  }
+});

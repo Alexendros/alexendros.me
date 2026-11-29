@@ -59,13 +59,13 @@
   .prose a {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklch, var(--ax-accent) 60%, transparent);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .prose a:hover {
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-accent);
   }
 
   .prose ul,
@@ -105,7 +105,7 @@
   }
 
   .prose blockquote {
-    border-left: 2px solid color-mix(in oklch, var(--primary) 25%, transparent);
+    border-left: 2px solid color-mix(in oklch, var(--ax-accent) 25%, transparent);
     padding-left: 1rem;
     font-style: italic;
     font-family: var(--font-display);

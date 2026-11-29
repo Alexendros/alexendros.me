@@ -5,8 +5,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 /* Button · Patrón axds §8.2
-   - Hover: shift de luminosidad vía color-mix (nunca opacidad)
-   - Press: shift oscuro + translateY(1px) en icon-only
+   - Hover y active de default/destructive: token sólido, sin mezcla con blanco
    - Focus-visible: outline 2px brand + 2px offset surface-0
    - Radius: --ax-radius-md
    - Transitions: --ax-duration-fast --ax-ease-out-expo */
@@ -17,7 +16,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
+          "btn-sheen bg-primary text-primary-foreground hover:[background:var(--ax-primary-hover)] active:[background:var(--ax-primary-hover)]",
         outline:
           "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
@@ -25,8 +24,8 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:[background:color-mix(in_oklch,var(--destructive)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--destructive)_96%,black_4%)]",
-        link: "text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary",
+          "bg-destructive text-destructive-foreground hover:[background:var(--ax-destructive-hover)] active:[background:var(--ax-destructive-hover)]",
+        link: "text-[var(--ax-accent)] underline underline-offset-4 decoration-[var(--ax-accent)]",
       },
       size: {
         default:
