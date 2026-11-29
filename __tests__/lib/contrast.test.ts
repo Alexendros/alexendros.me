@@ -559,3 +559,17 @@ describe("spacing.css — medida y escala", () => {
     expect(tokens["--ax-measure"]).toBe("68ch");
   });
 });
+
+describe("colors.css — sombra de ficha", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  for (const block of blocks) {
+    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
+
+    it(`${block.name} declara --ax-shadow`, () => {
+      expect(requireToken(block.tokens, "--ax-shadow")).toBe(
+        dark ? "0 1px 2px oklch(0 0 0 / 0.4)" : "0 1px 2px oklch(0.141 0 0 / 0.06)",
+      );
+    });
+  }
+});

@@ -32,8 +32,9 @@ describe("Card", () => {
     const html = htmlOf(<Card>Hola</Card>);
     expect(html).toContain("var(--ax-surface-100)");
     expect(html).toContain("var(--ax-border-default)");
-    expect(html).toContain("var(--ax-radius-lg)");
-    expect(html).toContain("var(--ax-shadow-inner-highlight)");
+    expect(html).toContain("var(--ax-radius-md)");
+    expect(html).toContain("[box-shadow:var(--ax-shadow)]");
+    expect(html).not.toContain("--ax-shadow-inner-highlight");
     expect(html).toContain("var(--ax-text-primary)");
     expect(html).not.toMatch(/oklch\(/);
     expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
@@ -105,6 +106,7 @@ describe("Card", () => {
   it("cardVariants es exportable y produce clases base", () => {
     const classes = cardVariants({ variant: "default", size: "default" });
     expect(classes).toContain("var(--ax-surface-100)");
-    expect(classes).toContain("var(--ax-radius-lg)");
+    expect(classes).toContain("var(--ax-radius-md)");
+    expect(classes).toContain("[box-shadow:var(--ax-shadow)]");
   });
 });

@@ -137,7 +137,7 @@
 
   /* ── Search dialog — CSP-safe (sin style prop inline) ───── */
   .search-dialog__content {
-    border-radius: var(--ax-radius-lg);
+    border-radius: var(--ax-radius-md);
     box-shadow: var(--ax-shadow-popover);
   }
 
@@ -732,8 +732,8 @@
   .opinion-featured__card {
     background: var(--ax-surface-100);
     border: 1px solid var(--ax-border-default);
-    border-radius: var(--ax-radius-lg);
-    box-shadow: var(--ax-shadow-inner-highlight);
+    border-radius: var(--ax-radius-md);
+    box-shadow: var(--ax-shadow);
   }
   .opinion-featured__link {
     display: flex;

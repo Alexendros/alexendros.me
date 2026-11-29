@@ -114,9 +114,11 @@
   --ax-glass-blur: blur(20px) saturate(140%);
   --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
 
+  /* Sombra corta de ficha. Los overlays conservan la suya. */
+  --ax-shadow: 0 1px 2px oklch(0 0 0 / 0.4);
+
   /* =====================================================================
-     7. SHADOWS — solo para overlays (Dialog, Popover, Toast, Tooltip).
-     Cards, inputs, nav items NUNCA llevan box-shadow.
+     7. SHADOWS — overlays (Dialog, Popover, Toast, Tooltip).
      ===================================================================== */
   --ax-shadow-overlay:
     0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
@@ -237,6 +239,8 @@
     --ax-glass-blur: blur(20px) saturate(140%);
     --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
 
+    --ax-shadow: 0 1px 2px oklch(0.141 0 0 / 0.06);
+
     --ax-shadow-overlay:
       0 1px 2px 0 oklch(0 0 0 / 0.1), 0 12px 32px -8px oklch(0 0 0 / 0.15),
       0 0 0 1px var(--ax-border-default);
@@ -346,6 +350,8 @@
   --ax-glass-blur: blur(20px) saturate(140%);
   --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
 
+  --ax-shadow: 0 1px 2px oklch(0.141 0 0 / 0.06);
+
   --ax-shadow-overlay:
     0 1px 2px 0 oklch(0 0 0 / 0.1), 0 12px 32px -8px oklch(0 0 0 / 0.15),
     0 0 0 1px var(--ax-border-default);
@@ -453,6 +459,8 @@
   --ax-glass-border: oklch(1 0 0 / 0.08);
   --ax-glass-blur: blur(20px) saturate(140%);
   --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
+
+  --ax-shadow: 0 1px 2px oklch(0 0 0 / 0.4);
 
   --ax-shadow-overlay:
     0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
