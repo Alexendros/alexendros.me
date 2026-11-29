@@ -60,7 +60,7 @@
   --ax-text-inverse: oklch(0.07 0.012 315);
 
   /* =====================================================================
-     4. BORDER OSCURO — alineados con la escala surface
+     4. BORDES — control (default, strong) distinto del filete (subtle, separator)
      ===================================================================== */
   --ax-border-subtle: oklch(0.32 0 0);
   --ax-border-default: oklch(0.712 0 0);

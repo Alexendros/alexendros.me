@@ -13,6 +13,7 @@
     --foreground: #000000;
     --muted-foreground: #333333;
     --border: #cccccc;
+    --ax-separator: #cccccc;
     --ax-surface-0: #ffffff;
     --ax-text-primary: #000000;
   }
