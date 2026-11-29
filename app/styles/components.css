@@ -485,7 +485,11 @@
   /* ── Tag pill (etiquetas) ────────────────────────── */
   .tag-pill {
     display: inline-flex;
-    padding: 0.125rem 0.5rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: max(1.5rem, 24px);
+    /* Sin padding vertical el mono de 14px cabe en 24px. */
+    padding: 0 0.5rem;
     border-radius: var(--ax-radius-sm);
     background: color-mix(in oklab, var(--muted) 20%, transparent);
     font-size: var(--text-xs);
@@ -996,6 +1000,13 @@
   /* ── Sección StackMarquee en home ────────────────── */
 
   /* ── Avance de navegación ────────────────────────── */
+  .back-link,
+  .opinion-featured__back {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: max(1.5rem, 24px);
+  }
   .back-link {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
@@ -2001,7 +2012,8 @@
   }
 }
 
-/* Móvil: fila 1 = icono + texto; fila 2 = chips + CTA compacto. */
+/* Móvil: el texto ocupa su propia línea (flex-basis 100%) y los chips bajan.
+   En escritorio el banner sigue en una línea; no se toca su alto. */
 @media (max-width: 40rem) {
   .anti-monetization-banner__content {
     gap: 0.375rem 0.5rem;
@@ -2009,7 +2021,7 @@
     padding-bottom: 0.5rem;
   }
   .anti-monetization-banner__text {
-    flex: 1 1 0;
+    flex: 1 1 100%;
     min-width: 0;
     font-size: var(--text-xs);
   }
