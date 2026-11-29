@@ -284,12 +284,17 @@ describe("SearchDialog dialog nativo", () => {
     const results = dialog?.querySelectorAll<HTMLButtonElement>("[data-result-slug]");
     expect(results).toHaveLength(2);
     expect(results?.[0]?.getAttribute("data-active")).toBe("true");
+    for (const result of results ?? []) {
+      expect(result.tabIndex).toBe(-1);
+    }
+    expect(input?.getAttribute("aria-activedescendant")).toBe(results?.[0]?.id);
 
     keydown(input as HTMLInputElement, "ArrowDown");
     await flushEffects();
-    expect(dialog?.querySelector("[data-active='true']")?.getAttribute("data-result-slug")).toBe(
-      "soberania-dos",
-    );
+    const active = dialog?.querySelector<HTMLButtonElement>("[data-active='true']");
+    expect(active?.getAttribute("data-result-slug")).toBe("soberania-dos");
+    expect(active?.tabIndex).toBe(-1);
+    expect(input?.getAttribute("aria-activedescendant")).toBe(active?.id);
 
     keydown(input as HTMLInputElement, "Enter");
     await flushEffects();

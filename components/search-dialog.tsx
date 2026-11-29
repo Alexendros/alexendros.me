@@ -174,11 +174,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const selectedIndex =
     opinionResults.length === 0 ? -1 : Math.min(activeIndex, opinionResults.length - 1);
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "Escape") {
-      onOpenChange(false);
-      return;
-    }
+  const activeResultId =
+    selectedIndex >= 0
+      ? `${titleId}-result-${opinionResults[selectedIndex]?.item.slug}`
+      : undefined;
+
+  const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (opinionResults.length === 0) return;
       event.preventDefault();
@@ -189,12 +190,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       });
       return;
     }
-    if (event.key === "Enter" && event.target === inputRef.current) {
+    if (event.key === "Enter") {
       const selected = opinionResults[selectedIndex];
       if (!selected) return;
       event.preventDefault();
       handleSelect(selected.item.slug, selected.item.type);
     }
+  };
+
+  const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === "Escape") onOpenChange(false);
   };
 
   return (
@@ -206,7 +211,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         "fixed top-[15vh] left-1/2 z-[var(--ax-z-modal)] m-0 w-full max-w-lg -translate-x-1/2 p-0",
         "border border-border bg-popover",
       )}
-      onKeyDown={onKeyDown}
+      onKeyDown={onDialogKeyDown}
       onClose={() => {
         if (openRef.current) onOpenChange(false);
       }}
@@ -224,6 +229,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           placeholder={t("search.placeholder")}
           className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
           aria-label={t("search.placeholder")}
+          aria-activedescendant={activeResultId}
+          onKeyDown={onInputKeyDown}
           disabled={loadError}
         />
         <kbd className="hidden sm:inline-flex items-center gap-0.5 [border-radius:var(--ax-radius-sm)] border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-mono">
@@ -275,8 +282,10 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               <button
                 key={`opinion-${item.slug}`}
                 type="button"
+                id={`${titleId}-result-${item.slug}`}
                 data-result-slug={item.slug}
                 data-active={index === selectedIndex ? "true" : undefined}
+                tabIndex={-1}
                 onClick={() => handleSelect(item.slug, item.type)}
                 className={cn(
                   "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
