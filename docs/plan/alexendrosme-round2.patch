@@ -454,9 +454,9 @@ index a7af28b..c9eb527 100644
 +    background: conic-gradient(
 +      from 0deg at 50% 50%,
 +      transparent 0deg,
-+      color-mix(in oklch, var(--ax-atmo-haze) 24%, transparent) 70deg,
++      color-mix(in oklab, var(--ax-atmo-haze) 24%, transparent) 70deg,
 +      transparent 150deg,
-+      color-mix(in oklch, var(--primary) 13%, transparent) 230deg,
++      color-mix(in oklab, var(--primary) 13%, transparent) 230deg,
 +      transparent 300deg
 +    );
 +    -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
@@ -487,12 +487,12 @@ index a7af28b..c9eb527 100644
 +
 +  /* ── Selección, acento nativo y scrollbar con la marca ── */
 +  ::selection {
-+    background: color-mix(in oklch, var(--ax-accent) 32%, transparent);
++    background: color-mix(in oklab, var(--ax-accent) 32%, transparent);
 +    color: var(--foreground);
 +  }
 +  html {
 +    accent-color: var(--ax-accent);
-+    scrollbar-color: color-mix(in oklch, var(--ax-accent) 45%, transparent) transparent;
++    scrollbar-color: color-mix(in oklab, var(--ax-accent) 45%, transparent) transparent;
 +  }
 +
 +  /* ── Botones: brillo, sombra de latón, pulsación y flechas con intención ── */
@@ -510,17 +510,17 @@ index a7af28b..c9eb527 100644
 +    background: linear-gradient(
 +      105deg,
 +      transparent 35%,
-+      color-mix(in oklch, white 30%, transparent) 50%,
++      color-mix(in oklab, white 30%, transparent) 50%,
 +      transparent 65%
 +    );
 +    transform: translateX(-120%);
 +    transition: transform 0.7s var(--ax-ease-out-expo);
 +  }
 +  [data-slot="button"][data-variant="default"]:hover {
-+    box-shadow: 0 8px 26px -10px color-mix(in oklch, var(--primary) 70%, transparent);
++    box-shadow: 0 8px 26px -10px color-mix(in oklab, var(--primary) 70%, transparent);
 +  }
 +  [data-slot="button"][data-variant="outline"]:hover {
-+    border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
++    border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
 +  }
 +  [data-slot="button"]:active:not(:disabled) {
 +    transform: translateY(1px) scale(0.985);
@@ -557,14 +557,14 @@ index a7af28b..c9eb527 100644
 +
 +  /* ── FAB y «copiar correo»: el hover antes no cambiaba nada ── */
 +  .fab-btn {
-+    background: color-mix(in oklch, var(--primary) 10%, var(--background));
-+    border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
++    background: color-mix(in oklab, var(--primary) 10%, var(--background));
++    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
 +  }
 +  .fab-btn:hover {
-+    background: color-mix(in oklch, var(--primary) 18%, var(--background));
-+    border-color: color-mix(in oklch, var(--primary) 70%, var(--border));
++    background: color-mix(in oklab, var(--primary) 18%, var(--background));
++    border-color: color-mix(in oklab, var(--primary) 70%, var(--border));
 +    transform: translateY(-2px);
-+    box-shadow: 0 10px 28px -12px color-mix(in oklch, var(--primary) 70%, transparent);
++    box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--primary) 70%, transparent);
 +  }
 +  .fab-btn svg {
 +    transition: transform var(--ax-duration-base) var(--ax-ease-spring);
@@ -615,7 +615,7 @@ index a7af28b..c9eb527 100644
 +    padding: 1.25rem;
 +    border: 1px solid var(--border);
 +    border-radius: var(--ax-radius-lg);
-+    background: color-mix(in oklch, var(--background) 78%, transparent);
++    background: color-mix(in oklab, var(--background) 78%, transparent);
 +    -webkit-backdrop-filter: blur(6px);
 +    backdrop-filter: blur(6px);
 +    color: inherit;
@@ -634,14 +634,14 @@ index a7af28b..c9eb527 100644
 +    pointer-events: none;
 +    background: radial-gradient(
 +      18rem circle at var(--mx, 50%) var(--my, 30%),
-+      color-mix(in oklch, var(--ax-accent) 14%, transparent),
++      color-mix(in oklab, var(--ax-accent) 14%, transparent),
 +      transparent 70%
 +    );
 +    transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
 +  }
 +  .spot-card:hover,
 +  .spot-card:focus-visible {
-+    border-color: color-mix(in oklch, var(--ax-accent) 50%, var(--border));
++    border-color: color-mix(in oklab, var(--ax-accent) 50%, var(--border));
 +    transform: translateY(-3px);
 +  }
 +  .spot-card:hover::before,
@@ -743,7 +743,7 @@ index a7af28b..c9eb527 100644
 +    padding: 0;
 +    border: 0;
 +    border-radius: var(--ax-radius-full);
-+    background: color-mix(in oklch, var(--background) 86%, transparent);
++    background: color-mix(in oklab, var(--background) 86%, transparent);
 +    -webkit-backdrop-filter: blur(10px);
 +    backdrop-filter: blur(10px);
 +    color: var(--foreground);
@@ -840,12 +840,12 @@ index a7af28b..c9eb527 100644
    border-bottom: 1px solid var(--ax-border-default);
    background: linear-gradient(
      90deg,
--    color-mix(in oklch, var(--ax-surface-100) 98%, transparent),
--    color-mix(in oklch, var(--ax-brand-primary) 3%, var(--ax-surface-100) 95%),
--    color-mix(in oklch, var(--ax-surface-100) 98%, transparent)
-+    color-mix(in oklch, var(--ax-surface-100) 96%, transparent),
-+    color-mix(in oklch, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
-+    color-mix(in oklch, var(--ax-surface-100) 96%, transparent)
+-    color-mix(in oklab, var(--ax-surface-100) 98%, transparent),
+-    color-mix(in oklab, var(--ax-brand-primary) 3%, var(--ax-surface-100) 95%),
+-    color-mix(in oklab, var(--ax-surface-100) 98%, transparent)
++    color-mix(in oklab, var(--ax-surface-100) 96%, transparent),
++    color-mix(in oklab, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
++    color-mix(in oklab, var(--ax-surface-100) 96%, transparent)
    );
 +  -webkit-backdrop-filter: blur(12px) saturate(140%);
 +  backdrop-filter: blur(12px) saturate(140%);
@@ -915,7 +915,7 @@ index a7af28b..c9eb527 100644
 +  width: 1.25rem;
 +  height: 1.25rem;
    color: var(--ax-brand-primary);
-+  filter: drop-shadow(0 0 6px color-mix(in oklch, var(--ax-brand-primary) 55%, transparent));
++  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ax-brand-primary) 55%, transparent));
 +  animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
  }
  
@@ -946,9 +946,9 @@ index a7af28b..c9eb527 100644
 +  font-size: var(--text-xs);
 +  line-height: 1;
 +  padding: 0.3125rem 0.5rem;
-+  border: 1px solid color-mix(in oklch, var(--ax-accent) 35%, var(--ax-border-default));
++  border: 1px solid color-mix(in oklab, var(--ax-accent) 35%, var(--ax-border-default));
 +  border-radius: var(--ax-radius-full);
-+  background: color-mix(in oklch, var(--ax-accent) 8%, transparent);
++  background: color-mix(in oklab, var(--ax-accent) 8%, transparent);
 +  color: var(--ax-text-secondary);
 +  white-space: nowrap;
 +  animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo) both;
@@ -979,14 +979,14 @@ index a7af28b..c9eb527 100644
 -  color: var(--ax-brand-primary);
 -  text-decoration: underline;
 -  text-underline-offset: 0.15em;
--  text-decoration-color: color-mix(in oklch, var(--ax-brand-primary) 40%, transparent);
+-  text-decoration-color: color-mix(in oklab, var(--ax-brand-primary) 40%, transparent);
 -  padding: 0.25rem 0.5rem;
 -  border-radius: var(--ax-radius-sm);
 +  color: var(--ax-text-primary);
 +  text-decoration: none;
-+  border: 1px solid color-mix(in oklch, var(--ax-accent) 45%, var(--ax-border-default));
++  border: 1px solid color-mix(in oklab, var(--ax-accent) 45%, var(--ax-border-default));
 +  border-radius: var(--ax-radius-full);
-+  background: color-mix(in oklch, var(--ax-accent) 10%, transparent);
++  background: color-mix(in oklab, var(--ax-accent) 10%, transparent);
    transition:
 -    color var(--ax-duration-fast) var(--ax-ease-out-expo),
 -    text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo),
@@ -1002,8 +1002,8 @@ index a7af28b..c9eb527 100644
  .anti-monetization-banner__link:hover {
 -  color: var(--ax-accent-bright);
 -  text-decoration-color: var(--ax-brand-primary);
--  background: color-mix(in oklch, var(--ax-brand-primary) 8%, transparent);
-+  background: color-mix(in oklch, var(--ax-accent) 20%, transparent);
+-  background: color-mix(in oklab, var(--ax-brand-primary) 8%, transparent);
++  background: color-mix(in oklab, var(--ax-accent) 20%, transparent);
 +  border-color: var(--ax-accent);
 +  transform: translateY(-1px);
 +}
@@ -1016,7 +1016,7 @@ index a7af28b..c9eb527 100644
  .anti-monetization-banner__link:focus-visible {
    outline: none;
    box-shadow: var(--ax-ring-focus);
--  background: color-mix(in oklch, var(--ax-brand-primary) 12%, transparent);
+-  background: color-mix(in oklab, var(--ax-brand-primary) 12%, transparent);
  }
  
  .anti-monetization-banner__dismiss {
@@ -1041,9 +1041,9 @@ index a7af28b..c9eb527 100644
  }
  .anti-monetization-banner__dismiss:hover {
    color: var(--ax-text-primary);
--  background: color-mix(in oklch, var(--foreground) 10%, transparent);
+-  background: color-mix(in oklab, var(--foreground) 10%, transparent);
 -  transform: translateY(-50%) scale(1.05);
-+  background: color-mix(in oklch, var(--foreground) 9%, transparent);
++  background: color-mix(in oklab, var(--foreground) 9%, transparent);
 +  border-color: var(--ax-border-default);
 +  transform: translateY(-50%) rotate(90deg);
 +}
@@ -1063,7 +1063,7 @@ index a7af28b..c9eb527 100644
 +}
 +@keyframes anti-monetization-banner--breathe {
 +  50% {
-+    filter: drop-shadow(0 0 10px color-mix(in oklch, var(--ax-brand-primary) 80%, transparent));
++    filter: drop-shadow(0 0 10px color-mix(in oklab, var(--ax-brand-primary) 80%, transparent));
 +  }
 +}
 +@keyframes anti-monetization-banner--chip-in {
@@ -1125,9 +1125,9 @@ index a7af28b..c9eb527 100644
 -  .anti-monetization-banner {
 -    background: linear-gradient(
 -      90deg,
--      color-mix(in oklch, var(--ax-surface-100) 98%, transparent),
--      color-mix(in oklch, var(--ax-brand-primary) 5%, var(--ax-surface-100) 93%),
--      color-mix(in oklch, var(--ax-surface-100) 98%, transparent)
+-      color-mix(in oklab, var(--ax-surface-100) 98%, transparent),
+-      color-mix(in oklab, var(--ax-brand-primary) 5%, var(--ax-surface-100) 93%),
+-      color-mix(in oklab, var(--ax-surface-100) 98%, transparent)
 -    );
 -    box-shadow: var(--ax-shadow-inner-highlight);
 +  .anti-monetization-banner__dismiss:active {
@@ -1138,9 +1138,9 @@ index a7af28b..c9eb527 100644
 -[data-theme="light"] .anti-monetization-banner {
 -  background: linear-gradient(
 -    90deg,
--    color-mix(in oklch, var(--ax-surface-100) 98%, transparent),
--    color-mix(in oklch, var(--ax-brand-primary) 5%, var(--ax-surface-100) 93%),
--    color-mix(in oklch, var(--ax-surface-100) 98%, transparent)
+-    color-mix(in oklab, var(--ax-surface-100) 98%, transparent),
+-    color-mix(in oklab, var(--ax-brand-primary) 5%, var(--ax-surface-100) 93%),
+-    color-mix(in oklab, var(--ax-surface-100) 98%, transparent)
 -  );
 -  box-shadow: var(--ax-shadow-inner-highlight);
 -}
@@ -2257,8 +2257,8 @@ index cb6f7bf..eaf1067 100644
      variants: {
        variant: {
          default:
--          "bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
-+          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
+-          "bg-primary text-primary-foreground hover:[background:color-mix(in_oklab,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklab,var(--primary)_96%,black_4%)]",
++          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklab,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklab,var(--primary)_96%,black_4%)]",
          outline:
            "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
          secondary:

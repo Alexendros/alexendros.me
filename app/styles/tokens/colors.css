@@ -131,7 +131,7 @@
   --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
 
   /* Glow de marca — permitido detrás del CTA hero o badges destacados */
-  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklch, var(--ax-accent) 32%, transparent);
+  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
   --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
 
   /* Focus ring 2px brand + 2px offset surface-0, vía box-shadow */
@@ -245,7 +245,7 @@
 
     --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.3);
 
-    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklch, var(--ax-accent) 25%, transparent);
+    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
     --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
 
     --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
@@ -351,7 +351,7 @@
 
   --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.3);
 
-  --ax-shadow-glow-brand: 0 0 40px color-mix(in oklch, var(--ax-accent) 25%, transparent);
+  --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
   --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
 
   --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
@@ -456,7 +456,7 @@
 
   --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
 
-  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklch, var(--ax-accent) 32%, transparent);
+  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
   --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
 
   --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
