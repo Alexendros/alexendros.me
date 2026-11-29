@@ -1000,14 +1000,11 @@
   /* ── Sección StackMarquee en home ────────────────── */
 
   /* ── Avance de navegación ────────────────────────── */
-  .back-link,
-  .opinion-featured__back {
+  .back-link {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
     min-height: max(1.5rem, 24px);
-  }
-  .back-link {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
     text-decoration: underline;
