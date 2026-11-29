@@ -48,9 +48,9 @@ describe("Input", () => {
     expect(html).toContain("disabled:pointer-events-none");
   });
 
-  it("estado inválido usa token de error para el borde", () => {
+  it("estado inválido usa el token de peligro para el borde", () => {
     const html = htmlOf(<Input aria-invalid="true" />);
-    expect(html).toContain("aria-invalid:border-[var(--ax-error-fg)]");
+    expect(html).toContain("aria-invalid:border-[var(--ax-danger-fg)]");
   });
 
   it("soporta type y es elemento nativo (teclado/accesibilidad nativos)", () => {

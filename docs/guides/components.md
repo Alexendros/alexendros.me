@@ -82,7 +82,7 @@ import { Input } from "@/components/ui/input";
 
 - Altura mínima de tap target (`h-11` en `default`).
 - Estados `focus-visible` (anillo de marca) y `disabled` consistentes.
-- Validación visual con `aria-invalid` (borde `--ax-error-fg`).
+- Validación visual con `aria-invalid` (borde `--ax-danger-fg`).
 
 ## Componentes existentes
 
@@ -91,10 +91,8 @@ import { Input } from "@/components/ui/input";
 - `Sheet` (`components/ui/sheet.tsx`): `Sheet`, `SheetContent`,
   `SheetTrigger`.
 - `Separator` (`components/ui/separator.tsx`).
-- `Badge` (`components/ui/badge.tsx`): sin consumidores actuales.
-  **Decisión (2026-11-06): opción B** — se mantiene hasta una unidad de
-  limpieza (owner: Mantenedor/Alexendros, fecha objetivo ≤ 2026-12-01). No
-  usar en nuevas vistas hasta entonces.
+- `Badge` (`components/ui/badge.tsx`): estados `success`, `warning`,
+  `danger` e `info`. Sin estado en la página no se monta.
 
 ## Candidatos aprobados (no implementados aún)
 
@@ -115,7 +113,7 @@ import { Input } from "@/components/ui/input";
 
 - Único campo de entrada actual: búsqueda global (`search-dialog`).
 - Para nuevos formularios o filtros, usar `Input` en lugar de `<input>` suelto.
-- Validación visual con `aria-invalid` (borde `--ax-error-fg`).
+- Validación visual con `aria-invalid` (borde `--ax-danger-fg`).
 
 ## Regla de oro
 

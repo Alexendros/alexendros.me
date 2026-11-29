@@ -134,15 +134,15 @@ const DARK: TokenMap = resolveAll({
   "--ax-brand-primary-fg": "var(--ax-accent-fg)",
   "--ax-brand-accent": "var(--ax-accent-dim)",
   "--ax-brand-accent-fg": "var(--ax-accent-fg)",
-  // Semantic
-  "--ax-success-fg": "oklch(0.78 0.16 130)",
-  "--ax-success-bg": "oklch(0.2 0.06 130)",
-  "--ax-warning-fg": "oklch(0.82 0.16 82)",
-  "--ax-warning-bg": "oklch(0.22 0.06 82)",
-  "--ax-error-fg": "oklch(0.72 0.22 25)",
-  "--ax-error-bg": "oklch(0.22 0.07 25)",
-  "--ax-info-fg": "oklch(0.78 0.14 230)",
-  "--ax-info-bg": "oklch(0.2 0.05 230)",
+  // Estados. El lector de colors.css es la fuente; estos valores son el oráculo.
+  "--ax-success-fg": "oklch(0.787 0.104 158)",
+  "--ax-success-bg": "oklch(0.28 0.04 158)",
+  "--ax-warning-fg": "oklch(0.781 0.156 72)",
+  "--ax-warning-bg": "oklch(0.3 0.05 72)",
+  "--ax-danger-fg": "oklch(0.757 0.146 31)",
+  "--ax-danger-bg": "oklch(0.3 0.05 31)",
+  "--ax-info-fg": "oklch(0.809 0.096 252)",
+  "--ax-info-bg": "oklch(0.28 0.04 252)",
 });
 
 // ── Light (media query / [data-theme="light"]) ──
@@ -172,15 +172,15 @@ const LIGHT: TokenMap = resolveAll({
   "--ax-brand-primary-fg": "var(--ax-accent-fg)",
   "--ax-brand-accent": "var(--ax-accent-dim)",
   "--ax-brand-accent-fg": "var(--ax-accent-fg)",
-  // Semantic
-  "--ax-success-fg": "oklch(0.3 0.12 130)",
-  "--ax-success-bg": "oklch(0.88 0.08 130)",
-  "--ax-warning-fg": "oklch(0.35 0.12 82)",
-  "--ax-warning-bg": "oklch(0.9 0.08 82)",
-  "--ax-error-fg": "oklch(0.35 0.15 25)",
-  "--ax-error-bg": "oklch(0.88 0.08 25)",
-  "--ax-info-fg": "oklch(0.3 0.12 230)",
-  "--ax-info-bg": "oklch(0.88 0.07 230)",
+  // Estados claros. No copiar el fg oscuro: sobre blanco no llega a 4.5:1.
+  "--ax-success-fg": "oklch(0.45 0.1 164)",
+  "--ax-success-bg": "oklch(0.96 0.02 164)",
+  "--ax-warning-fg": "oklch(0.47 0.1 76)",
+  "--ax-warning-bg": "oklch(0.96 0.03 76)",
+  "--ax-danger-fg": "oklch(0.505 0.19 27.5)",
+  "--ax-danger-bg": "oklch(0.96 0.02 27)",
+  "--ax-info-fg": "oklch(0.423 0.111 255)",
+  "--ax-info-bg": "oklch(0.96 0.02 255)",
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -260,8 +260,8 @@ const PAIRS: ContrastPair[] = [
     label: "warning text on warning bg",
     minRatio: 4.5,
   },
-  { fg: "--ax-error-fg", bg: "--ax-surface-0", label: "error text on page", minRatio: 4.5 },
-  { fg: "--ax-error-fg", bg: "--ax-error-bg", label: "error text on error bg", minRatio: 4.5 },
+  { fg: "--ax-danger-fg", bg: "--ax-surface-0", label: "danger text on page", minRatio: 4.5 },
+  { fg: "--ax-danger-fg", bg: "--ax-danger-bg", label: "danger text on danger bg", minRatio: 4.5 },
   { fg: "--ax-info-fg", bg: "--ax-surface-0", label: "info text on page", minRatio: 4.5 },
   { fg: "--ax-info-fg", bg: "--ax-info-bg", label: "info text on info bg", minRatio: 4.5 },
 
@@ -558,6 +558,67 @@ describe("spacing.css — medida y escala", () => {
   it("fija --ax-measure en 68ch", () => {
     expect(tokens["--ax-measure"]).toBe("68ch");
   });
+});
+
+const STATE_NAMES = ["success", "warning", "danger", "info"] as const;
+
+const STATE_LITERALS = {
+  dark: {
+    "--ax-success-fg": "oklch(0.787 0.104 158)",
+    "--ax-success-bg": "oklch(0.28 0.04 158)",
+    "--ax-warning-fg": "oklch(0.781 0.156 72)",
+    "--ax-warning-bg": "oklch(0.3 0.05 72)",
+    "--ax-danger-fg": "oklch(0.757 0.146 31)",
+    "--ax-danger-bg": "oklch(0.3 0.05 31)",
+    "--ax-info-fg": "oklch(0.809 0.096 252)",
+    "--ax-info-bg": "oklch(0.28 0.04 252)",
+  },
+  light: {
+    "--ax-success-fg": "oklch(0.45 0.1 164)",
+    "--ax-success-bg": "oklch(0.96 0.02 164)",
+    "--ax-warning-fg": "oklch(0.47 0.1 76)",
+    "--ax-warning-bg": "oklch(0.96 0.03 76)",
+    "--ax-danger-fg": "oklch(0.505 0.19 27.5)",
+    "--ax-danger-bg": "oklch(0.96 0.02 27)",
+    "--ax-info-fg": "oklch(0.423 0.111 255)",
+    "--ax-info-bg": "oklch(0.96 0.02 255)",
+  },
+} as const;
+
+describe("colors.css — estados", () => {
+  const blocks = readColorBlocks(readFileSync(COLORS_CSS, "utf8"));
+
+  for (const block of blocks) {
+    const dark = block.name === ":root" || block.name === '[data-theme="dark"]';
+    const expected = dark ? STATE_LITERALS.dark : STATE_LITERALS.light;
+
+    describe(block.name, () => {
+      it("declara los literales del manual y aliasa el borde al fg", () => {
+        for (const [name, value] of Object.entries(expected)) {
+          expect(block.tokens[name], name).toBe(value);
+        }
+        for (const state of STATE_NAMES) {
+          expect(block.tokens[`--ax-${state}-border`]?.replace(/\s+/g, "")).toBe(
+            `var(--ax-${state}-fg)`,
+          );
+        }
+        expect(block.tokens["--ax-error-fg"]?.replace(/\s+/g, "")).toBe("var(--ax-danger-fg)");
+      });
+
+      it("cada fg contrasta ≥ 4.5:1 sobre surface-0 y sobre su bg", () => {
+        const resolved = resolveAll(block.tokens);
+        const surface = oklchToLuminance(requireToken(resolved, "--ax-surface-0"));
+        for (const state of STATE_NAMES) {
+          const fg = oklchToLuminance(requireToken(resolved, `--ax-${state}-fg`));
+          const bg = oklchToLuminance(requireToken(resolved, `--ax-${state}-bg`));
+          expect(contrastRatio(fg, surface), `${state} sobre surface-0`).toBeGreaterThanOrEqual(
+            4.5,
+          );
+          expect(contrastRatio(fg, bg), `${state} sobre su bg`).toBeGreaterThanOrEqual(4.5);
+        }
+      });
+    });
+  }
 });
 
 describe("colors.css — sombra de ficha", () => {

@@ -81,25 +81,25 @@
   --ax-border-focus: var(--ax-accent);
 
   /* =====================================================================
-     5. SEMANTIC STATES OSCURO — armonizados con la base púrpura
-     Success usa oliva (hue 130) — distinto del oro para no confundir
-     "acción de marca" con "éxito".
+     5. ESTADOS — success, warning, danger, info. El borde aliasa el fg.
+     --ax-error-fg sigue a --ax-danger-fg.
      ===================================================================== */
-  --ax-success-fg: oklch(0.78 0.16 130);
-  --ax-success-bg: oklch(0.2 0.06 130);
-  --ax-success-border: oklch(0.4 0.12 130);
+  --ax-success-fg: oklch(0.787 0.104 158);
+  --ax-success-bg: oklch(0.28 0.04 158);
+  --ax-success-border: var(--ax-success-fg);
 
-  --ax-warning-fg: oklch(0.82 0.16 82);
-  --ax-warning-bg: oklch(0.22 0.06 82);
-  --ax-warning-border: oklch(0.42 0.12 82);
+  --ax-warning-fg: oklch(0.781 0.156 72);
+  --ax-warning-bg: oklch(0.3 0.05 72);
+  --ax-warning-border: var(--ax-warning-fg);
 
-  --ax-error-fg: oklch(0.72 0.22 25);
-  --ax-error-bg: oklch(0.22 0.07 25);
-  --ax-error-border: oklch(0.42 0.16 25);
+  --ax-danger-fg: oklch(0.757 0.146 31);
+  --ax-danger-bg: oklch(0.3 0.05 31);
+  --ax-danger-border: var(--ax-danger-fg);
+  --ax-error-fg: var(--ax-danger-fg);
 
-  --ax-info-fg: oklch(0.78 0.14 230);
-  --ax-info-bg: oklch(0.2 0.05 230);
-  --ax-info-border: oklch(0.4 0.1 230);
+  --ax-info-fg: oklch(0.809 0.096 252);
+  --ax-info-bg: oklch(0.28 0.04 252);
+  --ax-info-border: var(--ax-info-fg);
 
   /* =====================================================================
      6. GLASS primitive — paneles translúcidos sobre la atmósfera
@@ -213,21 +213,22 @@
     --ax-separator: oklch(0.92 0 0);
     --ax-border-focus: var(--ax-accent);
 
-    --ax-success-fg: oklch(0.3 0.12 130);
-    --ax-success-bg: oklch(0.88 0.08 130);
-    --ax-success-border: oklch(0.5 0.1 130);
+    --ax-success-fg: oklch(0.45 0.1 164);
+    --ax-success-bg: oklch(0.96 0.02 164);
+    --ax-success-border: var(--ax-success-fg);
 
-    --ax-warning-fg: oklch(0.35 0.12 82);
-    --ax-warning-bg: oklch(0.9 0.08 82);
-    --ax-warning-border: oklch(0.55 0.1 82);
+    --ax-warning-fg: oklch(0.47 0.1 76);
+    --ax-warning-bg: oklch(0.96 0.03 76);
+    --ax-warning-border: var(--ax-warning-fg);
 
-    --ax-error-fg: oklch(0.35 0.15 25);
-    --ax-error-bg: oklch(0.88 0.08 25);
-    --ax-error-border: oklch(0.5 0.12 25);
+    --ax-danger-fg: oklch(0.505 0.19 27.5);
+    --ax-danger-bg: oklch(0.96 0.02 27);
+    --ax-danger-border: var(--ax-danger-fg);
+    --ax-error-fg: var(--ax-danger-fg);
 
-    --ax-info-fg: oklch(0.3 0.12 230);
-    --ax-info-bg: oklch(0.88 0.07 230);
-    --ax-info-border: oklch(0.5 0.1 230);
+    --ax-info-fg: oklch(0.423 0.111 255);
+    --ax-info-bg: oklch(0.96 0.02 255);
+    --ax-info-border: var(--ax-info-fg);
 
     --ax-glass-bg: linear-gradient(
       140deg,
@@ -324,21 +325,22 @@
   --ax-separator: oklch(0.92 0 0);
   --ax-border-focus: var(--ax-accent);
 
-  --ax-success-fg: oklch(0.3 0.12 130);
-  --ax-success-bg: oklch(0.88 0.08 130);
-  --ax-success-border: oklch(0.5 0.1 130);
+  --ax-success-fg: oklch(0.45 0.1 164);
+  --ax-success-bg: oklch(0.96 0.02 164);
+  --ax-success-border: var(--ax-success-fg);
 
-  --ax-warning-fg: oklch(0.35 0.12 82);
-  --ax-warning-bg: oklch(0.9 0.08 82);
-  --ax-warning-border: oklch(0.55 0.1 82);
+  --ax-warning-fg: oklch(0.47 0.1 76);
+  --ax-warning-bg: oklch(0.96 0.03 76);
+  --ax-warning-border: var(--ax-warning-fg);
 
-  --ax-error-fg: oklch(0.35 0.15 25);
-  --ax-error-bg: oklch(0.88 0.08 25);
-  --ax-error-border: oklch(0.5 0.12 25);
+  --ax-danger-fg: oklch(0.505 0.19 27.5);
+  --ax-danger-bg: oklch(0.96 0.02 27);
+  --ax-danger-border: var(--ax-danger-fg);
+  --ax-error-fg: var(--ax-danger-fg);
 
-  --ax-info-fg: oklch(0.3 0.12 230);
-  --ax-info-bg: oklch(0.88 0.07 230);
-  --ax-info-border: oklch(0.5 0.1 230);
+  --ax-info-fg: oklch(0.423 0.111 255);
+  --ax-info-bg: oklch(0.96 0.02 255);
+  --ax-info-border: var(--ax-info-fg);
 
   --ax-glass-bg: linear-gradient(
     140deg,
@@ -434,21 +436,22 @@
   --ax-separator: oklch(0.32 0 0);
   --ax-border-focus: var(--ax-accent);
 
-  --ax-success-fg: oklch(0.78 0.16 130);
-  --ax-success-bg: oklch(0.2 0.06 130);
-  --ax-success-border: oklch(0.4 0.12 130);
+  --ax-success-fg: oklch(0.787 0.104 158);
+  --ax-success-bg: oklch(0.28 0.04 158);
+  --ax-success-border: var(--ax-success-fg);
 
-  --ax-warning-fg: oklch(0.82 0.16 82);
-  --ax-warning-bg: oklch(0.22 0.06 82);
-  --ax-warning-border: oklch(0.42 0.12 82);
+  --ax-warning-fg: oklch(0.781 0.156 72);
+  --ax-warning-bg: oklch(0.3 0.05 72);
+  --ax-warning-border: var(--ax-warning-fg);
 
-  --ax-error-fg: oklch(0.72 0.22 25);
-  --ax-error-bg: oklch(0.22 0.07 25);
-  --ax-error-border: oklch(0.42 0.16 25);
+  --ax-danger-fg: oklch(0.757 0.146 31);
+  --ax-danger-bg: oklch(0.3 0.05 31);
+  --ax-danger-border: var(--ax-danger-fg);
+  --ax-error-fg: var(--ax-danger-fg);
 
-  --ax-info-fg: oklch(0.78 0.14 230);
-  --ax-info-bg: oklch(0.2 0.05 230);
-  --ax-info-border: oklch(0.4 0.1 230);
+  --ax-info-fg: oklch(0.809 0.096 252);
+  --ax-info-bg: oklch(0.28 0.04 252);
+  --ax-info-border: var(--ax-info-fg);
 
   --ax-glass-bg: linear-gradient(
     140deg,
