@@ -13,6 +13,16 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.16.1] — 2026-11-30 · Design system
+
+### Cambiado
+
+- El design system sigue el manual visual: borde de control separado del
+  filete, botón de tinta, cromo neutro, medida `68ch`, radio de 8 px, foco
+  con `outline`, movimiento reducido sin apagar el color, estados con nombre
+  y contraste, diálogo nativo de búsqueda y una sola lista `light-dark()`.
+- El 404 y la página de error usan el idioma activo tras hidratar.
+
 ## [0.16.0] — 2026-11-06
 
 ### Añadido
