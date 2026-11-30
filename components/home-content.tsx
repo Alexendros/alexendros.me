@@ -100,7 +100,7 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
         </div>
       </section>
 
-      <hr className="site-shell shrink-0 bg-border h-px w-full border-0" />
+      <hr className="site-shell shrink-0 bg-[var(--ax-separator)] h-px w-full border-0" />
 
       <section
         id="biografia"
@@ -126,7 +126,7 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
         </div>
       </section>
 
-      <hr className="site-shell shrink-0 bg-border h-px w-full border-0" />
+      <hr className="site-shell shrink-0 bg-[var(--ax-separator)] h-px w-full border-0" />
 
       <section
         id="principios"
@@ -165,7 +165,7 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
         </div>
       </section>
 
-      <hr className="site-shell shrink-0 bg-border h-px w-full border-0" />
+      <hr className="site-shell shrink-0 bg-[var(--ax-separator)] h-px w-full border-0" />
 
       <section
         id="publicaciones"

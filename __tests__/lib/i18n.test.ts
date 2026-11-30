@@ -107,6 +107,42 @@ describe("i18n tags + opinion keys exist in both locales", () => {
   });
 });
 
+describe("errors page copy (404 and error boundary)", () => {
+  const keys = [
+    "errors.notFoundTitle",
+    "errors.notFoundDesc",
+    "errors.notFoundCta",
+    "errors.errorTitle",
+    "errors.errorDesc",
+    "errors.errorRetry",
+    "errors.errorCta",
+  ] as const;
+
+  it("exists in both locales and is actually translated", () => {
+    for (const key of keys) {
+      const esValue = resolveFromDict(es, key);
+      const enValue = resolveFromDict(en, key);
+      expect(esValue).not.toBe(key);
+      expect(enValue).not.toBe(key);
+      expect(esValue).not.toBe(enValue);
+    }
+  });
+
+  it("keeps the Spanish strings that the pages show before hydration", () => {
+    expect(resolveFromDict(es, "errors.notFoundTitle")).toBe("Página no encontrada");
+    expect(resolveFromDict(es, "errors.notFoundDesc")).toBe(
+      "La página que buscas no existe o ha sido movida.",
+    );
+    expect(resolveFromDict(es, "errors.notFoundCta")).toBe("Volver al inicio");
+    expect(resolveFromDict(es, "errors.errorTitle")).toBe("Algo ha ido mal");
+    expect(resolveFromDict(es, "errors.errorDesc")).toBe(
+      "Se ha producido un error inesperado. Puedes reintentarlo o volver al inicio.",
+    );
+    expect(resolveFromDict(es, "errors.errorRetry")).toBe("Reintentar");
+    expect(resolveFromDict(es, "errors.errorCta")).toBe("Volver al inicio");
+  });
+});
+
 describe("count+label pluralization (mirrors pluralizeWithCount helper)", () => {
   // Mirrors the production helper from components/translated-labels.tsx:
   //   `${count} ${count === 1 ? label : pluralLabel}`

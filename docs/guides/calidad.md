@@ -32,7 +32,10 @@ en este PR.
 | `quality` | format, typecheck, lint, verify (SHAs + vercel), `npm audit` (informativo; no gate) |
 | `test`    | Vitest + coverage (Node 22)                                                         |
 | `build`   | `next build` (export `out/`); sube artefacto `static-export`                        |
-| `smoke`   | sirve el export y comprueba `/`, `/proyectos`, `/opinion`, `/en`                    |
+| `smoke`   | sirve el export y comprueba `/`, `/opinion`, `/en`                                  |
+
+La ruta retirada por el ADR 0006 no entra en el smoke: devolvería 404 a
+propósito.
 
 Jobs de producto que **no se renombran** (branch protection): `e2e`,
 `lhci`, `a11y`, `perf`, `deploy`.

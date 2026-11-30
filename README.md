@@ -106,23 +106,17 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.16.0</strong> (2026-11-06)</summary>
+<summary><strong>v0.16.1</strong> (2026-11-30)</summary>
 
-## [0.16.0] — 2026-11-06
-
-### Añadido
-
-- Componentes `Card` e `Input` en `components/ui/` (cva + tokens `--ax-*`,
-  focus-visible, disabled, teclado básico) con tests en
-  `__tests__/components/`.
-- Guía de uso en `docs/guides/components.md` e inventario T1 en
-  `docs/audits/design-system-incremental-t1-cta-inventory.md`.
+## [0.16.1] — 2026-11-30 · Design system
 
 ### Cambiado
 
-- `ContactFab` y `CopyEmail` migrados a `Button` (adopción 7/8 CTAs principales,
-  87,5 %).
-- `Input` añade variantes de tamaño `default`/`sm` vía cva.
+- El design system sigue el manual visual: borde de control separado del
+  filete, botón de tinta, cromo neutro, medida `68ch`, radio de 8 px, foco
+  con `outline`, movimiento reducido sin apagar el color, estados con nombre
+  y contraste, diálogo nativo de búsqueda y una sola lista `light-dark()`.
+- El 404 y la página de error usan el idioma activo tras hidratar.
 
 </details>
 <!-- RELEASE_SECTION_END -->

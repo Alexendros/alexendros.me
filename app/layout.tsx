@@ -105,13 +105,13 @@ body{background:var(--ax-surface-0);color:var(--ax-text-primary)}
 html{--ax-banner-offset:0px}
 html[data-ax-banner="1"]{--ax-banner-offset:3.25rem}
 body{padding-top:var(--ax-banner-offset)}
-.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;height:3.5rem;border-bottom:1px solid var(--border);background:color-mix(in oklch, var(--background) 88%, transparent)}
+.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;height:3.5rem;border-bottom:1px solid var(--ax-separator);background:color-mix(in oklab, var(--background) 88%, transparent)}
 @media(min-width:40rem){.site-nav{height:4rem}html[data-ax-banner="1"]{--ax-banner-offset:3.5rem}}
 .site-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:100%;max-width:48rem}
 .site-nav__links{display:none;align-items:center;gap:.5rem}
 @media(min-width:48rem){.site-nav__links{display:flex}}
 .site-nav__link{position:relative;display:inline-flex;align-items:center;min-height:var(--ax-tap-target);padding:.5rem .75rem;border-radius:var(--ax-radius-md);font-size:var(--text-sm);font-weight:500;color:var(--muted-foreground);text-decoration:none}
-.nav-logo{display:inline-flex;align-items:center;min-height:var(--ax-tap-target);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;letter-spacing:-.025em;color:var(--primary);text-decoration:none}
+.nav-logo{display:inline-flex;align-items:center;min-height:var(--ax-tap-target);font-family:var(--font-sans);font-size:var(--text-lg);font-weight:700;letter-spacing:-.025em;color:var(--ax-accent);text-decoration:none}
 .hero-section{position:relative;padding-block:clamp(3rem,8vw,6rem);display:flex;flex-direction:column;gap:clamp(1rem,2vw,1.5rem);max-width:52rem}
 .hero-signature{font-family:var(--font-display),var(--font-sans);font-weight:700;font-size:var(--text-display);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
 .body-layout{display:flex;min-height:100vh;flex-direction:column}

@@ -29,7 +29,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-[var(--ax-z-overlay)] [background:color-mix(in_oklch,var(--background)_60%,transparent)] supports-backdrop-filter:backdrop-blur-[12px] [transition-duration:var(--ax-duration-slow)] [transition-timing-function:var(--ax-ease-out-expo)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 z-[var(--ax-z-overlay)] [background:color-mix(in_oklab,var(--background)_60%,transparent)] supports-backdrop-filter:backdrop-blur-[12px] [transition-duration:var(--ax-duration-slow)] [transition-timing-function:var(--ax-ease-out-expo)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className,
       )}
       {...props}

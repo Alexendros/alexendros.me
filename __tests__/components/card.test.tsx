@@ -31,17 +31,22 @@ describe("Card", () => {
   it("consume exclusivamente tokens --ax-* (sin colores/spacing/radii hardcodeados)", () => {
     const html = htmlOf(<Card>Hola</Card>);
     expect(html).toContain("var(--ax-surface-100)");
-    expect(html).toContain("var(--ax-border-subtle)");
-    expect(html).toContain("var(--ax-radius-lg)");
-    expect(html).toContain("var(--ax-shadow-inner-highlight)");
+    expect(html).toContain("var(--ax-border-default)");
+    expect(html).toContain("var(--ax-radius-md)");
+    expect(html).toContain("[box-shadow:var(--ax-shadow)]");
+    expect(html).not.toContain("--ax-shadow-inner-highlight");
     expect(html).toContain("var(--ax-text-primary)");
     expect(html).not.toMatch(/oklch\(/);
     expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
   });
 
-  it("incluye la clase focus-visible con el anillo de marca", () => {
+  it("incluye el outline de foco de 2 px", () => {
     const html = htmlOf(<Card tabIndex={0}>Foco</Card>);
-    expect(html).toContain("focus-visible:[box-shadow:var(--ax-ring-focus)]");
+    expect(html).toContain("focus-visible:outline-2");
+    expect(html).toContain("focus-visible:outline-offset-2");
+    expect(html).toContain("focus-visible:[outline-color:var(--ax-ring)]");
+    expect(html).not.toContain("ax-ring-focus");
+    expect(html).not.toContain("outline-none");
   });
 
   it("expone estilos de estado disabled vía data-disabled", () => {
@@ -105,6 +110,7 @@ describe("Card", () => {
   it("cardVariants es exportable y produce clases base", () => {
     const classes = cardVariants({ variant: "default", size: "default" });
     expect(classes).toContain("var(--ax-surface-100)");
-    expect(classes).toContain("var(--ax-radius-lg)");
+    expect(classes).toContain("var(--ax-radius-md)");
+    expect(classes).toContain("[box-shadow:var(--ax-shadow)]");
   });
 });

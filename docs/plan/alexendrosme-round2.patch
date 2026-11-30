@@ -2257,8 +2257,8 @@ index cb6f7bf..eaf1067 100644
      variants: {
        variant: {
          default:
--          "bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
-+          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
+-          "bg-primary text-primary-foreground hover:[background:color-mix(in_oklab,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklab,var(--primary)_96%,black_4%)]",
++          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklab,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklab,var(--primary)_96%,black_4%)]",
          outline:
            "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
          secondary:

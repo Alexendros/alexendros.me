@@ -5,10 +5,10 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 /* Badge · Patrón axds §9.3 + estados semánticos.
-   Sin hover por opacidad; tokens semánticos para success/warning/error/info. */
+   Sin hover por opacidad; tokens success/warning/danger/info. */
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden [border-radius:var(--ax-radius-full)] border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:[box-shadow:var(--ax-ring-focus)] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden [border-radius:var(--ax-radius-full)] border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
@@ -21,7 +21,7 @@ const badgeVariants = cva(
         warning:
           "[background:var(--ax-warning-bg)] [color:var(--ax-warning-fg)] [border-color:var(--ax-warning-border)]",
         destructive:
-          "[background:var(--ax-error-bg)] [color:var(--ax-error-fg)] [border-color:var(--ax-error-border)]",
+          "[background:var(--ax-danger-bg)] [color:var(--ax-danger-fg)] [border-color:var(--ax-danger-border)]",
         info: "[background:var(--ax-info-bg)] [color:var(--ax-info-fg)] [border-color:var(--ax-info-border)]",
         link: "text-primary underline-offset-4 hover:underline",
       },

@@ -17,6 +17,12 @@
     --ax-text-primary: #000000;
   }
 
+  /* 0,2,0: empata con :root:not([data-theme="dark"]) del claro y gana por orden. */
+  :root:not([data-theme="dark"]),
+  [data-theme="dark"] {
+    --ax-separator: #cccccc;
+  }
+
   body {
     background: #ffffff !important;
     color: #000000 !important;

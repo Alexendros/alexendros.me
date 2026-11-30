@@ -1,171 +1,228 @@
 /* colors.css — Alexendros.me Design System v1 · Paleta completa
-   Atmósfera violeta profunda (hue 315) + acento latón mate (hue 85, croma baja).
-   Dark-first. oklch exclusivo. Profundidad por luminosidad.
-   Light mode: calidez dorada (hue 85) + texto violeta (hue 315). */
+   Cromo neutro (croma 0) + acento latón mate (hue 85).
+   Dark-first. oklch exclusivo. Una sola lista: light-dark(claro, oscuro).
+   Sin light-dark() quedan los dos bloques literales del @supports.
+   Sin data-theme, un sistema claro fija color-scheme: light. */
 
 :root {
-  /* =====================================================================
-     1. ATMÓSFERA OSCURA — violeta profunda hue 315, +0.02 L por paso.
-     Elevación = diferencia de luminosidad, NUNCA box-shadow.
-     ===================================================================== */
-  --ax-surface-0: oklch(0.1 0.014 315); /* noche profunda púrpura */
-  --ax-surface-50: oklch(0.12 0.016 315);
-  --ax-surface-100: oklch(0.14 0.018 315); /* card base */
-  --ax-surface-200: oklch(0.17 0.02 315);
-  --ax-surface-300: oklch(0.2 0.022 315); /* border subtle */
-  --ax-surface-400: oklch(0.23 0.024 315);
-  --ax-surface-500: oklch(0.26 0.026 315); /* border default */
-  --ax-surface-600: oklch(0.29 0.028 315);
-  --ax-surface-700: oklch(0.33 0.03 315); /* border strong */
-  --ax-surface-800: oklch(0.37 0.032 315);
-  --ax-surface-900: oklch(0.42 0.034 315); /* elementos flotantes máx */
+  color-scheme: dark;
 
-  /* Atmósfera radial (focos PurpleAtmosphere) — opcional para hero/landing */
-  --ax-atmo-haze: oklch(0.32 0.09 318);
-  --ax-atmo-velvet: oklch(0.18 0.06 315);
-  --ax-atmo-vignette: oklch(0.04 0.02 315);
-
-  /* =====================================================================
-     2. ACENTO OSCURO — dorado batido (default, hue 85, cálido)
-     "Memoria, valor, firma, declaración." alexendros.me es lente identitaria.
-     ===================================================================== */
-  --ax-accent: oklch(0.76 0.12 85); /* latón mate */
-  --ax-accent-dim: oklch(0.58 0.1 85); /* latón grave */
-  --ax-accent-bright: oklch(0.88 0.08 88); /* brillo suave */
-  --ax-accent-fg: oklch(0.12 0.014 50); /* tinta oscura ≥4.5:1 sobre oro */
-
-  /* Shimmer vertical — texto metalizado (cifras, números de sección) */
+  /* Cromo neutro. Ningún paso es alias de un borde. */
+  --ax-surface-0: light-dark(oklch(1 0 0), oklch(0.141 0 0));
+  --ax-surface-50: light-dark(oklch(0.992 0 0), oklch(0.175 0 0));
+  --ax-surface-100: light-dark(oklch(0.985 0 0), oklch(0.21 0 0));
+  --ax-surface-200: light-dark(oklch(0.967 0 0), oklch(0.274 0 0));
+  --ax-surface-300: light-dark(oklch(0.92 0 0), oklch(0.32 0 0));
+  --ax-surface-400: light-dark(oklch(0.86 0 0), oklch(0.36 0 0));
+  --ax-surface-500: light-dark(oklch(0.78 0 0), oklch(0.4 0 0));
+  --ax-surface-600: light-dark(oklch(0.68 0 0), oklch(0.44 0 0));
+  --ax-surface-700: light-dark(oklch(0.58 0 0), oklch(0.48 0 0));
+  --ax-surface-800: light-dark(oklch(0.48 0 0), oklch(0.52 0 0));
+  --ax-surface-900: light-dark(oklch(0.36 0 0), oklch(0.56 0 0));
+  /* Popover fuera de la escala de superficies. */
+  --ax-popover: light-dark(oklch(1 0 0), oklch(0.21 0 0));
+  --ax-popover-foreground: var(--ax-text-primary);
+  /* Atmósfera, croma 0. El acento no se retinta aquí. */
+  --ax-atmo-haze: light-dark(oklch(0.9 0 0), oklch(0.32 0 0));
+  --ax-atmo-velvet: light-dark(oklch(0.94 0 0), oklch(0.18 0 0));
+  --ax-atmo-vignette: light-dark(oklch(0.97 0 0), oklch(0.04 0 0));
+  /* Acento latón. No es la tinta del botón. */
+  --ax-accent: light-dark(oklch(0.48 0.12 85), oklch(0.76 0.12 85));
+  --ax-accent-dim: light-dark(oklch(0.4 0.1 85), oklch(0.58 0.1 85));
+  --ax-accent-bright: light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88));
+  --ax-accent-fg: light-dark(oklch(1 0 0), oklch(0.12 0.014 50));
+  /* Paradas de color: light-dark() de color, no el gradiente entero. */
   --ax-accent-shimmer: linear-gradient(
     180deg,
-    oklch(0.88 0.08 88) 0%,
-    oklch(0.78 0.11 85) 38%,
-    oklch(0.58 0.1 85) 70%,
-    oklch(0.74 0.11 85) 100%
+    light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88)) 0%,
+    light-dark(oklch(0.48 0.12 85), oklch(0.78 0.11 85)) 38%,
+    light-dark(oklch(0.52 0.1 85), oklch(0.58 0.1 85)) 70%,
+    light-dark(oklch(0.44 0.1 85), oklch(0.74 0.11 85)) 100%
   );
-
-  /* Alias de marca para componentes que lean tokens "brand" */
+  /* Alias de marca. Siguen al acento. */
   --ax-brand-primary: var(--ax-accent);
-  --ax-brand-primary-hc: var(--ax-accent); /* AA sobre surface-0: 9.85:1 */
+  --ax-brand-primary-hc: var(--ax-accent); /* AA sobre surface-0: 9.20:1 */
   --ax-brand-primary-fg: var(--ax-accent-fg);
   --ax-brand-accent: var(--ax-accent-dim);
   --ax-brand-accent-fg: var(--ax-accent-fg);
-
-  /* =====================================================================
-     3. TEXT OSCURO — neutro tintado púrpura mínimo
-     ===================================================================== */
-  --ax-text-primary: oklch(0.97 0.008 310);
-  --ax-text-secondary: oklch(0.8 0.01 310);
-  --ax-text-tertiary: oklch(0.75 0.01 310); /* ≥7:1 vs surface-0 (AAA muted) */
-  --ax-text-disabled: oklch(0.46 0.014 310);
-  --ax-text-inverse: oklch(0.07 0.012 315);
-
-  /* =====================================================================
-     4. BORDER OSCURO — alineados con la escala surface
-     ===================================================================== */
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
+  /* Texto y tinta. El destructivo y el anillo no cambian de tema. */
+  --ax-text-primary: light-dark(oklch(0.141 0 0), oklch(0.985 0 0));
+  --ax-text-secondary: light-dark(oklch(0.32 0 0), oklch(0.85 0 0));
+  --ax-text-tertiary: light-dark(oklch(0.442 0 0), oklch(0.712 0 0)); /* ≥7:1 vs surface-0 */
+  --ax-text-disabled: light-dark(oklch(0.62 0.012 315), oklch(0.46 0.014 310));
+  --ax-text-inverse: light-dark(oklch(0.97 0.004 85), oklch(0.07 0.012 315));
+  --ax-primary: light-dark(oklch(0.141 0 0), oklch(0.985 0 0));
+  --ax-primary-hover: light-dark(oklch(0.28 0 0), oklch(0.85 0 0));
+  --ax-primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.141 0 0));
+  --ax-destructive: oklch(0.577 0.215 27);
+  --ax-destructive-hover: oklch(0.48 0.18 27);
+  --ax-destructive-foreground: oklch(0.985 0 0);
+  --ax-ring: var(--ax-text-primary);
+  /* Borde de control distinto del filete. */
+  --ax-border-subtle: light-dark(oklch(0.92 0 0), oklch(0.32 0 0));
+  --ax-border-default: light-dark(oklch(0.552 0 0), oklch(0.712 0 0));
+  --ax-border-strong: light-dark(oklch(0.35 0 0), oklch(0.85 0 0));
+  --ax-separator: light-dark(oklch(0.92 0 0), oklch(0.32 0 0));
   --ax-border-focus: var(--ax-accent);
-
-  /* =====================================================================
-     5. SEMANTIC STATES OSCURO — armonizados con la base púrpura
-     Success usa oliva (hue 130) — distinto del oro para no confundir
-     "acción de marca" con "éxito".
-     ===================================================================== */
-  --ax-success-fg: oklch(0.78 0.16 130);
-  --ax-success-bg: oklch(0.2 0.06 130);
-  --ax-success-border: oklch(0.4 0.12 130);
-
-  --ax-warning-fg: oklch(0.82 0.16 82);
-  --ax-warning-bg: oklch(0.22 0.06 82);
-  --ax-warning-border: oklch(0.42 0.12 82);
-
-  --ax-error-fg: oklch(0.72 0.22 25);
-  --ax-error-bg: oklch(0.22 0.07 25);
-  --ax-error-border: oklch(0.42 0.16 25);
-
-  --ax-info-fg: oklch(0.78 0.14 230);
-  --ax-info-bg: oklch(0.2 0.05 230);
-  --ax-info-border: oklch(0.4 0.1 230);
-
-  /* =====================================================================
-     6. GLASS primitive — paneles translúcidos sobre la atmósfera
-     ===================================================================== */
+  /* Estados. El borde aliasa el fg. --ax-error-fg sigue a --ax-danger-fg. */
+  --ax-success-fg: light-dark(oklch(0.45 0.1 164), oklch(0.787 0.104 158));
+  --ax-success-bg: light-dark(oklch(0.96 0.02 164), oklch(0.28 0.04 158));
+  --ax-success-border: var(--ax-success-fg);
+  --ax-warning-fg: light-dark(oklch(0.47 0.1 76), oklch(0.781 0.156 72));
+  --ax-warning-bg: light-dark(oklch(0.96 0.03 76), oklch(0.3 0.05 72));
+  --ax-warning-border: var(--ax-warning-fg);
+  --ax-danger-fg: light-dark(oklch(0.505 0.19 27.5), oklch(0.757 0.146 31));
+  --ax-danger-bg: light-dark(oklch(0.96 0.02 27), oklch(0.3 0.05 31));
+  --ax-danger-border: var(--ax-danger-fg);
+  --ax-error-fg: var(--ax-danger-fg);
+  --ax-info-fg: light-dark(oklch(0.423 0.111 255), oklch(0.809 0.096 252));
+  --ax-info-bg: light-dark(oklch(0.96 0.02 255), oklch(0.28 0.04 252));
+  --ax-info-border: var(--ax-info-fg);
+  /* Vidrio, sombras y velo. --ax-scrim no cambia de tema. */
   --ax-glass-bg: linear-gradient(
     140deg,
-    oklch(1 0 0 / 0.06) 0%,
-    oklch(1 0 0 / 0.02) 50%,
-    oklch(1 0 0 / 0.04) 100%
+    light-dark(oklch(0 0 0 / 0.04), oklch(1 0 0 / 0.06)) 0%,
+    light-dark(oklch(0 0 0 / 0.015), oklch(1 0 0 / 0.02)) 50%,
+    light-dark(oklch(0 0 0 / 0.025), oklch(1 0 0 / 0.04)) 100%
   );
-  --ax-glass-border: oklch(1 0 0 / 0.08);
+  --ax-glass-border: light-dark(oklch(0 0 0 / 0.06), oklch(1 0 0 / 0.08));
   --ax-glass-blur: blur(20px) saturate(140%);
+  /* El claro cambia el largo, no solo el color. El valor vive una vez. */
   --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
-
-  /* =====================================================================
-     7. SHADOWS — solo para overlays (Dialog, Popover, Toast, Tooltip).
-     Cards, inputs, nav items NUNCA llevan box-shadow.
-     ===================================================================== */
+  --ax-glass-shadow-light: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
+  --ax-shadow: 0 1px 2px light-dark(oklch(0.141 0 0 / 0.06), oklch(0 0 0 / 0.4));
+  --ax-scrim: oklch(0 0 0 / 0.55); /* Velo del diálogo. Igual en claro y oscuro. */
   --ax-shadow-overlay:
-    0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
+    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.3)),
+    0 12px 32px -8px light-dark(oklch(0 0 0 / 0.15), oklch(0 0 0 / 0.5)),
     0 0 0 1px var(--ax-border-default);
-
   --ax-shadow-popover:
-    0 1px 2px 0 oklch(0 0 0 / 0.2), 0 8px 24px -6px oklch(0 0 0 / 0.4),
+    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.2)),
+    0 8px 24px -6px light-dark(oklch(0 0 0 / 0.12), oklch(0 0 0 / 0.4)),
     0 0 0 1px var(--ax-border-default);
-
   --ax-shadow-toast:
-    0 1px 2px 0 oklch(0 0 0 / 0.25), 0 10px 28px -6px oklch(0 0 0 / 0.45),
+    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.25)),
+    0 10px 28px -6px light-dark(oklch(0 0 0 / 0.15), oklch(0 0 0 / 0.45)),
     0 0 0 1px var(--ax-border-default);
-
-  /* Inner highlight — cómo se comunica profundidad en cards (pixel superior) */
-  --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
-
-  /* Glow de marca — permitido detrás del CTA hero o badges destacados */
-  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklch, var(--ax-accent) 32%, transparent);
+  --ax-shadow-inner-highlight: inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.3), oklch(1 0 0 / 0.04));
+  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
+  --ax-shadow-glow-brand-light: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
   --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
-
-  /* Focus ring 2px brand + 2px offset surface-0, vía box-shadow */
   --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
 }
 
-/* ===========================================================================
-   LIGHT MODE — papel cálido (hue 85, croma baja) + texto violeta (hue 315).
-   Contraste ≥ 4.5:1 (WCAG AA) en combinaciones semánticas.
-   Activado por: @media (prefers-color-scheme: light) O [data-theme="light"]
-   =========================================================================== */
+/* color-scheme elige la rama de light-dark(). El atributo gana al sistema. */
+[data-theme="light"] {
+  color-scheme: light;
+  --ax-glass-shadow: var(--ax-glass-shadow-light);
+  --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    /* ----- Superficies: papel cálido (hue 85), croma baja; L 0.985 → 0.42 ----- */
-    --ax-surface-0: oklch(0.985 0.006 85);
-    --ax-surface-50: oklch(0.97 0.005 85);
-    --ax-surface-100: oklch(0.94 0.007 85); /* card base — salto claro vs page */
-    --ax-surface-200: oklch(0.9 0.008 85);
-    --ax-surface-300: oklch(0.86 0.009 85); /* border subtle */
-    --ax-surface-400: oklch(0.8 0.01 85);
-    --ax-surface-500: oklch(0.74 0.011 85); /* border default */
-    --ax-surface-600: oklch(0.66 0.012 85);
-    --ax-surface-700: oklch(0.58 0.013 85); /* border strong */
-    --ax-surface-800: oklch(0.5 0.014 85);
-    --ax-surface-900: oklch(0.42 0.015 85);
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --ax-glass-shadow: var(--ax-glass-shadow-light);
+    --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
+  }
+}
 
-    /* Atmósfera radial suave */
-    --ax-atmo-haze: oklch(0.9 0.03 85);
-    --ax-atmo-velvet: oklch(0.94 0.02 85);
-    --ax-atmo-vignette: oklch(0.97 0.008 85);
+/* Respaldo si el navegador no entiende light-dark(). El scrim se repite en los dos. */
+@supports not (color: light-dark(white, black)) {
+  :root,
+  [data-theme="dark"] {
+    --ax-surface-0: oklch(0.141 0 0);
+    --ax-surface-50: oklch(0.175 0 0);
+    --ax-surface-100: oklch(0.21 0 0);
+    --ax-surface-200: oklch(0.274 0 0);
+    --ax-surface-300: oklch(0.32 0 0);
+    --ax-surface-400: oklch(0.36 0 0);
+    --ax-surface-500: oklch(0.4 0 0);
+    --ax-surface-600: oklch(0.44 0 0);
+    --ax-surface-700: oklch(0.48 0 0);
+    --ax-surface-800: oklch(0.52 0 0);
+    --ax-surface-900: oklch(0.56 0 0);
+    --ax-popover: oklch(0.21 0 0);
+    --ax-atmo-haze: oklch(0.32 0 0);
+    --ax-atmo-velvet: oklch(0.18 0 0);
+    --ax-atmo-vignette: oklch(0.04 0 0);
+    --ax-accent: oklch(0.76 0.12 85);
+    --ax-accent-dim: oklch(0.58 0.1 85);
+    --ax-accent-bright: oklch(0.88 0.08 88);
+    --ax-accent-fg: oklch(0.12 0.014 50);
+    --ax-accent-shimmer: linear-gradient(
+      180deg,
+      oklch(0.88 0.08 88) 0%,
+      oklch(0.78 0.11 85) 38%,
+      oklch(0.58 0.1 85) 70%,
+      oklch(0.74 0.11 85) 100%
+    );
+    --ax-text-primary: oklch(0.985 0 0);
+    --ax-text-secondary: oklch(0.85 0 0);
+    --ax-text-tertiary: oklch(0.712 0 0);
+    --ax-text-disabled: oklch(0.46 0.014 310);
+    --ax-text-inverse: oklch(0.07 0.012 315);
+    --ax-primary: oklch(0.985 0 0);
+    --ax-primary-hover: oklch(0.85 0 0);
+    --ax-primary-foreground: oklch(0.141 0 0);
+    --ax-border-subtle: oklch(0.32 0 0);
+    --ax-border-default: oklch(0.712 0 0);
+    --ax-border-strong: oklch(0.85 0 0);
+    --ax-separator: oklch(0.32 0 0);
+    --ax-success-fg: oklch(0.787 0.104 158);
+    --ax-success-bg: oklch(0.28 0.04 158);
+    --ax-warning-fg: oklch(0.781 0.156 72);
+    --ax-warning-bg: oklch(0.3 0.05 72);
+    --ax-danger-fg: oklch(0.757 0.146 31);
+    --ax-danger-bg: oklch(0.3 0.05 31);
+    --ax-info-fg: oklch(0.809 0.096 252);
+    --ax-info-bg: oklch(0.28 0.04 252);
+    --ax-glass-bg: linear-gradient(
+      140deg,
+      oklch(1 0 0 / 0.06) 0%,
+      oklch(1 0 0 / 0.02) 50%,
+      oklch(1 0 0 / 0.04) 100%
+    );
+    --ax-glass-border: oklch(1 0 0 / 0.08);
+    --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
+    --ax-shadow: 0 1px 2px oklch(0 0 0 / 0.4);
+    --ax-scrim: oklch(0 0 0 / 0.55);
+    --ax-shadow-overlay:
+      0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
+      0 0 0 1px var(--ax-border-default);
+    --ax-shadow-popover:
+      0 1px 2px 0 oklch(0 0 0 / 0.2), 0 8px 24px -6px oklch(0 0 0 / 0.4),
+      0 0 0 1px var(--ax-border-default);
+    --ax-shadow-toast:
+      0 1px 2px 0 oklch(0 0 0 / 0.25), 0 10px 28px -6px oklch(0 0 0 / 0.45),
+      0 0 0 1px var(--ax-border-default);
+    --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
+    --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
+  }
 
-    /* ----- Acento: oro cromático; hover = más oscuro (AA + texto blanco) ----- */
+  [data-theme="light"] {
+    --ax-surface-0: oklch(1 0 0);
+    --ax-surface-50: oklch(0.992 0 0);
+    --ax-surface-100: oklch(0.985 0 0);
+    --ax-surface-200: oklch(0.967 0 0);
+    --ax-surface-300: oklch(0.92 0 0);
+    --ax-surface-400: oklch(0.86 0 0);
+    --ax-surface-500: oklch(0.78 0 0);
+    --ax-surface-600: oklch(0.68 0 0);
+    --ax-surface-700: oklch(0.58 0 0);
+    --ax-surface-800: oklch(0.48 0 0);
+    --ax-surface-900: oklch(0.36 0 0);
+    --ax-popover: oklch(1 0 0);
+    --ax-atmo-haze: oklch(0.9 0 0);
+    --ax-atmo-velvet: oklch(0.94 0 0);
+    --ax-atmo-vignette: oklch(0.97 0 0);
     --ax-accent: oklch(0.48 0.12 85);
     --ax-accent-dim: oklch(0.4 0.1 85);
-    --ax-accent-bright: oklch(0.4 0.12 85); /* hover: más oscuro que accent */
+    --ax-accent-bright: oklch(0.4 0.12 85);
     --ax-accent-fg: oklch(1 0 0);
-
-    --ax-brand-primary: var(--ax-accent);
-    --ax-brand-primary-hc: var(--ax-accent);
-    --ax-brand-primary-fg: var(--ax-accent-fg);
-    --ax-brand-accent: var(--ax-accent-dim);
-    --ax-brand-accent-fg: var(--ax-accent-fg);
-
     --ax-accent-shimmer: linear-gradient(
       180deg,
       oklch(0.4 0.12 85) 0%,
@@ -173,35 +230,26 @@
       oklch(0.52 0.1 85) 70%,
       oklch(0.44 0.1 85) 100%
     );
-
-    /* ----- Texto: violeta (hue 315), croma suave ----- */
-    --ax-text-primary: oklch(0.18 0.01 315);
-    --ax-text-secondary: oklch(0.32 0.01 315);
-    --ax-text-tertiary: oklch(0.4 0.01 315);
+    --ax-text-primary: oklch(0.141 0 0);
+    --ax-text-secondary: oklch(0.32 0 0);
+    --ax-text-tertiary: oklch(0.442 0 0);
     --ax-text-disabled: oklch(0.62 0.012 315);
     --ax-text-inverse: oklch(0.97 0.004 85);
-
-    --ax-border-subtle: var(--ax-surface-300);
-    --ax-border-default: var(--ax-surface-500);
-    --ax-border-strong: var(--ax-surface-700);
-    --ax-border-focus: var(--ax-accent);
-
-    --ax-success-fg: oklch(0.3 0.12 130);
-    --ax-success-bg: oklch(0.88 0.08 130);
-    --ax-success-border: oklch(0.5 0.1 130);
-
-    --ax-warning-fg: oklch(0.35 0.12 82);
-    --ax-warning-bg: oklch(0.9 0.08 82);
-    --ax-warning-border: oklch(0.55 0.1 82);
-
-    --ax-error-fg: oklch(0.35 0.15 25);
-    --ax-error-bg: oklch(0.88 0.08 25);
-    --ax-error-border: oklch(0.5 0.12 25);
-
-    --ax-info-fg: oklch(0.3 0.12 230);
-    --ax-info-bg: oklch(0.88 0.07 230);
-    --ax-info-border: oklch(0.5 0.1 230);
-
+    --ax-primary: oklch(0.141 0 0);
+    --ax-primary-hover: oklch(0.28 0 0);
+    --ax-primary-foreground: oklch(0.985 0 0);
+    --ax-border-subtle: oklch(0.92 0 0);
+    --ax-border-default: oklch(0.552 0 0);
+    --ax-border-strong: oklch(0.35 0 0);
+    --ax-separator: oklch(0.92 0 0);
+    --ax-success-fg: oklch(0.45 0.1 164);
+    --ax-success-bg: oklch(0.96 0.02 164);
+    --ax-warning-fg: oklch(0.47 0.1 76);
+    --ax-warning-bg: oklch(0.96 0.03 76);
+    --ax-danger-fg: oklch(0.505 0.19 27.5);
+    --ax-danger-bg: oklch(0.96 0.02 27);
+    --ax-info-fg: oklch(0.423 0.111 255);
+    --ax-info-bg: oklch(0.96 0.02 255);
     --ax-glass-bg: linear-gradient(
       140deg,
       oklch(0 0 0 / 0.04) 0%,
@@ -209,220 +257,19 @@
       oklch(0 0 0 / 0.025) 100%
     );
     --ax-glass-border: oklch(0 0 0 / 0.06);
-    --ax-glass-blur: blur(20px) saturate(140%);
     --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
-
+    --ax-shadow: 0 1px 2px oklch(0.141 0 0 / 0.06);
+    --ax-scrim: oklch(0 0 0 / 0.55);
     --ax-shadow-overlay:
       0 1px 2px 0 oklch(0 0 0 / 0.1), 0 12px 32px -8px oklch(0 0 0 / 0.15),
       0 0 0 1px var(--ax-border-default);
-
     --ax-shadow-popover:
       0 1px 2px 0 oklch(0 0 0 / 0.08), 0 8px 24px -6px oklch(0 0 0 / 0.12),
       0 0 0 1px var(--ax-border-default);
-
     --ax-shadow-toast:
       0 1px 2px 0 oklch(0 0 0 / 0.1), 0 10px 28px -6px oklch(0 0 0 / 0.15),
       0 0 0 1px var(--ax-border-default);
-
     --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.3);
-
-    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklch, var(--ax-accent) 25%, transparent);
-    --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
-
-    --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
-
-    color-scheme: light;
+    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
   }
-}
-
-/* Selector manual para forzar light mode (data-theme="light" en <html>) */
-[data-theme="light"] {
-  --ax-surface-0: oklch(0.985 0.006 85);
-  --ax-surface-50: oklch(0.97 0.005 85);
-  --ax-surface-100: oklch(0.94 0.007 85);
-  --ax-surface-200: oklch(0.9 0.008 85);
-  --ax-surface-300: oklch(0.86 0.009 85);
-  --ax-surface-400: oklch(0.8 0.01 85);
-  --ax-surface-500: oklch(0.74 0.011 85);
-  --ax-surface-600: oklch(0.66 0.012 85);
-  --ax-surface-700: oklch(0.58 0.013 85);
-  --ax-surface-800: oklch(0.5 0.014 85);
-  --ax-surface-900: oklch(0.42 0.015 85);
-
-  --ax-atmo-haze: oklch(0.9 0.03 85);
-  --ax-atmo-velvet: oklch(0.94 0.02 85);
-  --ax-atmo-vignette: oklch(0.97 0.008 85);
-
-  --ax-accent: oklch(0.48 0.12 85);
-  --ax-accent-dim: oklch(0.4 0.1 85);
-  --ax-accent-bright: oklch(0.4 0.12 85); /* hover: más oscuro que accent */
-  --ax-accent-fg: oklch(1 0 0);
-
-  --ax-brand-primary: var(--ax-accent);
-  --ax-brand-primary-hc: var(--ax-accent);
-  --ax-brand-primary-fg: var(--ax-accent-fg);
-  --ax-brand-accent: var(--ax-accent-dim);
-  --ax-brand-accent-fg: var(--ax-accent-fg);
-
-  --ax-accent-shimmer: linear-gradient(
-    180deg,
-    oklch(0.4 0.12 85) 0%,
-    oklch(0.48 0.12 85) 38%,
-    oklch(0.52 0.1 85) 70%,
-    oklch(0.44 0.1 85) 100%
-  );
-
-  --ax-text-primary: oklch(0.18 0.01 315);
-  --ax-text-secondary: oklch(0.32 0.01 315);
-  --ax-text-tertiary: oklch(0.4 0.01 315);
-  --ax-text-disabled: oklch(0.62 0.012 315);
-  --ax-text-inverse: oklch(0.97 0.004 85);
-
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
-  --ax-border-focus: var(--ax-accent);
-
-  --ax-success-fg: oklch(0.3 0.12 130);
-  --ax-success-bg: oklch(0.88 0.08 130);
-  --ax-success-border: oklch(0.5 0.1 130);
-
-  --ax-warning-fg: oklch(0.35 0.12 82);
-  --ax-warning-bg: oklch(0.9 0.08 82);
-  --ax-warning-border: oklch(0.55 0.1 82);
-
-  --ax-error-fg: oklch(0.35 0.15 25);
-  --ax-error-bg: oklch(0.88 0.08 25);
-  --ax-error-border: oklch(0.5 0.12 25);
-
-  --ax-info-fg: oklch(0.3 0.12 230);
-  --ax-info-bg: oklch(0.88 0.07 230);
-  --ax-info-border: oklch(0.5 0.1 230);
-
-  --ax-glass-bg: linear-gradient(
-    140deg,
-    oklch(0 0 0 / 0.04) 0%,
-    oklch(0 0 0 / 0.015) 50%,
-    oklch(0 0 0 / 0.025) 100%
-  );
-  --ax-glass-border: oklch(0 0 0 / 0.06);
-  --ax-glass-blur: blur(20px) saturate(140%);
-  --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
-
-  --ax-shadow-overlay:
-    0 1px 2px 0 oklch(0 0 0 / 0.1), 0 12px 32px -8px oklch(0 0 0 / 0.15),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-popover:
-    0 1px 2px 0 oklch(0 0 0 / 0.08), 0 8px 24px -6px oklch(0 0 0 / 0.12),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-toast:
-    0 1px 2px 0 oklch(0 0 0 / 0.1), 0 10px 28px -6px oklch(0 0 0 / 0.15),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.3);
-
-  --ax-shadow-glow-brand: 0 0 40px color-mix(in oklch, var(--ax-accent) 25%, transparent);
-  --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
-
-  --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
-
-  color-scheme: light;
-}
-
-/* Forzar dark mode manual (data-theme="dark" en <html>) */
-[data-theme="dark"] {
-  --ax-surface-0: oklch(0.1 0.014 315);
-  --ax-surface-50: oklch(0.12 0.016 315);
-  --ax-surface-100: oklch(0.14 0.018 315);
-  --ax-surface-200: oklch(0.17 0.02 315);
-  --ax-surface-300: oklch(0.2 0.022 315);
-  --ax-surface-400: oklch(0.23 0.024 315);
-  --ax-surface-500: oklch(0.26 0.026 315);
-  --ax-surface-600: oklch(0.29 0.028 315);
-  --ax-surface-700: oklch(0.33 0.03 315);
-  --ax-surface-800: oklch(0.37 0.032 315);
-  --ax-surface-900: oklch(0.42 0.034 315);
-
-  --ax-atmo-haze: oklch(0.32 0.09 318);
-  --ax-atmo-velvet: oklch(0.18 0.06 315);
-  --ax-atmo-vignette: oklch(0.04 0.02 315);
-
-  --ax-accent: oklch(0.76 0.12 85);
-  --ax-accent-dim: oklch(0.58 0.1 85);
-  --ax-accent-bright: oklch(0.88 0.08 88);
-  --ax-accent-fg: oklch(0.12 0.014 50);
-
-  --ax-brand-primary: var(--ax-accent);
-  --ax-brand-primary-hc: var(--ax-accent);
-  --ax-brand-primary-fg: var(--ax-accent-fg);
-  --ax-brand-accent: var(--ax-accent-dim);
-  --ax-brand-accent-fg: var(--ax-accent-fg);
-
-  --ax-accent-shimmer: linear-gradient(
-    180deg,
-    oklch(0.88 0.08 88) 0%,
-    oklch(0.78 0.11 85) 38%,
-    oklch(0.58 0.1 85) 70%,
-    oklch(0.74 0.11 85) 100%
-  );
-
-  --ax-text-primary: oklch(0.97 0.008 310);
-  --ax-text-secondary: oklch(0.8 0.01 310);
-  --ax-text-tertiary: oklch(0.75 0.01 310); /* ≥7:1 vs surface-0 (AAA muted) */
-  --ax-text-disabled: oklch(0.46 0.014 310);
-  --ax-text-inverse: oklch(0.07 0.012 315);
-
-  --ax-border-subtle: var(--ax-surface-300);
-  --ax-border-default: var(--ax-surface-500);
-  --ax-border-strong: var(--ax-surface-700);
-  --ax-border-focus: var(--ax-accent);
-
-  --ax-success-fg: oklch(0.78 0.16 130);
-  --ax-success-bg: oklch(0.2 0.06 130);
-  --ax-success-border: oklch(0.4 0.12 130);
-
-  --ax-warning-fg: oklch(0.82 0.16 82);
-  --ax-warning-bg: oklch(0.22 0.06 82);
-  --ax-warning-border: oklch(0.42 0.12 82);
-
-  --ax-error-fg: oklch(0.72 0.22 25);
-  --ax-error-bg: oklch(0.22 0.07 25);
-  --ax-error-border: oklch(0.42 0.16 25);
-
-  --ax-info-fg: oklch(0.78 0.14 230);
-  --ax-info-bg: oklch(0.2 0.05 230);
-  --ax-info-border: oklch(0.4 0.1 230);
-
-  --ax-glass-bg: linear-gradient(
-    140deg,
-    oklch(1 0 0 / 0.06) 0%,
-    oklch(1 0 0 / 0.02) 50%,
-    oklch(1 0 0 / 0.04) 100%
-  );
-  --ax-glass-border: oklch(1 0 0 / 0.08);
-  --ax-glass-blur: blur(20px) saturate(140%);
-  --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
-
-  --ax-shadow-overlay:
-    0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-popover:
-    0 1px 2px 0 oklch(0 0 0 / 0.2), 0 8px 24px -6px oklch(0 0 0 / 0.4),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-toast:
-    0 1px 2px 0 oklch(0 0 0 / 0.25), 0 10px 28px -6px oklch(0 0 0 / 0.45),
-    0 0 0 1px var(--ax-border-default);
-
-  --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
-
-  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklch, var(--ax-accent) 32%, transparent);
-  --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
-
-  --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
-
-  color-scheme: dark;
 }

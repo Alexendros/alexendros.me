@@ -31,6 +31,14 @@
      3. LAYOUT & A11Y
      ===================================================================== */
   --ax-tap-target: 2.75rem; /* 44px — WCAG 2.1 AA */
-  --ax-measure: 65ch;
+  --ax-space-1: 0.25rem;
+  --ax-space-2: 0.5rem;
+  --ax-space-3: 0.75rem;
+  --ax-space-4: 1rem;
+  --ax-space-5: 1.5rem;
+  --ax-space-6: 2rem;
+  --ax-space-8: 3rem;
+  --ax-space-10: 4.5rem;
+  --ax-measure: 68ch;
   --ax-safe-inset: max(1rem, env(safe-area-inset-left));
 }

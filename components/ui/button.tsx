@@ -5,28 +5,27 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 /* Button · Patrón axds §8.2
-   - Hover: shift de luminosidad vía color-mix (nunca opacidad)
-   - Press: shift oscuro + translateY(1px) en icon-only
-   - Focus-visible: outline 2px brand + 2px offset surface-0
+   - Hover y active de default/destructive: token sólido, sin mezcla con blanco
+   - Focus-visible: outline 2px solid var(--ax-ring), offset 2px
    - Radius: --ax-radius-md
    - Transitions: --ax-duration-fast --ax-ease-out-expo */
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-sm)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo),transform_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:[box-shadow:var(--ax-ring-focus)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-md)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo),transform_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "btn-sheen bg-primary text-primary-foreground hover:[background:color-mix(in_oklch,var(--primary)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--primary)_96%,black_4%)]",
+          "btn-sheen bg-primary text-primary-foreground hover:[background:var(--ax-primary-hover)] active:[background:var(--ax-primary-hover)]",
         outline:
           "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:[background:color-mix(in_oklch,var(--secondary)_92%,white_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground hover:[background:color-mix(in_oklab,var(--secondary)_92%,white_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
           "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground hover:[background:color-mix(in_oklch,var(--destructive)_94%,white_6%)] active:[background:color-mix(in_oklch,var(--destructive)_96%,black_4%)]",
-        link: "text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary",
+          "bg-destructive text-destructive-foreground hover:[background:var(--ax-destructive-hover)] active:[background:var(--ax-destructive-hover)]",
+        link: "text-[var(--ax-accent)] underline underline-offset-4 decoration-[var(--ax-accent)]",
       },
       size: {
         default:

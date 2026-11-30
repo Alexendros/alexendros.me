@@ -21,8 +21,8 @@ export function LocaleToggle() {
           className={cn(
             "inline-flex items-center gap-1.5 [border-radius:var(--ax-radius-sm)] px-2 py-1.5 text-sm font-medium",
             "transition-colors duration-fast ease-out-expo",
-            "bg-muted hover:[background:color-mix(in_oklch,var(--muted)_88%,var(--primary)_12%)]",
-            "focus-visible:outline-none focus-visible:[box-shadow:var(--ax-ring-focus)]",
+            "bg-muted hover:[background:color-mix(in_oklab,var(--muted)_88%,var(--primary)_12%)]",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
             "theme-toggle-trigger",
           )}
           aria-label={t("localeToggle.ariaLabel").replace(
@@ -45,7 +45,7 @@ export function LocaleToggle() {
             className={cn(
               "flex w-full items-center gap-3 [border-radius:var(--ax-radius-sm)] px-3 py-2 text-sm",
               "transition-colors duration-fast ease-out-expo",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
               "hover:bg-muted",
               locale === l.value ? "bg-muted text-foreground" : "text-muted-foreground",
             )}

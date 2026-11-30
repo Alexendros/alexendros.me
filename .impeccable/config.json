@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": ["app/styles/components.css"],
+        "createdAt": "2026-11-29T16:20:18.671Z",
+        "reason": "Design system: .manifiesto (line 349) is the legal-page disclosure rail in the DESIGN.md brass table, a 3px accent border, not a card side-tab. Detector finds only this hit in the file."
+      }
+    ]
+  }
+}

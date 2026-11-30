@@ -55,6 +55,9 @@ perf-reports/
 # Lighthouse audit reports (regenerated on each run)
 lighthouse-reports/
 
+# Impeccable detector cache (regenerated on each hook run)
+.impeccable/hook.cache.json
+
 # Accidental local archives (plan/patch zip from ronda 2)
 p.zip
 *.tar.gz

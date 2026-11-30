@@ -22,7 +22,7 @@
   --text-small: var(--text-sm);
 
   /* Letter spacing */
-  --tracking-display: -0.035em;
+  --tracking-display: -0.025em;
   --tracking-heading: -0.022em;
   --tracking-body: -0.005em;
   --tracking-mono: 0;
@@ -104,7 +104,7 @@
   .ds-label {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
     color: var(--muted-foreground);
     text-transform: uppercase;

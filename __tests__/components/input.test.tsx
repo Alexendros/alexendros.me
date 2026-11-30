@@ -26,14 +26,18 @@ describe("Input", () => {
     expect(html).toContain("var(--ax-surface-0)");
     expect(html).toContain("var(--ax-text-primary)");
     expect(html).toContain("var(--ax-radius-md)");
-    expect(html).toContain("var(--ax-ring-focus)");
+    expect(html).toContain("var(--ax-ring)");
+    expect(html).not.toContain("ax-ring-focus");
     expect(html).not.toMatch(/oklch\(/);
     expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
   });
 
-  it("incluye la clase focus-visible con el anillo de marca", () => {
+  it("incluye el outline de foco de 2 px", () => {
     const html = htmlOf(<Input />);
-    expect(html).toContain("focus-visible:[box-shadow:var(--ax-ring-focus)]");
+    expect(html).toContain("focus-visible:outline-2");
+    expect(html).toContain("focus-visible:outline-offset-2");
+    expect(html).toContain("focus-visible:[outline-color:var(--ax-ring)]");
+    expect(html).not.toContain("outline-none");
   });
 
   it("estado disabled: atributo y clases consistentes", () => {
@@ -44,9 +48,9 @@ describe("Input", () => {
     expect(html).toContain("disabled:pointer-events-none");
   });
 
-  it("estado inválido usa token de error para el borde", () => {
+  it("estado inválido usa el token de peligro para el borde", () => {
     const html = htmlOf(<Input aria-invalid="true" />);
-    expect(html).toContain("aria-invalid:border-[var(--ax-error-fg)]");
+    expect(html).toContain("aria-invalid:border-[var(--ax-danger-fg)]");
   });
 
   it("soporta type y es elemento nativo (teclado/accesibilidad nativos)", () => {
@@ -58,7 +62,8 @@ describe("Input", () => {
   it("permite sobrescribir className sin perder clases base", () => {
     const html = htmlOf(<Input className="max-w-xs" />);
     expect(html).toContain("max-w-xs");
-    expect(html).toContain("var(--ax-ring-focus)");
+    expect(html).toContain("focus-visible:outline-2");
+    expect(html).toContain("var(--ax-ring)");
   });
 
   it("variante size sm reduce la altura", () => {
@@ -71,6 +76,8 @@ describe("Input", () => {
     const { inputVariants } = await import("@/components/ui/input");
     const classes = inputVariants({ size: "default" });
     expect(classes).toContain("var(--ax-border-default)");
-    expect(classes).toContain("var(--ax-ring-focus)");
+    expect(classes).toContain("focus-visible:outline-2");
+    expect(classes).toContain("var(--ax-ring)");
+    expect(classes).not.toContain("ax-ring-focus");
   });
 });

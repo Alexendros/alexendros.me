@@ -45,8 +45,8 @@
     z-index: var(--ax-z-sticky);
     width: 100%;
     height: 3.5rem;
-    border-bottom: 1px solid var(--border);
-    background: color-mix(in oklch, var(--background) 88%, transparent);
+    border-bottom: 1px solid var(--ax-separator);
+    background: color-mix(in oklab, var(--background) 88%, transparent);
   }
   @media (min-width: 40rem) {
     .site-nav {
@@ -90,7 +90,7 @@
   }
   .site-nav__link:hover {
     color: var(--foreground);
-    background: color-mix(in oklch, var(--foreground) 6%, transparent);
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
   }
   .site-nav__link--active {
     background: var(--secondary);
@@ -114,8 +114,8 @@
   }
 
   .site-nav[data-scrolled="true"] {
-    border-bottom-color: var(--ax-border-default);
-    background: color-mix(in oklch, var(--background) 88%, transparent);
+    border-bottom-color: var(--ax-separator);
+    background: color-mix(in oklab, var(--background) 88%, transparent);
     transition:
       border-color var(--ax-duration-base) var(--ax-ease-out-expo),
       background-color var(--ax-duration-base) var(--ax-ease-out-expo);
@@ -123,13 +123,13 @@
 
   /* ── Sheet (mobile menu) — glass Alexendros.me Design System ──────────────── */
   [data-slot="sheet-overlay"] {
-    background: color-mix(in oklch, var(--ax-surface-0) 60%, transparent);
+    background: color-mix(in oklab, var(--ax-surface-0) 60%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
   [data-slot="sheet-content"] {
-    background: color-mix(in oklch, var(--ax-surface-100) 90%, transparent);
+    background: color-mix(in oklab, var(--ax-surface-100) 90%, transparent);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     border-color: var(--ax-border-default);
@@ -137,13 +137,24 @@
 
   /* ── Search dialog — CSP-safe (sin style prop inline) ───── */
   .search-dialog__content {
-    border-radius: var(--ax-radius-lg);
+    border-radius: var(--ax-radius-md);
     box-shadow: var(--ax-shadow-popover);
+  }
+
+  .search-dialog::backdrop {
+    background: var(--ax-scrim);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Cerrado: fuera del orden de tabulación. Sin atributo inert. */
+  .search-dialog:not([open]) {
+    display: none;
   }
 
   /* ── Footer ────────────────────────────────────────────── */
   .site-footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     padding-block: 2rem;
     margin-top: 4rem;
   }
@@ -178,7 +189,7 @@
   }
   .icon-link:hover {
     color: var(--foreground);
-    background: color-mix(in oklch, var(--foreground) 6%, transparent);
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
   }
   .icon-link:focus-visible {
     color: var(--foreground);
@@ -204,7 +215,7 @@
     pointer-events: none;
     background: radial-gradient(
       ellipse at center,
-      color-mix(in oklch, var(--ax-brand-primary) 20%, transparent),
+      color-mix(in oklab, var(--ax-brand-primary) 20%, transparent),
       transparent 65%
     );
   }
@@ -277,7 +288,7 @@
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--ax-accent) 60%, transparent);
   }
 
   /* ── Legal table → stacks to <dl>-like on small screens ─── */
@@ -290,7 +301,7 @@
   .legal-table td {
     padding: 0.75rem 0.5rem;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--ax-separator);
     vertical-align: top;
   }
   .legal-table th {
@@ -311,7 +322,7 @@
     }
     .legal-table tr {
       padding-block: 0.75rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--ax-separator);
     }
     .legal-table tr:last-child {
       border-bottom: 0;
@@ -335,8 +346,8 @@
   .manifiesto {
     padding: 1.5rem 1.25rem;
     margin-block: 1.5rem 2.5rem;
-    border-left: 3px solid var(--primary);
-    background: color-mix(in oklch, var(--primary) 6%, transparent);
+    border-left: 3px solid var(--ax-accent);
+    background: color-mix(in oklab, var(--ax-accent) 6%, transparent);
     border-radius: 0 var(--ax-radius-md) var(--ax-radius-md) 0;
   }
   .manifiesto-lead {
@@ -367,11 +378,9 @@
     border-radius: 50%;
     background: radial-gradient(
       ellipse at center,
-      color-mix(in oklch, var(--ax-atmo-haze) 35%, transparent),
+      color-mix(in oklab, var(--ax-atmo-haze) 35%, transparent),
       transparent 65%
     );
-    animation: atm-drift 18s ease-in-out infinite alternate;
-    will-change: transform;
   }
   .atm__spark {
     position: absolute;
@@ -382,11 +391,9 @@
     border-radius: 50%;
     background: radial-gradient(
       ellipse at center,
-      color-mix(in oklch, var(--primary) 12%, transparent),
+      color-mix(in oklab, var(--ax-accent) 12%, transparent),
       transparent 60%
     );
-    animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
-    will-change: transform;
   }
   .atm__dust {
     position: absolute;
@@ -396,11 +403,23 @@
     height: 30%;
     background: radial-gradient(
       ellipse at center,
-      color-mix(in oklch, var(--ax-atmo-velvet) 25%, transparent),
+      color-mix(in oklab, var(--ax-atmo-velvet) 25%, transparent),
       transparent 70%
     );
-    animation: atm-drift 26s ease-in-out 8s infinite alternate;
-    will-change: transform;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .atm__haze {
+      animation: atm-drift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .atm__spark {
+      animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
+      will-change: transform;
+    }
+    .atm__dust {
+      animation: atm-drift 26s ease-in-out 8s infinite alternate;
+      will-change: transform;
+    }
   }
   .atm__vignette {
     position: absolute;
@@ -417,8 +436,8 @@
     height: 2.75rem;
     padding-inline: 1rem;
     border-radius: var(--ax-radius-full);
-    border: 1px solid color-mix(in oklch, var(--primary) 30%, var(--border));
-    background: color-mix(in oklch, var(--background) 95%, transparent);
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+    background: color-mix(in oklab, var(--background) 95%, transparent);
     color: var(--foreground);
     font-size: var(--text-small);
     font-weight: 500;
@@ -432,13 +451,13 @@
     min-height: var(--ax-tap-target);
   }
   .fab-btn:hover {
-    background: color-mix(in oklch, var(--background) 95%, transparent);
-    border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+    background: color-mix(in oklab, var(--background) 95%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
     transform: translateY(-1px);
   }
   .fab-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .fab-btn:active {
     transform: translateY(0);
@@ -465,21 +484,25 @@
   .brand-link {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--ax-accent) 60%, transparent);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .brand-link:hover {
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-accent);
   }
 
   /* ── Tag pill (etiquetas) ────────────────────────── */
   .tag-pill {
     display: inline-flex;
-    padding: 0.125rem 0.5rem;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: max(1.5rem, 24px);
+    /* Sin padding vertical el mono de 14px cabe en 24px. */
+    padding: 0 0.5rem;
     border-radius: var(--ax-radius-sm);
-    background: color-mix(in oklch, var(--muted) 20%, transparent);
+    background: color-mix(in oklab, var(--muted) 20%, transparent);
     font-size: var(--text-xs);
     font-family: var(--font-mono);
     line-height: 1.25;
@@ -489,7 +512,7 @@
   /* ── Contenedores de sección ─────────────────────── */
   .section-footer {
     margin-top: 4rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     padding-top: 2rem;
   }
 
@@ -552,7 +575,7 @@
     font-size: var(--text-lg);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--primary);
+    color: var(--ax-accent);
     transition: color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .nav-logo:hover {
@@ -594,7 +617,7 @@
     font-size: var(--text-lg);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--primary);
+    color: var(--ax-accent);
     margin-bottom: 1.5rem;
   }
 
@@ -622,7 +645,7 @@
       color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .sidebar-link:hover {
-    background: color-mix(in oklch, var(--foreground) 6%, transparent);
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
     color: var(--foreground);
   }
   .sidebar-link--active {
@@ -695,7 +718,7 @@
     line-height: 1.65;
     color: var(--ax-text-secondary);
     margin: 0 0 2rem;
-    max-width: 65ch;
+    max-width: var(--ax-measure);
   }
 
   /* ── Artículo: detalle ───────────────────────────── */
@@ -731,9 +754,9 @@
   }
   .opinion-featured__card {
     background: var(--ax-surface-100);
-    border: 1px solid var(--ax-border-subtle);
-    border-radius: var(--ax-radius-lg);
-    box-shadow: var(--ax-shadow-inner-highlight);
+    border: 1px solid var(--ax-border-default);
+    border-radius: var(--ax-radius-md);
+    box-shadow: var(--ax-shadow);
   }
   .opinion-featured__link {
     display: flex;
@@ -749,8 +772,8 @@
     color: var(--primary);
   }
   .opinion-featured__link:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .opinion-featured__title {
     font-family: var(--font-sans);
@@ -793,10 +816,10 @@
     grid-template-columns: 1fr;
     gap: 0.35rem 1rem;
     padding-block: 1rem;
-    border-bottom: 1px solid var(--ax-border-subtle);
+    border-bottom: 1px solid var(--ax-separator);
   }
   .opinion-archive__row:first-child {
-    border-top: 1px solid var(--ax-border-subtle);
+    border-top: 1px solid var(--ax-separator);
   }
   @media (min-width: 40rem) {
     .opinion-archive__row {
@@ -827,8 +850,8 @@
     color: var(--primary);
   }
   .opinion-archive__title:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
     border-radius: var(--ax-radius-sm);
   }
   .opinion-archive__desc {
@@ -989,18 +1012,22 @@
 
   /* ── Avance de navegación ────────────────────────── */
   .back-link {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: max(1.5rem, 24px);
     font-size: var(--text-sm);
     color: var(--muted-foreground);
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: var(--ax-text-tertiary);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .back-link:hover {
     color: var(--foreground);
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-text-tertiary);
   }
 
   /* ── Artículo: layout con ToC ───────────────────────── */
@@ -1029,7 +1056,7 @@
     max-height: calc(100dvh - 7rem - var(--ax-banner-offset, 0px));
     overflow-y: auto;
     padding: 0.75rem 0 0.75rem 1rem;
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--ax-separator);
     width: 14rem;
     flex-shrink: 0;
     display: none;
@@ -1044,7 +1071,7 @@
     margin-bottom: 0;
     padding: 0.75rem 1rem;
     background: var(--ax-surface-100);
-    border: 1px solid var(--ax-border-subtle);
+    border: 1px solid var(--ax-border-default);
     border-radius: var(--ax-radius-md);
     box-shadow: var(--ax-shadow-inner-highlight);
   }
@@ -1188,7 +1215,11 @@
     inset: 0;
     border-radius: inherit;
     background: var(--ax-accent);
-    animation: pulse-dot 2.4s var(--ax-ease-out-expo) infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow__dot::after {
+      animation: pulse-dot 2.4s var(--ax-ease-out-expo) infinite;
+    }
   }
 
   /* ── Tarjetas de pieza: foco de luz que sigue al puntero (--mx/--my vía CSSOM) ── */
@@ -1208,7 +1239,7 @@
     pointer-events: none;
     background: radial-gradient(
       22rem circle at var(--mx, 50%) var(--my, 30%),
-      color-mix(in oklch, var(--ax-accent) 13%, transparent),
+      color-mix(in oklab, var(--ax-accent) 13%, transparent),
       transparent 70%
     );
     transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
@@ -1280,7 +1311,7 @@
     background: linear-gradient(
       to right,
       transparent,
-      color-mix(in oklch, var(--ax-accent) 55%, var(--border)),
+      color-mix(in oklab, var(--ax-accent) 55%, var(--border)),
       transparent
     );
   }
@@ -1301,9 +1332,9 @@
     background: conic-gradient(
       from 0deg at 50% 50%,
       transparent 0deg,
-      color-mix(in oklch, var(--ax-atmo-haze) 24%, transparent) 70deg,
+      color-mix(in oklab, var(--ax-atmo-haze) 24%, transparent) 70deg,
       transparent 150deg,
-      color-mix(in oklch, var(--primary) 13%, transparent) 230deg,
+      color-mix(in oklab, var(--ax-accent) 13%, transparent) 230deg,
       transparent 300deg
     );
     -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
@@ -1334,12 +1365,12 @@
 
   /* ── Selección, acento nativo y scrollbar con la marca ── */
   ::selection {
-    background: color-mix(in oklch, var(--ax-accent) 32%, transparent);
+    background: color-mix(in oklab, var(--ax-accent) 32%, transparent);
     color: var(--foreground);
   }
   html {
     accent-color: var(--ax-accent);
-    scrollbar-color: color-mix(in oklch, var(--ax-accent) 45%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--ax-accent) 45%, transparent) transparent;
   }
 
   /* ── Botones: brillo, sombra de latón, pulsación y flechas con intención ── */
@@ -1357,17 +1388,17 @@
     background: linear-gradient(
       105deg,
       transparent 35%,
-      color-mix(in oklch, white 30%, transparent) 50%,
+      color-mix(in oklab, white 30%, transparent) 50%,
       transparent 65%
     );
     transform: translateX(-120%);
     transition: transform 0.7s var(--ax-ease-out-expo);
   }
   [data-slot="button"][data-variant="default"]:hover {
-    box-shadow: 0 8px 26px -10px color-mix(in oklch, var(--primary) 70%, transparent);
+    box-shadow: 0 8px 26px -10px color-mix(in oklab, var(--primary) 70%, transparent);
   }
   [data-slot="button"][data-variant="outline"]:hover {
-    border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+    border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
   }
   [data-slot="button"]:active:not(:disabled) {
     transform: translateY(1px) scale(0.985);
@@ -1404,14 +1435,14 @@
 
   /* ── FAB y «copiar correo»: el hover antes no cambiaba nada ── */
   .fab-btn {
-    background: color-mix(in oklch, var(--primary) 10%, var(--background));
-    border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+    background: color-mix(in oklab, var(--primary) 10%, var(--background));
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
   }
   .fab-btn:hover {
-    background: color-mix(in oklch, var(--primary) 18%, var(--background));
-    border-color: color-mix(in oklch, var(--primary) 70%, var(--border));
+    background: color-mix(in oklab, var(--primary) 18%, var(--background));
+    border-color: color-mix(in oklab, var(--primary) 70%, var(--border));
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px -12px color-mix(in oklch, var(--primary) 70%, transparent);
+    box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--primary) 70%, transparent);
   }
   .fab-btn svg {
     transition: transform var(--ax-duration-base) var(--ax-ease-spring);
@@ -1462,7 +1493,7 @@
     padding: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--ax-radius-lg);
-    background: color-mix(in oklch, var(--background) 78%, transparent);
+    background: color-mix(in oklab, var(--background) 78%, transparent);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     color: inherit;
@@ -1481,14 +1512,14 @@
     pointer-events: none;
     background: radial-gradient(
       18rem circle at var(--mx, 50%) var(--my, 30%),
-      color-mix(in oklch, var(--ax-accent) 14%, transparent),
+      color-mix(in oklab, var(--ax-accent) 14%, transparent),
       transparent 70%
     );
     transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
   }
   .spot-card:hover,
   .spot-card:focus-visible {
-    border-color: color-mix(in oklch, var(--ax-accent) 50%, var(--border));
+    border-color: color-mix(in oklab, var(--ax-accent) 50%, var(--border));
     transform: translateY(-3px);
   }
   .spot-card:hover::before,
@@ -1496,8 +1527,8 @@
     opacity: 1;
   }
   .spot-card:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   @media (hover: none) {
     .spot-card::before {
@@ -1590,7 +1621,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--ax-radius-full);
-    background: color-mix(in oklch, var(--background) 86%, transparent);
+    background: color-mix(in oklab, var(--background) 86%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: var(--foreground);
@@ -1609,12 +1640,12 @@
     pointer-events: auto;
   }
   .back-to-top:hover {
-    color: var(--ax-accent);
+    color: var(--primary);
     transform: translateY(-2px);
   }
   .back-to-top:focus-visible {
-    outline: none;
-    box-shadow: var(--ax-ring-focus);
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
   }
   .back-to-top__ring {
     position: absolute;
@@ -1718,7 +1749,7 @@
   color: var(--primary-foreground);
 }
 .sw-toast__btn--primary:hover {
-  background: color-mix(in oklch, var(--primary) 94%, white 6%);
+  background: color-mix(in oklab, var(--primary) 94%, white 6%);
 }
 .sw-toast__btn--secondary {
   background: transparent;
@@ -1726,7 +1757,7 @@
   border: 1px solid var(--border);
 }
 .sw-toast__btn--secondary:hover {
-  background: color-mix(in oklch, var(--muted-foreground) 10%, transparent);
+  background: color-mix(in oklab, var(--muted-foreground) 10%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1753,9 +1784,9 @@
   border-bottom: 1px solid var(--ax-border-default);
   background: linear-gradient(
     90deg,
-    color-mix(in oklch, var(--ax-surface-100) 96%, transparent),
-    color-mix(in oklch, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
-    color-mix(in oklch, var(--ax-surface-100) 96%, transparent)
+    color-mix(in oklab, var(--ax-surface-100) 96%, transparent),
+    color-mix(in oklab, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
+    color-mix(in oklab, var(--ax-surface-100) 96%, transparent)
   );
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
@@ -1763,7 +1794,6 @@
   transition:
     grid-template-rows var(--ax-duration-slow) var(--ax-ease-out-expo),
     opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
-  animation: anti-monetization-banner--slide-down var(--ax-duration-slow) var(--ax-ease-spring);
 }
 [data-theme="light"] .anti-monetization-banner {
   --banner-tint: 7%;
@@ -1791,7 +1821,6 @@
   background: linear-gradient(90deg, transparent, var(--ax-accent), transparent) no-repeat;
   background-size: 28% 100%;
   background-position: -40% 0;
-  animation: anti-monetization-banner--sweep 8s ease-in-out 1.2s infinite;
 }
 
 .anti-monetization-banner__inner {
@@ -1815,8 +1844,7 @@
   width: 1.25rem;
   height: 1.25rem;
   color: var(--ax-brand-primary);
-  filter: drop-shadow(0 0 6px color-mix(in oklch, var(--ax-brand-primary) 55%, transparent));
-  animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ax-brand-primary) 55%, transparent));
 }
 
 .anti-monetization-banner__text {
@@ -1844,21 +1872,35 @@
   font-size: var(--text-xs);
   line-height: 1;
   padding: 0.3125rem 0.5rem;
-  border: 1px solid color-mix(in oklch, var(--ax-accent) 35%, var(--ax-border-default));
+  border: 1px solid color-mix(in oklab, var(--ax-accent) 35%, var(--ax-border-default));
   border-radius: var(--ax-radius-full);
-  background: color-mix(in oklch, var(--ax-accent) 8%, transparent);
+  background: color-mix(in oklab, var(--ax-accent) 8%, transparent);
   color: var(--ax-text-secondary);
   white-space: nowrap;
-  animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo) both;
 }
-.anti-monetization-banner__chip:nth-child(1) {
-  animation-delay: 140ms;
-}
-.anti-monetization-banner__chip:nth-child(2) {
-  animation-delay: 230ms;
-}
-.anti-monetization-banner__chip:nth-child(3) {
-  animation-delay: 320ms;
+@media (prefers-reduced-motion: no-preference) {
+  .anti-monetization-banner {
+    animation: anti-monetization-banner--slide-down var(--ax-duration-slow) var(--ax-ease-spring);
+  }
+  .anti-monetization-banner::after {
+    animation: anti-monetization-banner--sweep 8s ease-in-out 1.2s infinite;
+  }
+  .anti-monetization-banner__icon {
+    animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
+  }
+  .anti-monetization-banner__chip {
+    animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo)
+      both;
+  }
+  .anti-monetization-banner__chip:nth-child(1) {
+    animation-delay: 140ms;
+  }
+  .anti-monetization-banner__chip:nth-child(2) {
+    animation-delay: 230ms;
+  }
+  .anti-monetization-banner__chip:nth-child(3) {
+    animation-delay: 320ms;
+  }
 }
 
 /* CTA: botón píldora (antes, un enlace subrayado). */
@@ -1874,9 +1916,9 @@
   font-weight: 600;
   color: var(--ax-text-primary);
   text-decoration: none;
-  border: 1px solid color-mix(in oklch, var(--ax-accent) 45%, var(--ax-border-default));
+  border: 1px solid color-mix(in oklab, var(--ax-accent) 45%, var(--ax-border-default));
   border-radius: var(--ax-radius-full);
-  background: color-mix(in oklch, var(--ax-accent) 10%, transparent);
+  background: color-mix(in oklab, var(--ax-accent) 10%, transparent);
   transition:
     background-color var(--ax-duration-fast) var(--ax-ease-out-expo),
     border-color var(--ax-duration-fast) var(--ax-ease-out-expo),
@@ -1887,7 +1929,7 @@
   transition: transform var(--ax-duration-base) var(--ax-ease-out-expo);
 }
 .anti-monetization-banner__link:hover {
-  background: color-mix(in oklch, var(--ax-accent) 20%, transparent);
+  background: color-mix(in oklab, var(--ax-accent) 20%, transparent);
   border-color: var(--ax-accent);
   transform: translateY(-1px);
 }
@@ -1898,8 +1940,8 @@
   transform: translateY(0) scale(0.98);
 }
 .anti-monetization-banner__link:focus-visible {
-  outline: none;
-  box-shadow: var(--ax-ring-focus);
+  outline: 2px solid var(--ax-ring);
+  outline-offset: 2px;
 }
 
 .anti-monetization-banner__dismiss {
@@ -1925,7 +1967,7 @@
 }
 .anti-monetization-banner__dismiss:hover {
   color: var(--ax-text-primary);
-  background: color-mix(in oklch, var(--foreground) 9%, transparent);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
   border-color: var(--ax-border-default);
   transform: translateY(-50%) rotate(90deg);
 }
@@ -1933,9 +1975,18 @@
   transform: translateY(-50%) rotate(90deg) scale(0.92);
 }
 .anti-monetization-banner__dismiss:focus-visible {
-  outline: none;
-  box-shadow: var(--ax-ring-focus);
+  outline: 2px solid var(--ax-ring);
+  outline-offset: 2px;
   color: var(--ax-text-primary);
+}
+
+@media (forced-colors: active) {
+  .anti-monetization-banner__link:focus-visible,
+  .anti-monetization-banner__dismiss:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }
 
 @keyframes anti-monetization-banner--slide-down {
@@ -1955,7 +2006,7 @@
 }
 @keyframes anti-monetization-banner--breathe {
   50% {
-    filter: drop-shadow(0 0 10px color-mix(in oklch, var(--ax-brand-primary) 80%, transparent));
+    filter: drop-shadow(0 0 10px color-mix(in oklab, var(--ax-brand-primary) 80%, transparent));
   }
 }
 @keyframes anti-monetization-banner--chip-in {
@@ -1969,7 +2020,8 @@
   }
 }
 
-/* Móvil: fila 1 = icono + texto; fila 2 = chips + CTA compacto. */
+/* Móvil: el texto ocupa su propia línea (flex-basis 100%) y los chips bajan.
+   En escritorio el banner sigue en una línea; no se toca su alto. */
 @media (max-width: 40rem) {
   .anti-monetization-banner__content {
     gap: 0.375rem 0.5rem;
@@ -1977,7 +2029,7 @@
     padding-bottom: 0.5rem;
   }
   .anti-monetization-banner__text {
-    flex: 1 1 0;
+    flex: 1 1 100%;
     min-width: 0;
     font-size: var(--text-xs);
   }

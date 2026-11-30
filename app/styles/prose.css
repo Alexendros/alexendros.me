@@ -2,7 +2,7 @@
 
 @layer components {
   .prose {
-    max-width: 65ch;
+    max-width: var(--ax-measure);
   }
 
   .prose h1,
@@ -59,13 +59,13 @@
   .prose a {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--ax-accent) 60%, transparent);
     transition:
       color var(--ax-duration-fast) var(--ax-ease-out-expo),
       text-decoration-color var(--ax-duration-fast) var(--ax-ease-out-expo);
   }
   .prose a:hover {
-    text-decoration-color: var(--primary);
+    text-decoration-color: var(--ax-accent);
   }
 
   .prose ul,
@@ -105,7 +105,7 @@
   }
 
   .prose blockquote {
-    border-left: 2px solid color-mix(in oklch, var(--primary) 25%, transparent);
+    border-left: 2px solid color-mix(in oklab, var(--ax-accent) 25%, transparent);
     padding-left: 1rem;
     font-style: italic;
     font-family: var(--font-display);
@@ -115,7 +115,7 @@
   }
 
   .prose code {
-    background: color-mix(in oklch, var(--muted) 30%, transparent);
+    background: color-mix(in oklab, var(--muted) 30%, transparent);
     padding: 0.125rem 0.375rem;
     border-radius: var(--ax-radius-xs);
     font-size: var(--text-sm);
@@ -123,7 +123,7 @@
   }
 
   .prose pre {
-    background: color-mix(in oklch, var(--muted) 20%, transparent);
+    background: color-mix(in oklab, var(--muted) 20%, transparent);
     padding: 1rem;
     border-radius: var(--ax-radius-lg);
     overflow-x: auto;
@@ -160,7 +160,7 @@
     padding-right: 0;
   }
   .prose tr {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--ax-separator);
   }
   .prose tr:last-child {
     border-bottom: 0;
@@ -168,7 +168,7 @@
 
   .prose hr {
     border: 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ax-separator);
     margin-block: 2rem;
   }
 

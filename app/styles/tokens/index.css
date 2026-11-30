@@ -15,21 +15,21 @@
   --foreground: var(--ax-text-primary);
   --card: var(--ax-surface-100);
   --card-foreground: var(--ax-text-primary);
-  --popover: var(--ax-surface-200);
-  --popover-foreground: var(--ax-text-primary);
-  --primary: var(--ax-brand-primary);
-  --primary-foreground: var(--ax-brand-primary-fg);
-  --secondary: var(--ax-surface-300);
+  --popover: var(--ax-popover);
+  --popover-foreground: var(--ax-popover-foreground);
+  --primary: var(--ax-primary);
+  --primary-foreground: var(--ax-primary-foreground);
+  --secondary: var(--ax-surface-200);
   --secondary-foreground: var(--ax-text-primary);
   --muted: var(--ax-surface-200);
   --muted-foreground: var(--ax-text-tertiary);
   --accent-shadcn: var(--ax-brand-accent);
   --accent-foreground: var(--ax-brand-accent-fg);
-  --destructive: var(--ax-error-fg);
-  --destructive-foreground: var(--ax-text-primary);
+  --destructive: var(--ax-destructive);
+  --destructive-foreground: var(--ax-destructive-foreground);
   --border: var(--ax-border-default);
   --input: var(--ax-border-default);
-  --ring: var(--ax-brand-primary);
+  --ring: var(--ax-ring);
 }
 
 /* ===========================================================================
