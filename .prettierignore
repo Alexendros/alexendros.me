@@ -7,3 +7,4 @@ lighthouse-reports/
 coverage/
 test-results/
 playwright-report/
+.impeccable/hook.cache.json
