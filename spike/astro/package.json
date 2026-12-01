@@ -1,0 +1,17 @@
+{
+  "name": "alexendros-me-astro-spike",
+  "private": true,
+  "type": "module",
+  "description": "Spike: una página legal estática con Astro, fuera del despliegue de Next.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
