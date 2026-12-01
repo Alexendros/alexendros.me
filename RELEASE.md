@@ -8,7 +8,7 @@ publican a través de tags firmados.
 - Todos los cambios relevantes están en `CHANGELOG.md` bajo `[Unreleased]`.
 - El CI está verde en `main`.
 - La documentación está actualizada (README, ARCHITECTURE, docs/).
-- Se han verificado las dependencias con `npm audit` o herramienta
+- Se han verificado las dependencias con `pnpm audit` o herramienta
   equivalente.
 
 ## Pasos
@@ -17,7 +17,7 @@ publican a través de tags firmados.
 > directamente. El workflow `release.yml` solo taggea sobre el HEAD de
 > `main` (su bump local es no-op cuando la preparación ya está mergeada).
 
-1. En una rama, ejecutar `npm run release:prepare` (equivale a
+1. En una rama, ejecutar `pnpm run release:prepare` (equivale a
    `tsx scripts/prepare-release.ts --write`). El script calcula la próxima
    versión con `scripts/get-next-version.sh` (la misma fuente que CI),
    actualiza `package.json`, fusiona los bloques `## [Unreleased]` en
@@ -29,7 +29,7 @@ publican a través de tags firmados.
 3. El workflow `release.yml` (disparado por el CI en `main`) crea el tag
    firmado `vX.Y.Z` sobre ese HEAD, sube el artefacto de `out/` y publica la
    GitHub Release con la sección del CHANGELOG.
-4. Verificar: `npm run release:check` (exit 2 si `package.json`, CHANGELOG o
+4. Verificar: `pnpm run release:check` (exit 2 si `package.json`, CHANGELOG o
    README derivan de la versión esperada) y tag accesible desde `main`
    (`git merge-base --is-ancestor vX.Y.Z HEAD`). El job `quality` de CI
    ejecuta este check: un PR con cambios releaseables sin preparación falla

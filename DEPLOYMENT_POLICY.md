@@ -4,7 +4,7 @@
 
 ### 1. Pre-deploy Checklist
 
-- [ ] Todos los tests pasan (`npm run lint && npm run typecheck && npm run test`)
+- [ ] Todos los tests pasan (`pnpm run lint && pnpm run typecheck && pnpm run test`)
 - [ ] Baseline de a11y no tiene regresiones
 - [ ] Baseline de performance no degrada >10%
 - [ ] PR revisado y aprobado
@@ -17,8 +17,8 @@ git checkout main
 git pull origin main
 
 # Build y test
-npm run build
-npm run test
+pnpm run build
+pnpm run test
 
 # Deploy via Vercel CLI
 vercel --prod

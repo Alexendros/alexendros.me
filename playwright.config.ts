@@ -29,8 +29,8 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env["CI"]
-      ? "npm run build && npx serve out -l 3000"
-      : "npm run dev -- -p 3000",
+      ? "pnpm run build && pnpm exec serve out -l 3000"
+      : "pnpm run dev -- -p 3000",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env["CI"],
     timeout: 120_000,

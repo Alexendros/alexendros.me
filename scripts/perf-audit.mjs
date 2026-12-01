@@ -94,7 +94,7 @@ const ROUTES = [
 
 async function main() {
   if (!existsSync(OUT_DIR)) {
-    console.error("Build out/ not found. Run 'npm run build'");
+    console.error("Build out/ not found. Run 'pnpm run build'");
     process.exit(1);
   }
   mkdirSync(REPORT_DIR, { recursive: true });

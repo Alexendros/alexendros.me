@@ -66,10 +66,10 @@ del proyecto: security@alexendros.me.
 
 ## Dependencias
 
-CI ejecuta `npm audit --omit=dev --audit-level=high` en el job `quality`
+CI ejecuta `pnpm audit --prod --audit-level=high` en el job `quality`
 como **aviso** (informativo). La **puerta** high es el job `sca`:
-`npm audit --omit=dev --audit-level=high`, `npm audit --audit-level=high` y
-OSV-Scanner sobre `package-lock.json` (falla solo con critical/high). El job
+`pnpm audit --prod --audit-level=high`, `pnpm audit --audit-level=high` y
+OSV-Scanner sobre `pnpm-lock.yaml` (falla solo con critical/high). El job
 `secrets` (gitleaks) escanea el historial en cada PR/push. Renovate
 (`.github/renovate.json`) cubre `npm` y `github-actions`. No hay Dependabot
 de version-updates.

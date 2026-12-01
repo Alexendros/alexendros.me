@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Smoke del export estático: sirve `out/` y comprueba rutas canónicas.
- * Requiere `out/` (npm run build) o el artefacto `static-export` de CI.
+ * Requiere `out/` (pnpm run build) o el artefacto `static-export` de CI.
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -13,7 +13,7 @@ const ROUTES = ["/", "/opinion", "/en"];
 const READY_ATTEMPTS = 30;
 
 if (!existsSync("out")) {
-  console.error("smoke: falta el directorio out/. Ejecuta `npm run build` antes.");
+  console.error("smoke: falta el directorio out/. Ejecuta `pnpm run build` antes.");
   process.exit(1);
 }
 

@@ -52,7 +52,7 @@ function audit(url, reportPath) {
 
 async function main() {
   if (!existsSync(OUT_DIR)) {
-    console.error("Run 'npm run build' first");
+    console.error("Run 'pnpm run build' first");
     process.exit(1);
   }
   mkdirSync(REPORT_DIR, { recursive: true });

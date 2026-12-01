@@ -7,8 +7,8 @@
   system.
 - **Estructura:** Idioma → setup → flujo de trabajo → comprobaciones antes
   del PR → reglas (ADRs, coverage, artefactos, seguridad).
-- **Contenido a integrar según contexto:** Adapta scripts npm, hooks husky y
-  umbrales de este repo. No copies un flujo pnpm/monorepo ni el de una CLI.
+- **Contenido a integrar según contexto:** Adapta scripts pnpm, hooks husky y
+  umbrales de este repo. No copies un flujo de monorepo ni el de una CLI.
   No muevas contenido editorial a alexendros.dev desde aquí.
 
 Idioma: este fichero en español, `README.md` y `docs/guides|runbooks` en
@@ -21,13 +21,14 @@ Lee también [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md) y
 
 Usamos las siguientes herramientas:
 
-- Node.js **22** (`.nvmrc` / `engines`) y `npm` como gestor de paquetes.
+- Node.js **24** (`.nvmrc` / `engines` `24.x`) y `pnpm` 11 (`packageManager`)
+  como gestor de paquetes. El lockfile es `pnpm-lock.yaml`.
 - Conventional Commits para los mensajes (`feat:`, `fix:`, `chore:`,
   `docs:`, `refactor:`, `test:`, `build:`, `ci:`).
 
 ```bash
-nvm use && npm ci
-npm run test
+nvm use && pnpm install --frozen-lockfile
+pnpm test
 ```
 
 ## Flujo de trabajo
@@ -42,10 +43,10 @@ npm run test
 ## Antes de un PR
 
 ```bash
-npm run typecheck && npm run lint && npm run format:check
-npm run test -- --coverage
-npm run build && npm run smoke
-npm run test:e2e
+pnpm run typecheck && pnpm run lint && pnpm run format:check
+pnpm run test -- --coverage
+pnpm run build && pnpm run smoke
+pnpm run test:e2e
 ```
 
 Abre el PR con la plantilla (Qué, Por qué, Cómo probar y la lista de

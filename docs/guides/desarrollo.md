@@ -2,24 +2,24 @@
 
 ### Propósito de este documento
 
-- **Objetivos:** Arrancar el repo en local (npm, no pnpm), servir el sitio
+- **Objetivos:** Arrancar el repo en local (pnpm, Node 24), servir el sitio
   y saber qué documento actualizar según el tipo de cambio.
 - **Estructura:** Requisitos → arranque → comprobaciones antes del PR →
   tabla «dónde documentar».
 - **Contenido a integrar según contexto:** Adapta Node, lockfile y scripts
-  de este sitio. No copies un setup pnpm/monorepo ni el de una CLI.
+  de este sitio. No copies un setup de monorepo ni el de una CLI.
 
 ## Requisitos
 
-- Node.js ≥ 22 (`nvm use` lee `.nvmrc`)
-- npm (el lockfile es `package-lock.json`; no uses pnpm en este repo)
+- Node.js 24 (`nvm use` lee `.nvmrc`; `engines.node` es `24.x`)
+- pnpm 11 (`packageManager`; el lockfile es `pnpm-lock.yaml`)
 
 ## Arranque
 
 ```bash
 nvm use
-npm ci
-npm run dev          # localhost:3000 (Turbopack)
+pnpm install --frozen-lockfile
+pnpm run dev          # localhost:3000 (Turbopack)
 ```
 
 El sitio es un export estático. No hay variables de entorno obligatorias.
@@ -28,10 +28,10 @@ Vercel Analytics, si aplica, se configura en el dashboard.
 ## Antes de abrir un PR
 
 ```bash
-npm run typecheck && npm run lint && npm run format:check
-npm run test -- --coverage
-npm run build && npm run smoke
-npm run test:e2e
+pnpm run typecheck && pnpm run lint && pnpm run format:check
+pnpm run test -- --coverage
+pnpm run build && pnpm run smoke
+pnpm run test:e2e
 ```
 
 Hook husky: lint-staged (prettier + eslint) en pre-commit.

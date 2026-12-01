@@ -53,23 +53,23 @@ Sitio web personal estático para [alexendros.me](https://alexendros.me). Conten
 git clone git@github.com:Soluciones-Alexendros/website-alexendrosme.git
 cd website-alexendrosme
 
-# Instalar
-npm install
+# Instalar (pnpm 11; lockfile pnpm-lock.yaml)
+pnpm install --frozen-lockfile
 
 # Desarrollo
-npm run dev          # localhost:3000 (Turbopack)
+pnpm run dev          # localhost:3000 (Turbopack)
 
 # Build
-npm run build        # export estático en ./out
+pnpm run build        # export estático en ./out
 
 # Tests
-npm run test         # unit (Vitest)
-npm run test:e2e     # e2e (Playwright)
-npm run smoke        # rutas canónicas del export (`out/` previo)
+pnpm run test         # unit (Vitest)
+pnpm run test:e2e     # e2e (Playwright)
+pnpm run smoke        # rutas canónicas del export (`out/` previo)
 
 # Lint + tipos
-npm run lint
-npm run typecheck
+pnpm run lint
+pnpm run typecheck
 ```
 
 ## Estructura

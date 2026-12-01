@@ -61,7 +61,7 @@ body:
     id: logs
     attributes:
       label: Logs y trazas
-      description: Pega salidas relevantes. Incluye logs de build/CI si el bug ocurre en CI (npm run build, npm test, etc.). Sustituye datos sensibles por `[REDACTADO]`.
+      description: Pega salidas relevantes. Incluye logs de build/CI si el bug ocurre en CI (pnpm run build, pnpm test, etc.). Sustituye datos sensibles por `[REDACTADO]`.
       render: text
   - type: checkboxes
     id: previo
