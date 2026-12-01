@@ -32,7 +32,7 @@ let data;
 try {
   data = JSON.parse(raw);
 } catch (err) {
-  console.error("osv-fail-on-high: JSON inválido:", err /** @type {Error} */.message);
+  console.error("osv-fail-on-high: JSON inválido:", err./** @type {Error} */ message);
   process.exit(2);
 }
 
