@@ -106,17 +106,14 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.16.1</strong> (2026-11-30)</summary>
+<summary><strong>v0.16.2</strong> (2026-12-01)</summary>
 
-## [0.16.1] — 2026-11-30 · Design system
+## [0.16.2] — 2026-12-01
 
 ### Cambiado
 
-- El design system sigue el manual visual: borde de control separado del
-  filete, botón de tinta, cromo neutro, medida `68ch`, radio de 8 px, foco
-  con `outline`, movimiento reducido sin apagar el color, estados con nombre
-  y contraste, diálogo nativo de búsqueda y una sola lista `light-dark()`.
-- El 404 y la página de error usan el idioma activo tras hidratar.
+- Next 16.4.6, Node 24 y pnpm 11.8.0 en lugar de npm.
+- El nombre accesible del atajo de búsqueda y del selector de idioma incluye el texto visible.
 
 </details>
 <!-- RELEASE_SECTION_END -->
