@@ -128,7 +128,7 @@ export function Nav() {
           type="button"
           onClick={openSearch}
           className="desktop-only site-nav__link"
-          aria-label={t("search.triggerAria")}
+          aria-label={`${t("search.triggerAria")} ${modKey}+K`}
         >
           <Search className="icn-sm" aria-hidden="true" />
           <span className="text-xs text-muted-foreground ml-1 font-mono">{modKey}+K</span>
