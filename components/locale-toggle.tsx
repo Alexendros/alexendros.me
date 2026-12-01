@@ -25,10 +25,10 @@ export function LocaleToggle() {
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
             "theme-toggle-trigger",
           )}
-          aria-label={t("localeToggle.ariaLabel").replace(
+          aria-label={`${t("localeToggle.ariaLabel").replace(
             "{locale}",
             locale === "es" ? "Español" : "English",
-          )}
+          )} ${locale.toUpperCase()}`}
         >
           <Languages className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">

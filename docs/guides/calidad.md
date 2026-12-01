@@ -21,18 +21,18 @@ Vitest (`vitest.config.ts`) exige el baseline medido del producto:
 | functions  | 60 %           | 70 %            |
 | lines      | 63 %           | 70 %            |
 
-`npm test -- --coverage` (job `test`) falla si bajas de esos umbrales. No
+`pnpm test -- --coverage` (job `test`) falla si bajas de esos umbrales. No
 bajes el gate. Subir hacia el 70 % de flota es un objetivo, no un recorte
 en este PR.
 
 ## Jobs del pipeline principal
 
-| Job       | Qué hace                                                                            |
-| --------- | ----------------------------------------------------------------------------------- |
-| `quality` | format, typecheck, lint, verify (SHAs + vercel), `npm audit` (informativo; no gate) |
-| `test`    | Vitest + coverage (Node 22)                                                         |
-| `build`   | `next build` (export `out/`); sube artefacto `static-export`                        |
-| `smoke`   | sirve el export y comprueba `/`, `/opinion`, `/en`                                  |
+| Job       | Qué hace                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| `quality` | format, typecheck, lint, verify (SHAs + vercel), `pnpm audit` (informativo; no gate) |
+| `test`    | Vitest + coverage (Node 24)                                                          |
+| `build`   | `next build` (export `out/`); sube artefacto `static-export`                         |
+| `smoke`   | sirve el export y comprueba `/`, `/opinion`, `/en`                                   |
 
 La ruta retirada por el ADR 0006 no entra en el smoke: devolvería 404 a
 propósito.

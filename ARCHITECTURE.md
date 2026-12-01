@@ -146,5 +146,5 @@ Detalles individuales en [`docs/architecture/decisions/`](docs/architecture/deci
 
 ## 11. Stack
 
-Next.js 16 App Router · TypeScript strict · Tailwind v4 · Node ≥ 22 · npm ·
+Next.js 16 App Router · TypeScript strict · Tailwind v4 · Node 24 · pnpm 11 ·
 Vitest · Playwright · Zod · gray-matter · Vercel (export estático).

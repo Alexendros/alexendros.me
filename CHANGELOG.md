@@ -13,6 +13,13 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.16.2] — 2026-12-01
+
+### Cambiado
+
+- Next 16.4.6, Node 24 y pnpm 11.8.0 en lugar de npm.
+- El nombre accesible del atajo de búsqueda y del selector de idioma incluye el texto visible.
+
 ## [0.16.1] — 2026-11-30 · Design system
 
 ### Cambiado

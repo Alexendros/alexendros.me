@@ -1,19 +1,19 @@
-# Targets de flota P1: delegan en scripts npm del package.json.
+# Targets de flota P1: delegan en scripts del package.json.
 .PHONY: validate test smoke build typecheck lint
 
 validate: typecheck lint test
 
 typecheck:
-	npm run typecheck
+	pnpm run typecheck
 
 lint:
-	npm run lint
+	pnpm run lint
 
 test:
-	npm test
+	pnpm test
 
 smoke:
-	npm run smoke
+	pnpm run smoke
 
 build:
-	npm run build
+	pnpm run build

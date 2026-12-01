@@ -13,12 +13,12 @@
 ## Jobs `quality` / `test` / `build` / `smoke` en rojo
 
 1. Reproduce en local los comandos del [job](../guides/calidad.md).
-2. `quality` + format: `npm run format` y vuelve a `format:check`.
-3. `quality` + vercel: `npm run verify:vercel`.
+2. `quality` + format: `pnpm run format` y vuelve a `format:check`.
+3. `quality` + vercel: `pnpm run verify:vercel`.
 4. `test` + coverage: no bajes umbrales; añade tests o reduce código
    muerto.
-5. `build`: `npm run build` debe dejar `out/` con HTML.
-6. `smoke`: `npm run build && npm run smoke`. Si una ruta canónica no
+5. `build`: `pnpm run build` debe dejar `out/` con HTML.
+6. `smoke`: `pnpm run build && pnpm run smoke`. Si una ruta canónica no
    es 200, revisa el App Router y el export.
 
 No hagas force-push para “arreglar” CI. No toques org settings ni branch

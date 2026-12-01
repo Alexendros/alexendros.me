@@ -37,7 +37,12 @@ let exitCode = 0;
 if (!buildCmd) {
   console.error("❌ vercel.json: missing 'buildCommand'");
   exitCode = 1;
-} else if (pkgBuild && buildCmd !== "npm run build" && buildCmd !== pkgBuild) {
+} else if (
+  pkgBuild &&
+  buildCmd !== "npm run build" &&
+  buildCmd !== "pnpm run build" &&
+  buildCmd !== pkgBuild
+) {
   console.error(
     `❌ vercel.json buildCommand ("${buildCmd}") does not match package.json scripts.build ("${pkgBuild}")`,
   );

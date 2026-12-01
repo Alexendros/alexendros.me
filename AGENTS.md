@@ -6,7 +6,7 @@
   Mantenedor: fuentes de verdad, autonomía, comandos y Definition of Done.
 - **Estructura:** Destinatarios → fuentes de verdad → unidad de trabajo →
   autonomía → stack y comandos → convenciones → layout → Definition of Done.
-- **Contenido a integrar según contexto:** Adapta layout, scripts npm y umbrales
+- **Contenido a integrar según contexto:** Adapta layout, scripts pnpm y umbrales
   de cobertura de este sitio. No copies un `AGENTS.md` de CLI/SaaS ni muevas
   stack/devops a este repo (viven en alexendros.dev). No reescribas rutas de
   contenido ni el export estático sin ADR.
@@ -49,7 +49,7 @@ Objetivo: <resultado verificable>
 Traza: <ADR / issue / ruta>
 Alcance: <archivos>
 Exclusiones: <qué no harás>
-Pruebas: npm test / npm run test:e2e / npm run smoke
+Pruebas: pnpm test / pnpm run test:e2e / pnpm run smoke
 Criterio de cierre: CI quality + test + build + smoke verdes
 ```
 
@@ -75,16 +75,16 @@ crearlos como **draft**.
 
 ## Stack y comandos
 
-- Node ≥ 22 (`.nvmrc`), npm, TypeScript strict, Next.js 16, Tailwind v4
+- Node 24 (`.nvmrc`), pnpm 11 (`packageManager`), TypeScript strict, Next.js 16, Tailwind v4
 - Coverage Vitest (líneas/statements/functions/branches): 63 / 62 / 60 / 49 —
   baseline del producto; mínimo de flota documentado ≥ 70 % (no bajar el gate)
 
 ```bash
-nvm use && npm ci
-npm run typecheck && npm run lint && npm run format:check
-npm run test -- --coverage
-npm run build && npm run smoke
-npm run test:e2e
+nvm use && pnpm install --frozen-lockfile
+pnpm run typecheck && pnpm run lint && pnpm run format:check
+pnpm run test -- --coverage
+pnpm run build && pnpm run smoke
+pnpm run test:e2e
 ```
 
 CI principal (`.github/workflows/ci.yml`): jobs `quality`, `test`, `build`,
