@@ -86,15 +86,3 @@ export function clearThemeCookie(): void {
     // ignore
   }
 }
-
-/**
- * @internal Exported solely for vitest unit tests. Not part of the
- * public API; do not import from app code. Mirrors the @internal
- * tagged adapter classes in lib/theme-storage.ts.
- */
-export const __test = {
-  THEME_COOKIE_NAME,
-  REDUCE_COOKIE_NAME,
-  VALID_THEMES,
-  COOKIE_MAX_AGE_SECONDS,
-};

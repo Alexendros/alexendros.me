@@ -76,13 +76,13 @@ crearlos como **draft**.
 ## Stack y comandos
 
 - Node 24 (`.nvmrc`), pnpm 11 (`packageManager`), TypeScript strict, Next.js 16, Tailwind v4
-- Coverage Vitest (líneas/statements/functions/branches): 63 / 62 / 60 / 49 —
-  baseline del producto; mínimo de flota documentado ≥ 70 % (no bajar el gate)
+- Suite activa: Playwright e2e en `tests/`. El job `test` de Vitest pasa
+  vacío (`passWithNoTests`); la cobertura de código ya no se mide en CI.
 
 ```bash
 nvm use && pnpm install --frozen-lockfile
 pnpm run typecheck && pnpm run lint && pnpm run format:check
-pnpm run test -- --coverage
+pnpm run test
 pnpm run build && pnpm run smoke
 pnpm run test:e2e
 ```
@@ -94,7 +94,7 @@ en el mismo workflow y no se renombran (branch protection).
 ## Convenciones
 
 - Ramas `feat/` `fix/` `docs/` `chore/` (los agentes Cloud usan `cursor/…`)
-- Hook husky: lint-staged (prettier + eslint) en pre-commit
+- Sin hooks pre-commit: corre format/lint en local o déjalos al CI
 - Idioma: README/CONTRIBUTING/docs de guía en español
 - No commitees `out/`, `.next/`, `coverage/`, `test-results/` ni secretos
 

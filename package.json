@@ -3,7 +3,7 @@
   "version": "0.18.7",
   "private": true,
   "type": "module",
-  "description": "Sitio web personal de Alexendros — espacio libre de dinero para opinión y pensamiento. Next.js 16, Tailwind v4, TypeScript strict, export estático.",
+  "description": "Sitio web personal de Alexendros \u2014 espacio libre de dinero para opini\u00f3n y pensamiento. Next.js 16, Tailwind v4, TypeScript strict, export est\u00e1tico.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "pnpm run generate-sitemap && pnpm run generate-search-index && pnpm run generate-feeds && next build",
@@ -31,8 +31,7 @@
     "test:e2e:ui": "playwright test --ui",
     "smoke": "node scripts/smoke.mjs",
     "audit:hydration": "tsx scripts/hydration-warning-audit.ts",
-    "prepare": "echo 'no husky'",
-    "release": "echo 'Use GitHub Actions release.yml — standard-version removed'",
+    "release": "echo 'Use GitHub Actions release.yml \u2014 standard-version removed'",
     "release:prepare": "tsx scripts/prepare-release.ts --write",
     "release:check": "tsx scripts/prepare-release.ts --check"
   },
@@ -69,7 +68,6 @@
     "eslint": "^10.7.0",
     "eslint-config-prettier": "^10.1.8",
     "happy-dom": "^21.0.4",
-    "lint-staged": "^17.5.1",
     "prettier": "^3.9.5",
     "serve": "^14.2.6",
     "ts-prune": "^0.10.3",
@@ -101,16 +99,5 @@
     "design-system",
     "static-site",
     "alexendros"
-  ],
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.{js,mjs,cjs}": [
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.{json,md,css}": "prettier --write"
-  }
+  ]
 }

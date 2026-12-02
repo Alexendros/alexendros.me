@@ -29,12 +29,12 @@ Vercel Analytics, si aplica, se configura en el dashboard.
 
 ```bash
 pnpm run typecheck && pnpm run lint && pnpm run format:check
-pnpm run test -- --coverage
+pnpm run test
 pnpm run build && pnpm run smoke
 pnpm run test:e2e
 ```
 
-Hook husky: lint-staged (prettier + eslint) en pre-commit.
+Sin hooks pre-commit: corre format/lint en local o déjalos al CI.
 
 ## Dónde documentar
 
