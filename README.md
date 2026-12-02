@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.4</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.5</strong> (2026-12-02)</summary>
 
-## [0.18.4] — 2026-12-02
+## [0.18.5] — 2026-12-02
 
 ### Corregido
 
-- «Volver arriba» se queda en su sitio al pasar el puntero. Sin elevación, desenfoque ni sombra extra. El nombre se queda.
+- El índice del artículo en el móvil deja el filete interior. El disclosure queda plano, como en el manual.
 
 </details>
 <!-- RELEASE_SECTION_END -->
