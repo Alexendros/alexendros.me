@@ -19,7 +19,7 @@ export function LocaleToggle() {
         <button
           type="button"
           className={cn(
-            "inline-flex items-center gap-1.5 [border-radius:var(--ax-radius-sm)] px-2 py-1.5 text-sm font-medium",
+            "ds-button ds-button--secondary inline-flex items-center gap-1.5 [border-radius:var(--ax-radius-sm)] px-2 py-1.5 text-sm font-medium",
             "transition-colors duration-fast ease-out-expo",
             "bg-muted hover:[background:color-mix(in_oklab,var(--muted)_88%,var(--primary)_12%)]",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",

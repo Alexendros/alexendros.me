@@ -51,6 +51,31 @@ const buttonVariants = cva(
   },
 );
 
+const dsVariantClass: Record<
+  NonNullable<VariantProps<typeof buttonVariants>["variant"]>,
+  string
+> = {
+  default: "ds-button",
+  outline: "ds-button ds-button--outline",
+  secondary: "ds-button ds-button--secondary",
+  ghost: "ds-button ds-button--ghost",
+  destructive: "ds-button ds-button--destructive",
+  link: "ds-button ds-button--link",
+};
+
+const dsSizeClass: Record<NonNullable<VariantProps<typeof buttonVariants>["size"]>, string> = {
+  default: "ds-button--lg",
+  xs: "ds-button--sm",
+  sm: "ds-button--sm",
+  lg: "ds-button--lg",
+  icon: "ds-button--icon",
+  "icon-xs": "ds-button--icon ds-button--sm",
+  "icon-sm": "ds-button--icon ds-button--sm",
+  "icon-lg": "ds-button--icon",
+  touch: "ds-button--lg",
+  "icon-touch": "ds-button--icon ds-button--lg",
+};
+
 function Button({
   className,
   variant = "default",
@@ -62,13 +87,20 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot.Root : "button";
+  const resolvedVariant = variant ?? "default";
+  const resolvedSize = size ?? "default";
+  const dsSize = resolvedVariant === "link" ? "" : dsSizeClass[resolvedSize];
 
   return (
     <Comp
       data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-variant={resolvedVariant}
+      data-size={resolvedSize}
+      className={cn(
+        dsVariantClass[resolvedVariant],
+        dsSize,
+        buttonVariants({ variant: resolvedVariant, size: resolvedSize, className }),
+      )}
       {...props}
     />
   );

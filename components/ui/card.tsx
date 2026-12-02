@@ -47,7 +47,7 @@ function Card({
       data-slot="card"
       data-variant={variant}
       data-size={size}
-      className={cn(cardVariants({ variant, size, className }))}
+      className={cn("ds-card", cardVariants({ variant, size, className }))}
       {...props}
     />
   );

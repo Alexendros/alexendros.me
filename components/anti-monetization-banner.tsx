@@ -158,7 +158,7 @@ export function AntiMonetizationBanner() {
       </div>
       <button
         type="button"
-        className="anti-monetization-banner__dismiss"
+        className="anti-monetization-banner__dismiss ds-button ds-button--ghost ds-button--icon"
         onClick={handleDismiss}
         aria-label={t("antiMonetization.dismissLabel")}
       >

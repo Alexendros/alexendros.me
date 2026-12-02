@@ -100,14 +100,14 @@ export function Nav() {
                   scrollToAnchor("#biografia");
                 }}
                 aria-current={activeHash === "#biografia" ? "page" : undefined}
-                className={`site-nav__link${activeHash === "#biografia" ? " site-nav__link--active" : ""}`}
+                className={`site-nav__link ds-button ds-button--ghost${activeHash === "#biografia" ? " site-nav__link--active" : ""}`}
               >
                 {t("nav.biografia")}
               </a>
             ) : (
               <Link
                 href={`${homeHref === "/" ? "" : homeHref}/#biografia`}
-                className="site-nav__link"
+                className="site-nav__link ds-button ds-button--ghost"
               >
                 {t("nav.biografia")}
               </Link>
@@ -116,7 +116,11 @@ export function Nav() {
           <li>
             <Link
               href={`${prefix}/opinion`}
-              className={onOpinion ? "site-nav__link site-nav__link--active" : "site-nav__link"}
+              className={
+                onOpinion
+                  ? "site-nav__link ds-button ds-button--ghost site-nav__link--active"
+                  : "site-nav__link ds-button ds-button--ghost"
+              }
               aria-current={onOpinion ? "page" : undefined}
             >
               {t("nav.opinion")}
@@ -127,11 +131,11 @@ export function Nav() {
         <button
           type="button"
           onClick={openSearch}
-          className="desktop-only site-nav__link"
+          className="desktop-only site-nav__link ds-button ds-button--ghost"
           aria-label={`${t("search.triggerAria")} ${modKey}+K`}
         >
           <Search className="icn-sm" aria-hidden="true" />
-          <span className="text-xs text-muted-foreground ml-1 font-mono">{modKey}+K</span>
+          <kbd className="ds-kbd">{modKey}+K</kbd>
         </button>
 
         <a
@@ -139,7 +143,7 @@ export function Nav() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("nav.productosLabel")}
-          className="desktop-only site-nav__link site-nav__link--external"
+          className="desktop-only site-nav__link ds-button ds-button--ghost site-nav__link--external"
         >
           {t("nav.productos")}
           <ExternalLink className="icn-sm" aria-hidden="true" />

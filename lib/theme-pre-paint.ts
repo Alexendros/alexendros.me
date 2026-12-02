@@ -36,7 +36,7 @@ export function prePaintScriptString(): string {
     `if(t==='light'||t==='dark'){`,
     `document.documentElement.classList.add(t);`,
     `document.documentElement.setAttribute('data-theme',t);`,
-    `}else if(t==='system'){`,
+    `}else{`,
     `var m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';`,
     `document.documentElement.classList.add(m);`,
     `document.documentElement.setAttribute('data-theme',m);`,

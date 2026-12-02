@@ -18,7 +18,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={[
-          "z-[var(--ax-z-popover)] w-64 [border-radius:var(--ax-radius-lg)] border border-[var(--ax-glass-border)] p-2",
+          "ds-popover z-[var(--ax-z-popover)] w-64 [border-radius:var(--ax-radius-lg)] border border-[var(--ax-glass-border)] p-2",
           "bg-[var(--background)]/90 backdrop-blur-[var(--ax-glass-blur)]",
           "[box-shadow:var(--ax-shadow-popover)]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",

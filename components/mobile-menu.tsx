@@ -72,7 +72,7 @@ export function MobileMenu({ activeHash }: { activeHash: string }) {
             <li>
               <button
                 type="button"
-                className="sidebar-link w-full text-left"
+                className="sidebar-link ds-button ds-button--ghost w-full text-left"
                 onClick={() => {
                   setOpen(false);
                   setTimeout(() => openSearch(), 200);
@@ -93,7 +93,7 @@ export function MobileMenu({ activeHash }: { activeHash: string }) {
                     setTimeout(() => scrollToAnchor("#biografia"), 150);
                   }}
                   aria-current={activeHash === "#biografia" ? "page" : undefined}
-                  className={`sidebar-link${activeHash === "#biografia" ? " sidebar-link--active" : ""}`}
+                  className={`sidebar-link ds-button ds-button--ghost${activeHash === "#biografia" ? " sidebar-link--active" : ""}`}
                 >
                   {t("nav.biografia")}
                 </a>
@@ -101,7 +101,7 @@ export function MobileMenu({ activeHash }: { activeHash: string }) {
                 <Link
                   href={withLocalePrefix(prefix, "/#biografia")}
                   onClick={() => setOpen(false)}
-                  className="sidebar-link"
+                  className="sidebar-link ds-button ds-button--ghost"
                 >
                   {t("nav.biografia")}
                 </Link>
@@ -111,7 +111,7 @@ export function MobileMenu({ activeHash }: { activeHash: string }) {
               <Link
                 href={withLocalePrefix(prefix, "/opinion")}
                 onClick={() => setOpen(false)}
-                className="sidebar-link"
+                className="sidebar-link ds-button ds-button--ghost"
               >
                 {t("nav.opinion")}
               </Link>

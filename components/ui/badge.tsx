@@ -32,6 +32,18 @@ const badgeVariants = cva(
   },
 );
 
+const dsBadgeClass: Record<NonNullable<VariantProps<typeof badgeVariants>["variant"]>, string> = {
+  default: "ds-badge",
+  secondary: "ds-badge",
+  outline: "ds-badge",
+  ghost: "ds-badge",
+  success: "ds-badge ds-badge--success",
+  warning: "ds-badge ds-badge--warning",
+  destructive: "ds-badge ds-badge--danger",
+  info: "ds-badge ds-badge--info",
+  link: "ds-badge",
+};
+
 function Badge({
   className,
   variant = "default",
@@ -39,12 +51,17 @@ function Badge({
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span";
+  const resolvedVariant = variant ?? "default";
 
   return (
     <Comp
       data-slot="badge"
-      data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      data-variant={resolvedVariant}
+      className={cn(
+        dsBadgeClass[resolvedVariant],
+        badgeVariants({ variant: resolvedVariant }),
+        className,
+      )}
       {...props}
     />
   );
