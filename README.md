@@ -114,6 +114,7 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 - El sitio consume VisualManual v0.2.0: hojas vendidas, clases `ds-*`, claro y oscuro, sin acento. El contenido se queda.
 - El tema y el idioma usan el segmento del manual (Claro, Oscuro, Sistema). La cabecera y el cajón son lienzo opaco, sin cristal. El color del navegador y el icono siguen el lienzo de v0.2.0. La elección de tema también se guarda en la cookie `ax-th`, y `data-theme-choice` distingue la elección del tema resuelto. El nombre accesible de ES y EN incluye la sigla visible.
+- El aviso de espacio libre de monetización es un `ds-alert` opaco: insignias `ds-badge`, enlace en contorno y cierre sin giro. Sin desenfoque ni línea que barra el borde. El texto se queda.
 
 </details>
 <!-- RELEASE_SECTION_END -->

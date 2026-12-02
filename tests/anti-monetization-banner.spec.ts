@@ -131,11 +131,12 @@ test.describe("Anti-monetization banner", () => {
     expect(bannerPosition).toBeLessThanOrEqual(navPosition);
   });
 
-  test("banner has glass effect styling", async ({ page }) => {
+  test("banner is an opaque alert, without a glass veil", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
     const banner = page.locator(".anti-monetization-banner");
+    await expect(banner).toHaveClass(/ds-alert/);
 
     const style = await banner.evaluate((el) => {
       const computed = window.getComputedStyle(el);
@@ -147,11 +148,12 @@ test.describe("Anti-monetization banner", () => {
       };
     });
 
-    // Check for glass effect: background with transparency + border
-    expect(style.backgroundColor).toBeTruthy();
+    expect(style.backdropFilter === "none" || style.backdropFilter === "").toBe(true);
+    expect(style.webkitBackdropFilter === "none" || style.webkitBackdropFilter === "").toBe(true);
     expect(style.borderBottomWidth).toBe("1px");
-    // The glass effect is created via background transparency and backdrop-filter in CSS
-    // which may not be reflected in computed style directly
+    const channels = style.backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
+    const alpha = channels.length >= 4 ? channels[3] : 1;
+    expect(alpha).toBe(1);
   });
 
   test("banner does not intercept clicks on elements below it after dismiss", async ({

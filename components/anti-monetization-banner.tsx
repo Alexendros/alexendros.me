@@ -107,7 +107,7 @@ export function AntiMonetizationBanner() {
     <div
       ref={bannerRef}
       className={cn(
-        "anti-monetization-banner",
+        "anti-monetization-banner ds-alert",
         reduceMotion && "anti-monetization-banner--reduced-motion",
         isHovered && "anti-monetization-banner--hovered",
       )}
@@ -123,7 +123,7 @@ export function AntiMonetizationBanner() {
     >
       <div className="anti-monetization-banner__inner">
         <div className="anti-monetization-banner__content">
-          <Shield className="anti-monetization-banner__icon" aria-hidden="true" />
+          <Shield className="anti-monetization-banner__icon ds-icon" aria-hidden="true" />
           <p className="anti-monetization-banner__text">
             {before}
             <strong>{t("antiMonetization.strong")}</strong>
@@ -135,7 +135,7 @@ export function AntiMonetizationBanner() {
               aria-label={t("antiMonetization.chipsLabel")}
             >
               {chips.map((chip) => (
-                <li key={chip} className="anti-monetization-banner__chip">
+                <li key={chip} className="anti-monetization-banner__chip ds-badge">
                   {chip}
                 </li>
               ))}
@@ -145,7 +145,7 @@ export function AntiMonetizationBanner() {
             href="https://alexendros.dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="anti-monetization-banner__link"
+            className="anti-monetization-banner__link ds-button ds-button--outline ds-button--sm"
           >
             {t("antiMonetization.link")}
             <ArrowUpRight
