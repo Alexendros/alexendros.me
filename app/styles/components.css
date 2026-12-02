@@ -1556,7 +1556,6 @@
   }
   .back-to-top:hover {
     color: var(--primary);
-    transform: translateY(-2px);
   }
   .back-to-top:focus-visible {
     outline: 2px solid var(--ax-ring);
