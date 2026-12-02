@@ -37,6 +37,14 @@ describe("AntiMonetizationBanner v2", () => {
     expect(link?.getAttribute("href")).toBe("https://alexendros.dev");
     expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
     expect(container.querySelector("svg.lucide-shield")).not.toBeNull();
+    expect(
+      container.querySelector(".anti-monetization-banner")?.classList.contains("ds-alert"),
+    ).toBe(true);
+    expect(
+      container.querySelector(".anti-monetization-banner__chip")?.classList.contains("ds-badge"),
+    ).toBe(true);
+    expect(link?.classList.contains("ds-button")).toBe(true);
+    expect(link?.classList.contains("ds-button--outline")).toBe(true);
     unmount();
   });
 

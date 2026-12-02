@@ -1743,8 +1743,6 @@
     color-mix(in oklab, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
     color-mix(in oklab, var(--ax-surface-100) 96%, transparent)
   );
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
   box-shadow: var(--ax-shadow-inner-highlight);
   transition:
     grid-template-rows var(--ax-duration-slow) var(--ax-ease-out-expo),
