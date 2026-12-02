@@ -19,14 +19,16 @@ describe("Button", () => {
     expect(html).toContain("Conóceme");
   });
 
-  it("la hoja apaga halo, aplastado y la flecha", () => {
+  it("la hoja apaga halo y aplastado, y el barrido ya no existe", () => {
     const css = readFileSync(join(process.cwd(), "app/styles/visualmanual.css"), "utf8");
+    const components = readFileSync(join(process.cwd(), "app/styles/components.css"), "utf8");
     const start = css.indexOf('[data-slot="button"].ds-button:hover');
     const block = css.slice(start, css.indexOf(".ds-button--icon"));
     expect(block).toContain("box-shadow: none");
     expect(block).toContain("transform: none");
     expect(block).toContain("border-color: var(--ds-border)");
-    expect(block).toContain(".btn-arrow");
-    expect(block).toContain("content: none");
+    expect(css).not.toContain("btn-sheen");
+    expect(components).not.toContain("btn-sheen");
+    expect(components).not.toContain("btn-arrow");
   });
 });

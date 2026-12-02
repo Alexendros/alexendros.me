@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Eliminado
+
+- Cromo que ya no se monta ni se pinta: malla, atmósfera, popover de cristal, barrido del botón, foco de luz, filete interior y las variables de vidrio, halo y sombra alta que nadie referencia. Los controles que quedan usan la sombra y el velo del manual.
+
 ## [0.18.5] — 2026-12-02
 
 ### Corregido

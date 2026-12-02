@@ -71,9 +71,6 @@
   --font-display: var(--font-source-serif), var(--font-source-sans), ui-serif, Georgia, serif;
 
   /* Keyframes para Tailwind v4 animate-* utilities */
-  --animate-atm-drift: atm-drift 18s ease-in-out infinite alternate;
-  --animate-pulse-dot: pulse-dot 2s var(--ax-ease-smooth) infinite;
-  --animate-hero-shimmer: hero-shimmer 6s var(--ax-ease-in-out) infinite alternate;
   --animate-accordion-down: accordion-down var(--ax-duration-base) var(--ax-ease-out-expo);
   --animate-accordion-up: accordion-up var(--ax-duration-base) var(--ax-ease-out-expo);
 }

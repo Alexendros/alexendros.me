@@ -137,11 +137,11 @@
   /* ── Search dialog — CSP-safe (sin style prop inline) ───── */
   .search-dialog__content {
     border-radius: var(--ax-radius-md);
-    box-shadow: var(--ax-shadow-popover);
+    box-shadow: var(--ds-shadow);
   }
 
   .search-dialog::backdrop {
-    background: var(--ax-scrim);
+    background: var(--ds-scrim);
   }
 
   /* Cerrado: fuera del orden de tabulación. Sin atributo inert. */
@@ -201,22 +201,6 @@
     gap: clamp(1rem, 2vw, 1.5rem);
     max-width: 52rem;
   }
-  .hero-section::before {
-    content: "";
-    position: absolute;
-    top: -20%;
-    left: -10%;
-    width: 60%;
-    height: 140%;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in oklab, var(--ax-brand-primary) 20%, transparent),
-      transparent 65%
-    );
-  }
-
   .hero-signature {
     font-family: var(--font-display), var(--font-sans);
     font-weight: 700;
@@ -357,74 +341,6 @@
     margin-top: 0.75rem;
   }
 
-  /* ── Atmosphere Alexendros.me Design System v1 (4 layers) ─────────────── */
-  .atm {
-    position: fixed;
-    inset: 0;
-    z-index: -11;
-    pointer-events: none;
-    overflow: hidden;
-    contain: layout paint;
-  }
-  .atm__haze {
-    position: absolute;
-    top: -20%;
-    left: -15%;
-    width: 70%;
-    height: 70%;
-    border-radius: 50%;
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in oklab, var(--ax-atmo-haze) 35%, transparent),
-      transparent 65%
-    );
-  }
-  .atm__spark {
-    position: absolute;
-    top: 30%;
-    right: -10%;
-    width: 40%;
-    height: 40%;
-    border-radius: 50%;
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in oklab, var(--ax-accent) 12%, transparent),
-      transparent 60%
-    );
-  }
-  .atm__dust {
-    position: absolute;
-    bottom: 10%;
-    left: 20%;
-    width: 50%;
-    height: 30%;
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in oklab, var(--ax-atmo-velvet) 25%, transparent),
-      transparent 70%
-    );
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .atm__haze {
-      animation: atm-drift 18s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    .atm__spark {
-      animation: atm-drift 22s ease-in-out 4s infinite alternate-reverse;
-      will-change: transform;
-    }
-    .atm__dust {
-      animation: atm-drift 26s ease-in-out 8s infinite alternate;
-      will-change: transform;
-    }
-  }
-  .atm__vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, var(--ax-atmo-vignette) 100%);
-    pointer-events: none;
-  }
-
   /* ── FAB (Floating Action Button) ─────────────────────── */
   .fab-btn {
     display: inline-flex;
@@ -450,14 +366,13 @@
   .fab-btn:hover {
     background: color-mix(in oklab, var(--background) 95%, transparent);
     border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
-    transform: translateY(-1px);
   }
   .fab-btn:focus-visible {
     outline: 2px solid var(--ax-ring);
     outline-offset: 2px;
   }
   .fab-btn:active {
-    transform: translateY(0);
+    transform: none;
   }
 
   /* ── Icon sizes (uniformes) ───────────────────────── */
@@ -943,10 +858,7 @@
     }
   }
 
-  /* ── Canvas partículas ───────────────────────────── */
-  /* Capas del fondo (de atrás adelante):
-     -20 halo dorado (body::before) · -19 grano (body::after) · -11 atmósfera
-     (.atm: haze/spark/dust/vignette) · -10 malla de nodos (.mesh-canvas). */
+  /* El grano del lienzo vive en body::after (z-index -19). */
   .mesh-canvas {
     position: fixed;
     inset: 0;
@@ -1061,7 +973,6 @@
     background: var(--ax-surface-100);
     border: 1px solid var(--ax-border-default);
     border-radius: var(--ax-radius-md);
-    box-shadow: var(--ax-shadow-inner-highlight);
   }
   .toc-mobile__summary {
     font-family: var(--font-mono);
@@ -1154,8 +1065,7 @@
 
   /* Inline links: expandable hit area (WCAG 2.2 target size) */
   .brand-link,
-  .prose a,
-  .article-item {
+  .prose a {
     position: relative;
   }
   .brand-link::before,
@@ -1184,36 +1094,10 @@
     background: var(--ax-accent);
   }
 
-  /* ── Tarjetas de pieza: foco de luz que sigue al puntero (--mx/--my vía CSSOM) ── */
   .article-item {
-    isolation: isolate;
     padding: 0.875rem 1rem;
     margin: -0.875rem -1rem;
     border-radius: var(--ax-radius-lg);
-  }
-  .article-item::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      22rem circle at var(--mx, 50%) var(--my, 30%),
-      color-mix(in oklab, var(--ax-accent) 13%, transparent),
-      transparent 70%
-    );
-    transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
-  }
-  .article-item:hover::before,
-  .article-item:focus-visible::before {
-    opacity: 1;
-  }
-  @media (hover: none) {
-    .article-item::before {
-      display: none;
-    }
   }
 
   /* ── Revelado al hacer scroll (CSS puro; si no hay soporte, todo visible) ── */
@@ -1281,50 +1165,6 @@
     align-items: flex-start;
   }
 
-  /* ═══ Ronda 2 ═══════════════════════════════════════════════════════════ */
-
-  /* ── Atmósfera: aurora que gira despacio + pausa manual ── */
-  .atm__aurora {
-    position: absolute;
-    left: 50%;
-    top: -30%;
-    width: min(140vmax, 100vw);
-    height: 140vmax;
-    margin-left: -70vmax;
-    background: conic-gradient(
-      from 0deg at 50% 50%,
-      transparent 0deg,
-      color-mix(in oklab, var(--ax-atmo-haze) 24%, transparent) 70deg,
-      transparent 150deg,
-      color-mix(in oklab, var(--ax-accent) 13%, transparent) 230deg,
-      transparent 300deg
-    );
-    -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
-    mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
-    opacity: 0.85;
-    animation: atm-spin 110s linear infinite;
-    will-change: transform;
-  }
-  :root[data-theme="light"] .atm__aurora {
-    opacity: 0.45;
-  }
-  @keyframes atm-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  :root[data-motion="off"] .atm__aurora,
-  :root[data-motion="off"] .atm__haze,
-  :root[data-motion="off"] .atm__spark,
-  :root[data-motion="off"] .atm__dust {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .atm__aurora {
-      animation: none;
-    }
-  }
-
   /* ── Selección, acento nativo y scrollbar con la marca ── */
   ::selection {
     background: color-mix(in oklab, var(--ax-accent) 32%, transparent);
@@ -1335,67 +1175,7 @@
     scrollbar-color: color-mix(in oklab, var(--ax-accent) 45%, transparent) transparent;
   }
 
-  /* ── Botones: brillo, sombra de latón, pulsación y flechas con intención ── */
-  .btn-sheen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .btn-sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      color-mix(in oklab, white 30%, transparent) 50%,
-      transparent 65%
-    );
-    transform: translateX(-120%);
-    transition: transform 0.7s var(--ax-ease-out-expo);
-  }
-  [data-slot="button"][data-variant="default"]:hover {
-    box-shadow: 0 8px 26px -10px color-mix(in oklab, var(--primary) 70%, transparent);
-  }
-  [data-slot="button"][data-variant="outline"]:hover {
-    border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
-  }
-  [data-slot="button"]:active:not(:disabled) {
-    transform: translateY(1px) scale(0.985);
-  }
-  .btn-arrow {
-    transition: transform var(--ax-duration-base) var(--ax-ease-out-expo);
-  }
-  [data-slot="button"]:hover .btn-arrow--down {
-    transform: translateY(3px);
-  }
-  [data-slot="button"]:hover .btn-arrow--mail {
-    transform: rotate(-8deg) scale(1.1);
-  }
-  @media (hover: hover) {
-    .btn-sheen:hover::after {
-      transform: translateX(120%);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .btn-sheen::after {
-      display: none;
-    }
-    .btn-arrow {
-      transition: none;
-    }
-    [data-slot="button"]:hover .btn-arrow--down,
-    [data-slot="button"]:hover .btn-arrow--mail {
-      transform: none;
-    }
-    [data-slot="button"]:active:not(:disabled) {
-      transform: none;
-    }
-  }
-
-  /* ── FAB y «copiar correo»: el hover antes no cambiaba nada ── */
+  /* ── FAB y «copiar correo» ── */
   .fab-btn {
     background: color-mix(in oklab, var(--primary) 10%, var(--background));
     border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
@@ -1403,14 +1183,6 @@
   .fab-btn:hover {
     background: color-mix(in oklab, var(--primary) 18%, var(--background));
     border-color: color-mix(in oklab, var(--primary) 70%, var(--border));
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--primary) 70%, transparent);
-  }
-  .fab-btn svg {
-    transition: transform var(--ax-duration-base) var(--ax-ease-spring);
-  }
-  .fab-btn:hover svg {
-    transform: rotate(-8deg) scale(1.12);
   }
   .fab-btn--ghost {
     background: transparent;
@@ -1421,13 +1193,6 @@
   .fab-btn[data-state="error"] {
     border-color: var(--destructive);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .fab-btn:hover,
-    .fab-btn:hover svg {
-      transform: none;
-    }
-  }
-
   .motion-toggle {
     background: none;
     border: 0;
@@ -1628,7 +1393,7 @@
   background: var(--ax-surface-200);
   border: 1px solid var(--border);
   border-radius: var(--ax-radius-md);
-  box-shadow: var(--ax-shadow-toast);
+  box-shadow: var(--ds-shadow);
   max-width: 20rem;
 }
 .sw-toast__text {
@@ -1677,10 +1442,9 @@
 
 /* ── Anti-monetization banner v2 ─────────────────────────────────────────────
    Compacto (una línea en escritorio), con chips «0 anuncios · 0 afiliados · 0 ventas»,
-   CTA tipo botón, línea de latón que barre el borde inferior y colapso animado al cerrar
+   CTA tipo botón y colapso animado al cerrar
    (la altura real se publica en --ax-banner-offset desde el componente). */
 .anti-monetization-banner {
-  --banner-tint: 4%;
   position: fixed;
   top: 0;
   left: 0;
@@ -1691,43 +1455,15 @@
   grid-template-rows: 1fr;
   overflow: hidden;
   border-bottom: 1px solid var(--ax-border-default);
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--ax-surface-100) 96%, transparent),
-    color-mix(in oklab, var(--ax-brand-primary) var(--banner-tint), var(--ax-surface-100)),
-    color-mix(in oklab, var(--ax-surface-100) 96%, transparent)
-  );
-  box-shadow: var(--ax-shadow-inner-highlight);
+  background: var(--ds-background);
   transition:
     grid-template-rows var(--ax-duration-slow) var(--ax-ease-out-expo),
     opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
-}
-[data-theme="light"] .anti-monetization-banner {
-  --banner-tint: 7%;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .anti-monetization-banner {
-    --banner-tint: 7%;
-  }
 }
 .anti-monetization-banner[data-state="closing"] {
   grid-template-rows: 0fr;
   opacity: 0;
   border-bottom-width: 0;
-}
-
-/* Línea de latón que recorre el borde inferior. */
-.anti-monetization-banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--ax-accent), transparent) no-repeat;
-  background-size: 28% 100%;
-  background-position: -40% 0;
 }
 
 .anti-monetization-banner__inner {
@@ -1750,8 +1486,7 @@
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
-  color: var(--ax-brand-primary);
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ax-brand-primary) 55%, transparent));
+  color: var(--ds-foreground);
 }
 
 .anti-monetization-banner__text {
@@ -1789,25 +1524,6 @@
   .anti-monetization-banner {
     animation: anti-monetization-banner--slide-down var(--ax-duration-slow) var(--ax-ease-spring);
   }
-  .anti-monetization-banner::after {
-    animation: anti-monetization-banner--sweep 8s ease-in-out 1.2s infinite;
-  }
-  .anti-monetization-banner__icon {
-    animation: anti-monetization-banner--breathe 3.4s ease-in-out infinite;
-  }
-  .anti-monetization-banner__chip {
-    animation: anti-monetization-banner--chip-in var(--ax-duration-slow) var(--ax-ease-out-expo)
-      both;
-  }
-  .anti-monetization-banner__chip:nth-child(1) {
-    animation-delay: 140ms;
-  }
-  .anti-monetization-banner__chip:nth-child(2) {
-    animation-delay: 230ms;
-  }
-  .anti-monetization-banner__chip:nth-child(3) {
-    animation-delay: 320ms;
-  }
 }
 
 /* CTA: botón píldora (antes, un enlace subrayado). */
@@ -1828,23 +1544,14 @@
   background: color-mix(in oklab, var(--ax-accent) 10%, transparent);
   transition:
     background-color var(--ax-duration-fast) var(--ax-ease-out-expo),
-    border-color var(--ax-duration-fast) var(--ax-ease-out-expo),
-    transform var(--ax-duration-fast) var(--ax-ease-out-expo);
+    border-color var(--ax-duration-fast) var(--ax-ease-out-expo);
 }
 .anti-monetization-banner__link-icon {
-  color: var(--ax-accent);
-  transition: transform var(--ax-duration-base) var(--ax-ease-out-expo);
+  color: currentColor;
 }
 .anti-monetization-banner__link:hover {
-  background: color-mix(in oklab, var(--ax-accent) 20%, transparent);
-  border-color: var(--ax-accent);
-  transform: translateY(-1px);
-}
-.anti-monetization-banner__link:hover .anti-monetization-banner__link-icon {
-  transform: translate(2px, -2px);
-}
-.anti-monetization-banner__link:active {
-  transform: translateY(0) scale(0.98);
+  background: var(--ds-wash);
+  border-color: var(--ds-border);
 }
 .anti-monetization-banner__link:focus-visible {
   outline: 2px solid var(--ax-ring);
@@ -1876,10 +1583,10 @@
   color: var(--ax-text-primary);
   background: color-mix(in oklab, var(--foreground) 9%, transparent);
   border-color: var(--ax-border-default);
-  transform: translateY(-50%) rotate(90deg);
+  transform: translateY(-50%);
 }
 .anti-monetization-banner__dismiss:active {
-  transform: translateY(-50%) rotate(90deg) scale(0.92);
+  transform: translateY(-50%);
 }
 .anti-monetization-banner__dismiss:focus-visible {
   outline: 2px solid var(--ax-ring);
@@ -1906,27 +1613,6 @@
     transform: translateY(0);
   }
 }
-@keyframes anti-monetization-banner--sweep {
-  to {
-    background-position: 140% 0;
-  }
-}
-@keyframes anti-monetization-banner--breathe {
-  50% {
-    filter: drop-shadow(0 0 10px color-mix(in oklab, var(--ax-brand-primary) 80%, transparent));
-  }
-}
-@keyframes anti-monetization-banner--chip-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Móvil: el texto ocupa su propia línea (flex-basis 100%) y los chips bajan.
    En escritorio el banner sigue en una línea; no se toca su alto. */
 @media (max-width: 40rem) {
@@ -1954,11 +1640,9 @@
     top: 0.25rem;
     transform: none;
   }
-  .anti-monetization-banner__dismiss:hover {
-    transform: rotate(90deg);
-  }
+  .anti-monetization-banner__dismiss:hover,
   .anti-monetization-banner__dismiss:active {
-    transform: rotate(90deg) scale(0.92);
+    transform: none;
   }
 }
 
@@ -1968,12 +1652,6 @@
   .anti-monetization-banner__chip {
     animation: none;
     transition: none;
-  }
-  .anti-monetization-banner::after {
-    animation: none;
-    background-size: 100% 100%;
-    background-position: 0 0;
-    opacity: 0.35;
   }
 }
 

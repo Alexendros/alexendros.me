@@ -64,8 +64,8 @@ import {
 </Card>;
 ```
 
-- Elevación por luminosidad (`--ax-surface-100` sobre `--ax-surface-0`), sin
-  sombra pesada (solo inner-highlight).
+- Elevación por luminosidad (`--ax-surface-100` sobre `--ax-surface-0`). Sin
+  cristal y sin filete interior.
 - `asChild` permite envolver un elemento interactivo (p. ej. un enlace de
   tarjeta) conservando los estilos del sistema.
 
@@ -82,12 +82,10 @@ import { Input } from "@/components/ui/input";
 
 - Altura mínima de tap target (`h-11` en `default`).
 - Estados `focus-visible` (anillo de marca) y `disabled` consistentes.
-- Validación visual con `aria-invalid` (borde `--ax-danger-fg`).
+- Validación visual con `aria-invalid` (borde `--ds-danger`).
 
 ## Componentes existentes
 
-- `Popover` (`components/ui/popover.tsx`): `PopoverRoot`, `PopoverTrigger`,
-  `PopoverContent`.
 - `Sheet` (`components/ui/sheet.tsx`): `Sheet`, `SheetContent`,
   `SheetTrigger`.
 - `Separator` (`components/ui/separator.tsx`).
@@ -103,17 +101,15 @@ import { Input } from "@/components/ui/input";
 
 - Usa `Card` para contenedores genéricos reutilizables (listados, paneles,
   bloques de contenido) que no necesiten animaciones especiales.
-- Mantén `spot-card`, `opinion-featured__card` y `article-item` mientras
-  conserven su foco de luz e inner-highlight propios; su migración a `Card`
-  es opcional y fuera de esta unidad (no rediseñar layouts).
-- Regla: si una superficie necesita `trackPointer` o animación dedicada,
-  mantén la clase ad-hoc; en caso contrario, prefiere `Card`.
+- `spot-card` y `article-item` siguen como clases propias. Sin foco de luz
+  ni filete interior.
+- Prefiere `Card` cuando la superficie no necesita una clase de layout propia.
 
 ## Cuándo usar Input
 
 - Único campo de entrada actual: búsqueda global (`search-dialog`).
 - Para nuevos formularios o filtros, usar `Input` en lugar de `<input>` suelto.
-- Validación visual con `aria-invalid` (borde `--ax-danger-fg`).
+- Validación visual con `aria-invalid` (borde `--ds-danger`).
 
 ## Regla de oro
 

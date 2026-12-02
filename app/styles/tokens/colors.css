@@ -22,23 +22,11 @@
   /* Popover fuera de la escala de superficies. */
   --ax-popover: light-dark(oklch(1 0 0), oklch(0.21 0 0));
   --ax-popover-foreground: var(--ax-text-primary);
-  /* Atmósfera, croma 0. El acento no se retinta aquí. */
-  --ax-atmo-haze: light-dark(oklch(0.9 0 0), oklch(0.32 0 0));
-  --ax-atmo-velvet: light-dark(oklch(0.94 0 0), oklch(0.18 0 0));
-  --ax-atmo-vignette: light-dark(oklch(0.97 0 0), oklch(0.04 0 0));
   /* Acento latón. No es la tinta del botón. */
   --ax-accent: light-dark(oklch(0.48 0.12 85), oklch(0.76 0.12 85));
   --ax-accent-dim: light-dark(oklch(0.4 0.1 85), oklch(0.58 0.1 85));
   --ax-accent-bright: light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88));
   --ax-accent-fg: light-dark(oklch(1 0 0), oklch(0.12 0.014 50));
-  /* Paradas de color: light-dark() de color, no el gradiente entero. */
-  --ax-accent-shimmer: linear-gradient(
-    180deg,
-    light-dark(oklch(0.4 0.12 85), oklch(0.88 0.08 88)) 0%,
-    light-dark(oklch(0.48 0.12 85), oklch(0.78 0.11 85)) 38%,
-    light-dark(oklch(0.52 0.1 85), oklch(0.58 0.1 85)) 70%,
-    light-dark(oklch(0.44 0.1 85), oklch(0.74 0.11 85)) 100%
-  );
   /* Alias de marca. Siguen al acento. */
   --ax-brand-primary: var(--ax-accent);
   --ax-brand-primary-hc: var(--ax-accent); /* AA sobre surface-0: 9.20:1 */
@@ -78,44 +66,15 @@
   --ax-info-fg: light-dark(oklch(0.423 0.111 255), oklch(0.809 0.096 252));
   --ax-info-bg: light-dark(oklch(0.96 0.02 255), oklch(0.28 0.04 252));
   --ax-info-border: var(--ax-info-fg);
-  /* Vidrio, sombras y velo. --ax-scrim no cambia de tema. */
-  --ax-glass-bg: linear-gradient(
-    140deg,
-    light-dark(oklch(0 0 0 / 0.04), oklch(1 0 0 / 0.06)) 0%,
-    light-dark(oklch(0 0 0 / 0.015), oklch(1 0 0 / 0.02)) 50%,
-    light-dark(oklch(0 0 0 / 0.025), oklch(1 0 0 / 0.04)) 100%
-  );
-  --ax-glass-border: light-dark(oklch(0 0 0 / 0.06), oklch(1 0 0 / 0.08));
-  --ax-glass-blur: blur(20px) saturate(140%);
-  /* El claro cambia el largo, no solo el color. El valor vive una vez. */
-  --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
-  --ax-glass-shadow-light: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
+  /* Sombra corta y velo. --ax-scrim no cambia de tema. */
   --ax-shadow: 0 1px 2px light-dark(oklch(0.141 0 0 / 0.06), oklch(0 0 0 / 0.4));
   --ax-scrim: oklch(0 0 0 / 0.55); /* Velo del diálogo. Igual en claro y oscuro. */
-  --ax-shadow-overlay:
-    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.3)),
-    0 12px 32px -8px light-dark(oklch(0 0 0 / 0.15), oklch(0 0 0 / 0.5)),
-    0 0 0 1px var(--ax-border-default);
-  --ax-shadow-popover:
-    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.2)),
-    0 8px 24px -6px light-dark(oklch(0 0 0 / 0.12), oklch(0 0 0 / 0.4)),
-    0 0 0 1px var(--ax-border-default);
-  --ax-shadow-toast:
-    0 1px 2px 0 light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.25)),
-    0 10px 28px -6px light-dark(oklch(0 0 0 / 0.15), oklch(0 0 0 / 0.45)),
-    0 0 0 1px var(--ax-border-default);
-  --ax-shadow-inner-highlight: inset 0 1px 0 0 light-dark(oklch(1 0 0 / 0.3), oklch(1 0 0 / 0.04));
-  --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
-  --ax-shadow-glow-brand-light: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
-  --ax-shadow-glow-accent: var(--ax-shadow-glow-brand);
   --ax-ring-focus: 0 0 0 2px var(--ax-surface-0), 0 0 0 4px var(--ax-accent);
 }
 
 /* color-scheme elige la rama de light-dark(). El atributo gana al sistema. */
 [data-theme="light"] {
   color-scheme: light;
-  --ax-glass-shadow: var(--ax-glass-shadow-light);
-  --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
 }
 
 [data-theme="dark"] {
@@ -125,8 +84,6 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --ax-glass-shadow: var(--ax-glass-shadow-light);
-    --ax-shadow-glow-brand: var(--ax-shadow-glow-brand-light);
   }
 }
 
@@ -146,20 +103,10 @@
     --ax-surface-800: oklch(0.52 0 0);
     --ax-surface-900: oklch(0.56 0 0);
     --ax-popover: oklch(0.21 0 0);
-    --ax-atmo-haze: oklch(0.32 0 0);
-    --ax-atmo-velvet: oklch(0.18 0 0);
-    --ax-atmo-vignette: oklch(0.04 0 0);
     --ax-accent: oklch(0.76 0.12 85);
     --ax-accent-dim: oklch(0.58 0.1 85);
     --ax-accent-bright: oklch(0.88 0.08 88);
     --ax-accent-fg: oklch(0.12 0.014 50);
-    --ax-accent-shimmer: linear-gradient(
-      180deg,
-      oklch(0.88 0.08 88) 0%,
-      oklch(0.78 0.11 85) 38%,
-      oklch(0.58 0.1 85) 70%,
-      oklch(0.74 0.11 85) 100%
-    );
     --ax-text-primary: oklch(0.985 0 0);
     --ax-text-secondary: oklch(0.85 0 0);
     --ax-text-tertiary: oklch(0.712 0 0);
@@ -180,27 +127,8 @@
     --ax-danger-bg: oklch(0.3 0.05 31);
     --ax-info-fg: oklch(0.809 0.096 252);
     --ax-info-bg: oklch(0.28 0.04 252);
-    --ax-glass-bg: linear-gradient(
-      140deg,
-      oklch(1 0 0 / 0.06) 0%,
-      oklch(1 0 0 / 0.02) 50%,
-      oklch(1 0 0 / 0.04) 100%
-    );
-    --ax-glass-border: oklch(1 0 0 / 0.08);
-    --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 30px 80px -20px oklch(0 0 0 / 0.55);
     --ax-shadow: 0 1px 2px oklch(0 0 0 / 0.4);
     --ax-scrim: oklch(0 0 0 / 0.55);
-    --ax-shadow-overlay:
-      0 1px 2px 0 oklch(0 0 0 / 0.3), 0 12px 32px -8px oklch(0 0 0 / 0.5),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-popover:
-      0 1px 2px 0 oklch(0 0 0 / 0.2), 0 8px 24px -6px oklch(0 0 0 / 0.4),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-toast:
-      0 1px 2px 0 oklch(0 0 0 / 0.25), 0 10px 28px -6px oklch(0 0 0 / 0.45),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.04);
-    --ax-shadow-glow-brand: 0 0 56px color-mix(in oklab, var(--ax-accent) 32%, transparent);
   }
 
   [data-theme="light"] {
@@ -216,20 +144,10 @@
     --ax-surface-800: oklch(0.48 0 0);
     --ax-surface-900: oklch(0.36 0 0);
     --ax-popover: oklch(1 0 0);
-    --ax-atmo-haze: oklch(0.9 0 0);
-    --ax-atmo-velvet: oklch(0.94 0 0);
-    --ax-atmo-vignette: oklch(0.97 0 0);
     --ax-accent: oklch(0.48 0.12 85);
     --ax-accent-dim: oklch(0.4 0.1 85);
     --ax-accent-bright: oklch(0.4 0.12 85);
     --ax-accent-fg: oklch(1 0 0);
-    --ax-accent-shimmer: linear-gradient(
-      180deg,
-      oklch(0.4 0.12 85) 0%,
-      oklch(0.48 0.12 85) 38%,
-      oklch(0.52 0.1 85) 70%,
-      oklch(0.44 0.1 85) 100%
-    );
     --ax-text-primary: oklch(0.141 0 0);
     --ax-text-secondary: oklch(0.32 0 0);
     --ax-text-tertiary: oklch(0.442 0 0);
@@ -250,26 +168,7 @@
     --ax-danger-bg: oklch(0.96 0.02 27);
     --ax-info-fg: oklch(0.423 0.111 255);
     --ax-info-bg: oklch(0.96 0.02 255);
-    --ax-glass-bg: linear-gradient(
-      140deg,
-      oklch(0 0 0 / 0.04) 0%,
-      oklch(0 0 0 / 0.015) 50%,
-      oklch(0 0 0 / 0.025) 100%
-    );
-    --ax-glass-border: oklch(0 0 0 / 0.06);
-    --ax-glass-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 20px 50px -15px oklch(0 0 0 / 0.15);
     --ax-shadow: 0 1px 2px oklch(0.141 0 0 / 0.06);
     --ax-scrim: oklch(0 0 0 / 0.55);
-    --ax-shadow-overlay:
-      0 1px 2px 0 oklch(0 0 0 / 0.1), 0 12px 32px -8px oklch(0 0 0 / 0.15),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-popover:
-      0 1px 2px 0 oklch(0 0 0 / 0.08), 0 8px 24px -6px oklch(0 0 0 / 0.12),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-toast:
-      0 1px 2px 0 oklch(0 0 0 / 0.1), 0 10px 28px -6px oklch(0 0 0 / 0.15),
-      0 0 0 1px var(--ax-border-default);
-    --ax-shadow-inner-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.3);
-    --ax-shadow-glow-brand: 0 0 40px color-mix(in oklab, var(--ax-accent) 25%, transparent);
   }
 }

@@ -195,22 +195,21 @@ Lista cerrada. Solo estos usos leen `--ax-accent`, `--ax-accent-bright` o
 `--ax-accent-dim`. Acción y estado siguen a `--ax-primary` (tinta
 invertida), no al latón.
 
-| Uso                                    | Se queda en                         |
-| -------------------------------------- | ----------------------------------- |
-| `.nav-logo`                            | `--ax-accent`                       |
-| `.sheet-logo`                          | `--ax-accent`                       |
-| `.hero-name`, `.hero-eyebrow__dot`     | `--ax-accent`                       |
-| `.prose h2`                            | `--ax-accent`                       |
-| `.prose li::marker`                    | `--ax-accent-dim`                   |
-| `.prose a`, `.legal-doc a`             | `--ax-accent`                       |
-| `.prose blockquote`                    | `--ax-accent`                       |
-| `.manifiesto`                          | `--ax-accent`                       |
-| `.brand-link`                          | `--ax-accent`                       |
-| `Button` variante `link`               | `--ax-accent`                       |
-| `::selection`, `.hero-section::before` | `--ax-brand-primary`                |
-| `html { accent-color }`                | `--ax-accent`                       |
-| `mesh-bg.tsx`                          | `--ax-accent`, `--ax-accent-bright` |
-| `.fab-btn[data-state="copied"]`        | `--ax-accent`                       |
+| Uso                                | Se queda en          |
+| ---------------------------------- | -------------------- |
+| `.nav-logo`                        | `--ax-accent`        |
+| `.sheet-logo`                      | `--ax-accent`        |
+| `.hero-name`, `.hero-eyebrow__dot` | `--ax-accent`        |
+| `.prose h2`                        | `--ax-accent`        |
+| `.prose li::marker`                | `--ax-accent-dim`    |
+| `.prose a`, `.legal-doc a`         | `--ax-accent`        |
+| `.prose blockquote`                | `--ax-accent`        |
+| `.manifiesto`                      | `--ax-accent`        |
+| `.brand-link`                      | `--ax-accent`        |
+| `Button` variante `link`           | `--ax-accent`        |
+| `::selection`                      | `--ax-brand-primary` |
+| `html { accent-color }`            | `--ax-accent`        |
+| `.fab-btn[data-state="copied"]`    | `--ax-accent`        |
 
 El aviso de monetización no está en esta lista. Es un `ds-alert` opaco,
 con `ds-badge` y un botón de contorno. Sin barrido ni desenfoque.

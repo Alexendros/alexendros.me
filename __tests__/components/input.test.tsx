@@ -20,13 +20,15 @@ describe("Input", () => {
     expect(html).toContain('placeholder="Buscar"');
   });
 
-  it("consume exclusivamente tokens --ax-* (sin colores/spacing/radii hardcodeados)", () => {
+  it("consume tokens del manual, sin filete interior ni colores sueltos", () => {
     const html = htmlOf(<Input />);
-    expect(html).toContain("var(--ax-border-default)");
-    expect(html).toContain("var(--ax-surface-0)");
-    expect(html).toContain("var(--ax-text-primary)");
-    expect(html).toContain("var(--ax-radius-md)");
-    expect(html).toContain("var(--ax-ring)");
+    expect(html).toContain("ds-input");
+    expect(html).toContain("var(--ds-input)");
+    expect(html).toContain("var(--ds-background)");
+    expect(html).toContain("var(--ds-foreground)");
+    expect(html).toContain("var(--ds-radius)");
+    expect(html).toContain("var(--ds-ring)");
+    expect(html).not.toContain("ax-shadow-inner-highlight");
     expect(html).not.toContain("ax-ring-focus");
     expect(html).not.toMatch(/oklch\(/);
     expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
@@ -36,7 +38,7 @@ describe("Input", () => {
     const html = htmlOf(<Input />);
     expect(html).toContain("focus-visible:outline-2");
     expect(html).toContain("focus-visible:outline-offset-2");
-    expect(html).toContain("focus-visible:[outline-color:var(--ax-ring)]");
+    expect(html).toContain("focus-visible:[outline-color:var(--ds-ring)]");
     expect(html).not.toContain("outline-none");
   });
 
@@ -50,7 +52,7 @@ describe("Input", () => {
 
   it("estado inválido usa el token de peligro para el borde", () => {
     const html = htmlOf(<Input aria-invalid="true" />);
-    expect(html).toContain("aria-invalid:border-[var(--ax-danger-fg)]");
+    expect(html).toContain("aria-invalid:border-[var(--ds-danger)]");
   });
 
   it("soporta type y es elemento nativo (teclado/accesibilidad nativos)", () => {
@@ -63,7 +65,7 @@ describe("Input", () => {
     const html = htmlOf(<Input className="max-w-xs" />);
     expect(html).toContain("max-w-xs");
     expect(html).toContain("focus-visible:outline-2");
-    expect(html).toContain("var(--ax-ring)");
+    expect(html).toContain("var(--ds-ring)");
   });
 
   it("variante size sm reduce la altura", () => {
@@ -75,9 +77,9 @@ describe("Input", () => {
   it("inputVariants es exportable y produce clases base", async () => {
     const { inputVariants } = await import("@/components/ui/input");
     const classes = inputVariants({ size: "default" });
-    expect(classes).toContain("var(--ax-border-default)");
+    expect(classes).toContain("var(--ds-input)");
     expect(classes).toContain("focus-visible:outline-2");
-    expect(classes).toContain("var(--ax-ring)");
+    expect(classes).toContain("var(--ds-ring)");
     expect(classes).not.toContain("ax-ring-focus");
   });
 });
