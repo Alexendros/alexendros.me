@@ -106,14 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.16.2</strong> (2026-12-01)</summary>
+<summary><strong>v0.17.0</strong> (2026-12-02)</summary>
 
-## [0.16.2] — 2026-12-01
+## [0.17.0] — 2026-12-02
 
 ### Cambiado
 
-- Next 16.4.6, Node 24 y pnpm 11.8.0 en lugar de npm.
-- El nombre accesible del atajo de búsqueda y del selector de idioma incluye el texto visible.
+- El sitio consume VisualManual v0.2.0: hojas vendidas, clases `ds-*`, claro y oscuro, sin acento. El contenido se queda.
 
 </details>
 <!-- RELEASE_SECTION_END -->

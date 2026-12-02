@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.17.0] — 2026-12-02
+
+### Cambiado
+
+- El sitio consume VisualManual v0.2.0: hojas vendidas, clases `ds-*`, claro y oscuro, sin acento. El contenido se queda.
+
 ## [0.16.2] — 2026-12-01
 
 ### Cambiado
