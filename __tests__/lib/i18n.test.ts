@@ -14,6 +14,16 @@ function resolveFromDict(dict: Dict, path: string): unknown {
   return current ?? path;
 }
 
+describe("nav product link label in name", () => {
+  it("includes the visible word in both locales", () => {
+    for (const dict of [es, en] as const) {
+      const visible = String(resolveFromDict(dict, "nav.productos")).toLowerCase();
+      const name = String(resolveFromDict(dict, "nav.productosLabel")).toLowerCase();
+      expect(name).toContain(visible);
+    }
+  });
+});
+
 describe("i18n dictionaries (es / en parity)", () => {
   it("have identical key sets", () => {
     const collectKeys = (obj: unknown, prefix = ""): string[] => {

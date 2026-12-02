@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.0</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.1</strong> (2026-12-02)</summary>
 
-## [0.18.0] — 2026-12-02
+## [0.18.1] — 2026-12-02
 
-### Cambiado
+### Corregido
 
-- El botón principal sigue a `ds-button`: el hover solo cambia el fondo. Sin barrido de brillo, sin halo y sin aplastado. La flecha no se mueve y el contorno no tiñe el borde. El texto se queda.
+- En inglés, el nombre accesible del enlace «Products» incluye esa palabra.
 
 </details>
 <!-- RELEASE_SECTION_END -->

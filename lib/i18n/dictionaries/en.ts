@@ -10,7 +10,7 @@ const en: TranslationDict = {
     biografia: "(Auto)biography",
     opinion: "Opinion",
     productos: "Products",
-    productosLabel: "Product hub — alexendros.dev",
+    productosLabel: "Products — product hub on alexendros.dev",
     menuLabel: "Open menu",
     menuCloseLabel: "Close menu",
     navLabel: "Main navigation",
