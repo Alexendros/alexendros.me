@@ -13,6 +13,17 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.18.8] — 2026-12-02
+
+### Cambiado
+
+- Una sola gramática visual sobre VisualManual: botón, FAB y aviso sin cromo que luego se anulaba; icono público en oklch.
+
+### Eliminado
+
+- Rutas `/fonts` y `/og` del service worker y de `vercel.json` (ya no existen en `public/`).
+- Adaptador IndexedDB / `idb-keyval`, keyframes accordion, scripts de auditoría sin llamador y parches `git apply` obsoletos.
+
 ## [0.18.7] — 2026-12-02
 
 ### Cambiado

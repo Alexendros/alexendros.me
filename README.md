@@ -106,13 +106,18 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.7</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.8</strong> (2026-12-02)</summary>
 
-## [0.18.7] — 2026-12-02
+## [0.18.8] — 2026-12-02
 
 ### Cambiado
 
-- Una sola plantilla para el ítem RSS/Atom. Los tests fijan la paridad de patrones del service worker con `public/sw.js`.
+- Una sola gramática visual sobre VisualManual: botón, FAB y aviso sin cromo que luego se anulaba; icono público en oklch.
+
+### Eliminado
+
+- Rutas `/fonts` y `/og` del service worker y de `vercel.json` (ya no existen en `public/`).
+- Adaptador IndexedDB / `idb-keyval`, keyframes accordion, scripts de auditoría sin llamador y parches `git apply` obsoletos.
 
 </details>
 <!-- RELEASE_SECTION_END -->
