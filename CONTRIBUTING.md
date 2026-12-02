@@ -28,7 +28,7 @@ Usamos las siguientes herramientas:
 
 ```bash
 nvm use && pnpm install --frozen-lockfile
-pnpm test
+pnpm run test:e2e
 ```
 
 ## Flujo de trabajo
@@ -44,7 +44,6 @@ pnpm test
 
 ```bash
 pnpm run typecheck && pnpm run lint && pnpm run format:check
-pnpm run test -- --coverage
 pnpm run build && pnpm run smoke
 pnpm run test:e2e
 ```
