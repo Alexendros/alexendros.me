@@ -174,7 +174,7 @@ export default function PrivacidadPage() {
           control competente conforme a los artículos 33 y 34 del RGPD.
         </p>
         <p>
-          <em>Última actualización: septiembre de 2026.</em>
+          <em>Última actualización: diciembre de 2026.</em>
         </p>
       </section>
     </>

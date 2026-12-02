@@ -25,7 +25,7 @@
 1. Preferible: [GitHub Security Advisory](https://github.com/Soluciones-Alexendros/website-alexendrosme/security/advisories/new).
 2. Alternativa: correo privado a security@alexendros.me. Cifra el mensaje con
    la clave PGP publicada en el directorio Web Key Directory
-   (PENDIENTE_PUBLICAR_WKD, accesible vía
+   (Publicada en WKD, accesible vía
    `gpg --auto-key-locate wkd --locate-key security@alexendros.me`).
 
 Incluye en el reporte:
