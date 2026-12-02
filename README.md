@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.1</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.2</strong> (2026-12-02)</summary>
 
-## [0.18.1] — 2026-12-02
+## [0.18.2] — 2026-12-02
 
 ### Corregido
 
-- En inglés, el nombre accesible del enlace «Products» incluye esa palabra.
+- El velo del menú móvil sigue al diálogo del manual: scrim plano, sin desenfoque. El cajón se queda.
 
 </details>
 <!-- RELEASE_SECTION_END -->
