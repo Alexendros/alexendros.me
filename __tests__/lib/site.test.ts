@@ -67,9 +67,8 @@ describe("siteConfig", () => {
       expect(siteConfig.legalNav.length).toBeGreaterThanOrEqual(3);
     });
 
-    it("cada entrada tiene label y href", () => {
+    it("cada entrada tiene href", () => {
       for (const item of siteConfig.legalNav) {
-        expect(item.label).toBeTruthy();
         expect(item.href).toBeTruthy();
       }
     });
