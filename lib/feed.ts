@@ -26,6 +26,38 @@ function escapeXml(unsafe: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function itemUrl(site: FeedSite, type: CollectionType, slug: string): string {
+  return `${site.url}/${type}/${slug}`;
+}
+
+function itemDescription(frontmatter: Frontmatter): string {
+  return frontmatter.description ?? frontmatter.title;
+}
+
+function rssItemXml(url: string, frontmatter: Frontmatter): string {
+  const description = itemDescription(frontmatter);
+  const pubDate = new Date(frontmatter.date).toUTCString();
+  return `    <item>
+      <title>${escapeXml(frontmatter.title)}</title>
+      <link>${escapeXml(url)}</link>
+      <description>${escapeXml(description)}</description>
+      <pubDate>${pubDate}</pubDate>
+      <guid isPermaLink="true">${escapeXml(url)}</guid>
+    </item>`;
+}
+
+function atomEntryXml(url: string, frontmatter: Frontmatter): string {
+  const description = itemDescription(frontmatter);
+  const updated = new Date(frontmatter.date).toISOString();
+  return `  <entry>
+    <title>${escapeXml(frontmatter.title)}</title>
+    <link href="${escapeXml(url)}" />
+    <id>${escapeXml(url)}</id>
+    <updated>${updated}</updated>
+    <summary>${escapeXml(description)}</summary>
+  </entry>`;
+}
+
 export function generateFeeds({ site, collections }: FeedOptions): { rss: string; atom: string } {
   const items = (Object.entries(collections) as [CollectionType, FeedItem[]][])
     .flatMap(([type, list]) => list.map((item) => ({ type, item })))
@@ -38,33 +70,11 @@ export function generateFeeds({ site, collections }: FeedOptions): { rss: string
   const lastBuildIso = new Date().toISOString();
 
   const rssItems = items
-    .map(({ type, item }) => {
-      const url = `${site.url}/${type}/${item.slug}`;
-      const description = item.frontmatter.description ?? item.frontmatter.title;
-      const pubDate = new Date(item.frontmatter.date).toUTCString();
-      return `    <item>
-      <title>${escapeXml(item.frontmatter.title)}</title>
-      <link>${escapeXml(url)}</link>
-      <description>${escapeXml(description)}</description>
-      <pubDate>${pubDate}</pubDate>
-      <guid isPermaLink="true">${escapeXml(url)}</guid>
-    </item>`;
-    })
+    .map(({ type, item }) => rssItemXml(itemUrl(site, type, item.slug), item.frontmatter))
     .join("\n");
 
   const atomItems = items
-    .map(({ type, item }) => {
-      const url = `${site.url}/${type}/${item.slug}`;
-      const description = item.frontmatter.description ?? item.frontmatter.title;
-      const updated = new Date(item.frontmatter.date).toISOString();
-      return `  <entry>
-    <title>${escapeXml(item.frontmatter.title)}</title>
-    <link href="${escapeXml(url)}" />
-    <id>${escapeXml(url)}</id>
-    <updated>${updated}</updated>
-    <summary>${escapeXml(description)}</summary>
-  </entry>`;
-    })
+    .map(({ type, item }) => atomEntryXml(itemUrl(site, type, item.slug), item.frontmatter))
     .join("\n");
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
@@ -101,18 +111,7 @@ function collectionFeedRss(
 ): string {
   const lastBuildDate = new Date().toUTCString();
   const rssItems = items
-    .map((item) => {
-      const url = `${site.url}/${type}/${item.slug}`;
-      const description = item.frontmatter.description ?? item.frontmatter.title;
-      const pubDate = new Date(item.frontmatter.date).toUTCString();
-      return `    <item>
-      <title>${escapeXml(item.frontmatter.title)}</title>
-      <link>${escapeXml(url)}</link>
-      <description>${escapeXml(description)}</description>
-      <pubDate>${pubDate}</pubDate>
-      <guid isPermaLink="true">${escapeXml(url)}</guid>
-    </item>`;
-    })
+    .map((item) => rssItemXml(itemUrl(site, type, item.slug), item.frontmatter))
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -137,18 +136,7 @@ function collectionFeedAtom(
 ): string {
   const lastBuildIso = new Date().toISOString();
   const atomItems = items
-    .map((item) => {
-      const url = `${site.url}/${type}/${item.slug}`;
-      const description = item.frontmatter.description ?? item.frontmatter.title;
-      const updated = new Date(item.frontmatter.date).toISOString();
-      return `  <entry>
-    <title>${escapeXml(item.frontmatter.title)}</title>
-    <link href="${escapeXml(url)}" />
-    <id>${escapeXml(url)}</id>
-    <updated>${updated}</updated>
-    <summary>${escapeXml(description)}</summary>
-  </entry>`;
-    })
+    .map((item) => atomEntryXml(itemUrl(site, type, item.slug), item.frontmatter))
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
