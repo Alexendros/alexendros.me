@@ -62,11 +62,6 @@ a.spot-card.ds-card {
   background: var(--ds-scrim);
 }
 
-.spot-card:hover,
-.spot-card:focus-visible {
-  transform: none;
-}
-
 .segment {
   display: inline-flex;
   align-items: stretch;
@@ -111,33 +106,12 @@ dialog.search-dialog.ds-dialog {
   border-color: transparent;
   background: var(--ds-primary);
   color: var(--ds-primary-foreground);
-  box-shadow: none;
-  transform: none;
 }
 
 .ds-button.fab-btn:hover,
 .ds-button.fab-btn:active {
   background: var(--ds-primary-hover);
   border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-
-.ds-button.fab-btn:hover svg,
-.ds-button.fab-btn svg {
-  transform: none;
-}
-
-/* El botón del manual solo cambia el fondo. Sin barrido, halo ni aplastado. */
-[data-slot="button"].ds-button:hover,
-[data-slot="button"].ds-button:active {
-  box-shadow: none;
-  transform: none;
-}
-
-[data-slot="button"].ds-button--outline:hover,
-[data-slot="button"].ds-button--outline:active {
-  border-color: var(--ds-border);
 }
 
 .ds-button--ghost.fab-btn,
@@ -183,7 +157,7 @@ dialog.search-dialog.ds-dialog {
   color: var(--ds-foreground);
 }
 
-/* Aviso de monetización: el manual usa ds-alert opaco, sin cristal ni barrido. */
+/* Aviso: layout de producto sobre ds-alert opaco. */
 .anti-monetization-banner.ds-alert {
   max-width: none;
   padding: 0;
@@ -192,8 +166,6 @@ dialog.search-dialog.ds-dialog {
   border-radius: 0;
   background: var(--ds-background);
   color: var(--ds-foreground);
-  box-shadow: none;
-  animation: none;
 }
 
 /* Regla aparte: el compilador se queda el prefijo -webkit y tira el estándar si van juntas. */
@@ -201,68 +173,10 @@ dialog.search-dialog.ds-dialog {
   backdrop-filter: none;
 }
 
-.anti-monetization-banner.ds-alert::after {
-  content: none;
-  animation: none;
-}
-
-.anti-monetization-banner.ds-alert .anti-monetization-banner__icon,
-.anti-monetization-banner.ds-alert .anti-monetization-banner__chip {
-  animation: none;
-}
-
 .anti-monetization-banner.ds-alert .anti-monetization-banner__icon {
   width: 1rem;
   height: 1rem;
   color: var(--ds-foreground);
-  filter: none;
-}
-
-.anti-monetization-banner.ds-alert .anti-monetization-banner__text {
-  margin: 0;
-  color: var(--ds-foreground);
-}
-
-.anti-monetization-banner.ds-alert .anti-monetization-banner__text strong {
-  color: inherit;
-}
-
-.anti-monetization-banner__chip.ds-badge {
-  border: 0;
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-secondary);
-  color: var(--ds-secondary-foreground);
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-sm);
-  font-weight: var(--ds-weight-medium);
-  letter-spacing: 0;
-  box-shadow: none;
-}
-
-a.anti-monetization-banner__link.ds-button {
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius);
-  background: transparent;
-  color: var(--ds-foreground);
-  box-shadow: none;
-  transform: none;
-  min-height: var(--ds-control-height-sm);
-  font-weight: var(--ds-weight-medium);
-}
-
-a.anti-monetization-banner__link.ds-button:hover,
-a.anti-monetization-banner__link.ds-button:active {
-  background: var(--ds-wash);
-  border-color: var(--ds-border);
-  color: var(--ds-foreground);
-  transform: none;
-  box-shadow: none;
-}
-
-a.anti-monetization-banner__link.ds-button .anti-monetization-banner__link-icon,
-a.anti-monetization-banner__link.ds-button:hover .anti-monetization-banner__link-icon {
-  color: currentColor;
-  transform: none;
 }
 
 .anti-monetization-banner__dismiss.ds-button {

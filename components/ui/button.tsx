@@ -4,14 +4,13 @@ import { Slot } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
-/* Button · Patrón axds §8.2
-   - Hover y active de default/destructive: token sólido, sin mezcla con blanco
-   - Focus-visible: outline 2px solid var(--ax-ring), offset 2px
-   - Radius: --ax-radius-md
-   - Transitions: --ax-duration-fast --ax-ease-out-expo */
+/* Button · gramática VisualManual + API de variantes
+   - Hover default/destructive: solo cambio de fondo (token sólido)
+   - Focus-visible: outline 2px, offset 2px, --ax-ring
+   - Sin sombra ni transform en la transición */
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-md)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo),transform_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center [border-radius:var(--ax-radius-md)] border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none [transition:background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),color_var(--ax-duration-fast)_var(--ax-ease-out-expo),border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -20,7 +19,7 @@ const buttonVariants = cva(
         outline:
           "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:[background:color-mix(in_oklab,var(--secondary)_92%,white_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
           "bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
