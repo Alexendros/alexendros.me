@@ -5,10 +5,7 @@ export const NAV_CACHE = `ax-nav-${CACHE_VERSION}`;
 export { CACHE_VERSION };
 
 /** Exported for tests that assert SW ↔ strategy parity. */
-export const STATIC_PATTERNS = [
-  /^\/_next\/static\//,
-  /^\/search-index\.json$/,
-];
+export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/search-index\.json$/];
 
 /** Exported for tests that assert SW ↔ strategy parity. */
 export const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/];
