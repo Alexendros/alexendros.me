@@ -443,7 +443,10 @@ jobs:
             }
 
       - name: Enable auto-merge
-        if: steps.check-all.outputs.all-passed == 'true'
+        # Draft PRs cannot enable auto-merge; skip until marked ready for review.
+        if: >-
+          steps.check-all.outputs.all-passed == 'true'
+          && github.event.pull_request.draft == false
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
