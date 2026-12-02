@@ -73,8 +73,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfaf6" },
-    { media: "(prefers-color-scheme: dark)", color: "#141016" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#090909" },
   ],
   colorScheme: "dark light",
 };
@@ -100,9 +100,9 @@ body{background:var(--ds-background, var(--ax-surface-0));color:var(--ds-foregro
 html{--ax-banner-offset:0px}
 html[data-ax-banner="1"]{--ax-banner-offset:3.25rem}
 body{padding-top:var(--ax-banner-offset)}
-.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;height:3.5rem;border-bottom:1px solid var(--ax-separator);background:color-mix(in oklab, var(--background) 88%, transparent)}
-@media(min-width:40rem){.site-nav{height:4rem}html[data-ax-banner="1"]{--ax-banner-offset:3.5rem}}
-.site-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:100%;max-width:48rem}
+.site-nav{position:sticky;top:var(--ax-banner-offset);z-index:var(--ax-z-sticky);width:100%;min-height:3.5rem;border-bottom:1px solid var(--ds-separator, var(--ax-separator));background:var(--ds-background, var(--ax-surface-0))}
+@media(min-width:40rem){.site-nav{min-height:4rem}html[data-ax-banner="1"]{--ax-banner-offset:3.5rem}}
+.site-nav__inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;min-height:3.5rem;max-width:72rem;padding-block:.25rem}
 .site-nav__links{display:none;align-items:center;gap:.5rem}
 @media(min-width:48rem){.site-nav__links{display:flex}}
 .site-nav__link{position:relative;display:inline-flex;align-items:center;min-height:var(--ax-tap-target);padding:.5rem .75rem;border-radius:var(--ax-radius-md);font-size:var(--text-sm);font-weight:500;color:var(--muted-foreground);text-decoration:none}
@@ -114,7 +114,7 @@ body{padding-top:var(--ax-banner-offset)}
 @media(min-width:48rem){.main-content{padding-bottom:0}}
 .desktop-only{display:none}@media(min-width:48rem){.desktop-only{display:inline-flex;align-items:center;gap:.375rem}}
 .mobile-only{display:block}@media(min-width:48rem){.mobile-only{display:none}}
-.theme-toggle-trigger{min-height:var(--ax-tap-target,2.75rem);min-width:var(--ax-tap-target,2.75rem)}
+.segment{display:inline-flex;align-items:stretch;height:2rem;border:1px solid var(--ds-border, currentColor);border-radius:999px;background:transparent}.segment button{height:100%;min-height:0;padding:0 .75rem;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.8rem}.segment button[aria-pressed=true]{background:var(--ds-primary, var(--foreground));color:var(--ds-primary-foreground, var(--background))}
 h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;line-height:.98;text-wrap:balance;color:var(--ds-foreground, var(--ax-text-primary));-webkit-text-fill-color:var(--ds-foreground, var(--ax-text-primary));background:none}
 @keyframes hero-fade-in{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hero-animate{animation:none;opacity:1;transform:none}}`,
@@ -123,8 +123,8 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
 
         {/* PWA: manifest + apple touch icon */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#fcfaf6" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#141016" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="mobile-web-app-capable" content="yes" />

@@ -33,8 +33,7 @@ test.describe("hreflang + /en locale tree", () => {
       "Locale toggle is not reliably clickable in the mobile-sm chrome",
     );
     await page.goto("/opinion");
-    await page.getByRole("button", { name: /idioma|language|locale/i }).click();
-    await page.getByRole("menuitemradio", { name: "English" }).click();
+    await page.getByRole("button", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en\/opinion\/?$/);
   });
 });

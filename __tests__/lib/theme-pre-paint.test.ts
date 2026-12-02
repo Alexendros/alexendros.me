@@ -26,6 +26,11 @@ describe("prePaintScriptString", () => {
     expect(SCRIPT).toContain("setAttribute('data-theme',m)");
   });
 
+  it("records the choice separately from the resolved theme", () => {
+    expect(SCRIPT).toContain("setAttribute('data-theme-choice',t)");
+    expect(SCRIPT).toContain("setAttribute('data-theme-choice','system')");
+  });
+
   it("queries prefers-color-scheme: light for the user-system default", () => {
     expect(SCRIPT).toContain("(prefers-color-scheme: light)");
   });

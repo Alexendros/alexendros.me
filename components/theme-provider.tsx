@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
+import { writeThemeCookie } from "@/lib/theme-cookie";
 
 type Theme = "light" | "dark" | "system";
 
@@ -22,12 +23,13 @@ const ThemeContext = createContext<ThemeContextType>({
   setTheme: () => {},
 });
 
-function applyResolvedTheme(resolved: "light" | "dark", animate: boolean) {
+function applyResolvedTheme(choice: Theme, resolved: "light" | "dark", animate: boolean) {
   const apply = () => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(resolved);
     root.setAttribute("data-theme", resolved);
+    root.setAttribute("data-theme-choice", choice);
   };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const doc = document as Document & {
@@ -71,7 +73,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const animate = !skipNextTransition.current;
     skipNextTransition.current = false;
-    applyResolvedTheme(resolved, animate);
+    applyResolvedTheme(theme, resolved, animate);
+    writeThemeCookie({
+      theme,
+      reduce: document.documentElement.getAttribute("data-reduce") === "true",
+    });
 
     setResolvedTheme(resolved);
     try {
@@ -87,7 +93,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
     const handleChange = () => {
       const resolved = mediaQuery.matches ? "light" : "dark";
-      applyResolvedTheme(resolved, true);
+      applyResolvedTheme("system", resolved, true);
       setResolvedTheme(resolved);
     };
 

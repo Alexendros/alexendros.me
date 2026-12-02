@@ -100,10 +100,13 @@ const es: TranslationDict = {
     light: "Claro",
     dark: "Oscuro",
     ariaLabel: "Tema actual: {theme}. Cambiar tema.",
+    groupLabel: "Tema",
+    announced: "Tema: {theme}.",
   },
 
   localeToggle: {
     ariaLabel: "Idioma actual: {locale}. Cambiar idioma.",
+    groupLabel: "Idioma",
   },
 
   collection: {

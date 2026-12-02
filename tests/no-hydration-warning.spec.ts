@@ -7,7 +7,7 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
  * mutate `<html>` (class + data-theme) BEFORE React hydrates and React
  * will emit a hydration warning into the console. This test catches
  * that — and any other hydration/server/client-text mismatches — under
- * a stress of 10 rapid theme toggles in well under 1 second.
+ * a stress of 10 rapid theme-segment presses in well under 1 second.
  *
  * The regex is intentionally tight (does NOT match the broader
  * `/hydrat|server|client/i` from the original brief because that broad
@@ -23,9 +23,8 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
  *   body in a silent try/catch; if it ever stops mutating, no warning
  *   fires, and this test passes regardless of suppressHydrationWarning).
  *   That second coverage pillar lives in `__tests__/lib/theme-pre-paint.test.ts`.
- * - Popover UX correctness (open/close transitions, focus management,
- *   forceMount wiring) is intentionally OUT of scope here — see
- *   `tests/landing.spec.ts` and `tests/a11y.spec.ts`.
+ * - The theme segment is three pressed buttons. Popover UX is out of
+ *   scope here.
  */
 
 const HYDRATION_REGEX = /(hydration|did not match|Text content does not match|server HTML)/i;
@@ -74,31 +73,13 @@ test.describe("no-hydration-warning · regression guard", () => {
     // either way.
     await expect(page.locator("html")).toHaveAttribute("data-theme", /dark|light/);
 
-    const trigger = page.locator(".theme-toggle-trigger").first();
-    // Use raw role locator instead of getByRole to avoid visibility filtering
-    // when PopoverContent has forceMount (elements stay in DOM but hidden).
-    const menuItems = page.locator('[role="menuitemradio"]');
+    const choices = page.locator('.segment[aria-label="Tema"] button');
+    await expect(choices).toHaveCount(3);
 
-    // Warm-up click: confirms the popover opens & closes correctly and
-    // primes `isLoaded=true` so the storage + cookie writes actually
-    // happen during the stress loop below.
-    await trigger.click();
-    await expect(menuItems.first()).toBeVisible();
-    await menuItems.first().click();
-
-    // Stress: 10 rapid cycles through system/light/dark.
-    // The `click({ force: true })` bypasses Playwright's stability +
-    // actionability wait because Radix Popover animates the menu
-    // portal (~150ms transition) between close and re-open, which makes
-    // standard stability checks timeout during the burst loop. This
-    // intentionally narrows the test's scope: popover UX (open/close
-    // transitions, focus management, forceMount wiring) is covered by
-    // tests/landing.spec.ts and tests/a11y.spec.ts — here we ONLY want
-    // to catch hydration / server-html / client-text mismatch warnings
-    // emitted by React during this stress burst.
+    // Stress: 10 rapid presses across Claro / Oscuro / Sistema.
+    // The segment is always visible, so there is no popover to wait on.
     for (let i = 0; i < 10; i++) {
-      await trigger.click({ force: true });
-      await menuItems.first().click({ force: true });
+      await choices.nth(i % 3).click();
     }
 
     await page.waitForTimeout(500);

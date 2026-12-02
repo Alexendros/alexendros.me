@@ -48,6 +48,45 @@ body::before,
 [data-slot="card"].ds-card,
 a.spot-card.ds-card {
   max-width: none;
+  background: var(--ds-card);
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--ds-control-height-sm);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-background);
+}
+
+.segment button {
+  min-height: 0;
+  height: 100%;
+  min-width: 2rem;
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--ds-muted-foreground);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+}
+
+.segment button[aria-pressed="true"] {
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+}
+
+.segment button:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-ring);
+  outline-offset: var(--ds-focus-offset);
 }
 
 dialog.search-dialog.ds-dialog {
