@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
    - Variantes de tamaño vía cva, alineadas con Button. */
 
 const inputVariants = cva(
-  "flex w-full min-w-0 rounded-[var(--ax-radius-md)] border border-[var(--ax-border-default)] bg-[var(--ax-surface-0)] text-[var(--ax-text-primary)] shadow-[var(--ax-shadow-inner-highlight)] [transition:border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),box-shadow_var(--ax-duration-base)_var(--ax-ease-out-expo)] file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-[var(--ax-text-primary)] placeholder:text-[var(--ax-text-tertiary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--ax-danger-fg)]",
+  "ds-input flex w-full min-w-0 rounded-[var(--ds-radius)] border border-[var(--ds-input)] bg-[var(--ds-background)] text-[var(--ds-foreground)] [transition:border-color_var(--ax-duration-fast)_var(--ax-ease-out-expo),background-color_var(--ax-duration-fast)_var(--ax-ease-out-expo)] file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-[var(--ds-foreground)] placeholder:text-[var(--ds-muted-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ds-ring)] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--ds-danger)]",
   {
     variants: {
       size: {
@@ -36,7 +36,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         data-slot="input"
         data-size={size ?? "default"}
-        className={cn("ds-input", inputVariants({ size, className }))}
+        className={cn(inputVariants({ size, className }))}
         {...props}
       />
     );

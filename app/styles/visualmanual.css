@@ -26,23 +26,13 @@
   --ax-accent-dim: var(--ds-muted-foreground);
   --ax-accent-bright: var(--ds-foreground);
   --ax-accent-fg: var(--ds-background);
-  --ax-accent-shimmer: none;
   --ax-border-focus: var(--ds-ring);
-  --ax-shadow-glow-brand: none;
-  --ax-shadow-glow-brand-light: none;
   --ax-ring-focus: 0 0 0 2px var(--ds-background), 0 0 0 4px var(--ds-ring);
 }
 
 body {
   background: var(--ds-background);
   color: var(--ds-foreground);
-}
-
-body::before,
-.hero-section::before,
-.spot-card::before,
-.article-item::before {
-  content: none;
 }
 
 [data-slot="card"].ds-card,
@@ -153,15 +143,6 @@ dialog.search-dialog.ds-dialog {
 [data-slot="button"].ds-button--outline:hover,
 [data-slot="button"].ds-button--outline:active {
   border-color: var(--ds-border);
-}
-
-[data-slot="button"].ds-button:hover .btn-arrow,
-[data-slot="button"].ds-button .btn-arrow {
-  transform: none;
-}
-
-[data-slot="button"].ds-button.btn-sheen::after {
-  content: none;
 }
 
 .ds-button--ghost.fab-btn,

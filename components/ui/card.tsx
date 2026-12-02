@@ -15,8 +15,6 @@ const cardVariants = cva(
     variants: {
       variant: {
         default: "",
-        glass:
-          "bg-[var(--ax-glass-bg)] border-[var(--ax-glass-border)] [backdrop-filter:var(--ax-glass-blur)]",
       },
       size: {
         default: "gap-6 py-6",

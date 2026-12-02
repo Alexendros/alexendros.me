@@ -31,13 +31,10 @@
   }
 
   /* ── Hide UI chrome ────────────────────────────────── */
-  body::before,
   .site-nav,
   .site-footer,
   .anti-monetization-banner,
   .contact-fab,
-  .mesh-canvas,
-  .atm,
   .toc,
   .toc-mobile,
   canvas:not(.prose canvas),

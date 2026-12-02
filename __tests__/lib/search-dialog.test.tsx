@@ -241,7 +241,7 @@ describe("SearchDialog dialog nativo", () => {
 
   it("declara el velo y oculta el diálogo cerrado", () => {
     const css = readFileSync(join(process.cwd(), "app/styles/components.css"), "utf8");
-    expect(css).toMatch(/\.search-dialog::backdrop\s*\{[^}]*background:\s*var\(--ax-scrim\)/);
+    expect(css).toMatch(/\.search-dialog::backdrop\s*\{[^}]*background:\s*var\(--ds-scrim\)/);
     expect(css).toMatch(/\.search-dialog:not\(\[open\]\)\s*\{[^}]*display:\s*none/);
   });
 

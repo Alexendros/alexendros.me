@@ -30,14 +30,6 @@ function formatDate(dateStr: string, locale: string) {
 
 const PRINCIPLE_ICONS = { atencion: Eye, soberania: KeyRound, protocolos: Network } as const;
 
-/** Publica la posición del puntero en --mx/--my para el foco de luz de la tarjeta (CSS puro). */
-function trackPointer(e: React.PointerEvent<HTMLElement>) {
-  const el = e.currentTarget;
-  const rect = el.getBoundingClientRect();
-  el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-  el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-}
-
 export function HomeContent({ latestArticles }: HomeContentProps) {
   const { t, locale } = useI18n();
   const prefix = useLocalePrefix();
@@ -79,22 +71,14 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
         <div className="cluster">
           <Button asChild>
             <a href={`mailto:${siteConfig.contact.email}`}>
-              <Mail
-                data-icon="inline-start"
-                className="btn-arrow btn-arrow--mail"
-                aria-hidden="true"
-              />
+              <Mail data-icon="inline-start" aria-hidden="true" />
               {t("hero.ctaContact")}
             </a>
           </Button>
           <Button variant="outline" asChild>
             <a href="#biografia">
               {t("hero.ctaAbout")}
-              <ArrowDown
-                data-icon="inline-end"
-                className="btn-arrow btn-arrow--down"
-                aria-hidden="true"
-              />
+              <ArrowDown data-icon="inline-end" aria-hidden="true" />
             </a>
           </Button>
         </div>
@@ -196,7 +180,6 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
                   <Link
                     href={withLocalePrefix(prefix, `/${article.type}/${article.slug}`)}
                     className="article-item"
-                    onPointerMove={trackPointer}
                   >
                     <time dateTime={article.frontmatter.date} className="ds-caption">
                       {formatDate(article.frontmatter.date, locale)}

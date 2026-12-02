@@ -62,49 +62,8 @@
   }
 }
 
-/* Desplazamiento: no existen si el sistema pide menos movimiento. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes atm-drift {
-    from {
-      transform: translate(0, 0) scale(1);
-    }
-    to {
-      transform: translate(4%, 3%) scale(1.08);
-    }
-  }
-
-  @keyframes pulse-dot {
-    0% {
-      opacity: 0.8;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(2.8);
-    }
-  }
-
-  @keyframes hero-shimmer {
-    from {
-      background-position: 50% 0%;
-    }
-    to {
-      background-position: 50% 100%;
-    }
-  }
-}
-
 /* =====================================================================
-   MOBILE — ocultar capa pesada en pantallas pequeñas
-   ===================================================================== */
-@media (max-width: 767px) {
-  .atm__dust {
-    display: none;
-  }
-}
-
-/* =====================================================================
-   REDUCED MOTION — solo las tres duraciones de control, no el universo
+   REDUCED MOTION — solo las tres duraciones de control
    ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -115,15 +74,5 @@
 
   html {
     scroll-behavior: auto;
-  }
-
-  .atm__haze,
-  .atm__spark,
-  .atm__dust {
-    animation: none;
-  }
-
-  body::before {
-    opacity: 0;
   }
 }

@@ -83,11 +83,11 @@ describe("Card", () => {
     expect(html).toContain("px-6");
   });
 
-  it("variante glass consume tokens glass", () => {
-    const html = htmlOf(<Card variant="glass">Vidrio</Card>);
-    expect(html).toContain("var(--ax-glass-bg)");
-    expect(html).toContain("var(--ax-glass-border)");
-    expect(html).toContain("var(--ax-glass-blur)");
+  it("no ofrece variante de cristal", () => {
+    const html = htmlOf(<Card>Vidrio</Card>);
+    expect(html).not.toContain("glass");
+    expect(html).not.toContain("backdrop-filter");
+    expect(html).not.toContain("--ax-glass-blur");
   });
 
   it("size sm reduce gap y padding vertical", () => {
