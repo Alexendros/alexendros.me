@@ -42,7 +42,7 @@ app/                App Router + metadata + i18n
 components/         UI del design system `--ax-*`
 lib/content/        loader MDX + Zod
 content/ opinion/
-public/             sitemaps, feeds, og, search-index
+public/             sitemaps, feeds, search-index, visualmanual
 ```
 
 ## 3. Módulos
@@ -78,9 +78,9 @@ public/             sitemaps, feeds, og, search-index
 ### `public/`
 
 - Estáticos: sitemaps segmentados (`sitemap-pages.xml`,
-  `sitemap-opinion.xml`), feeds (`feed.xml`,
-  `feed-opinion.*`, `feed-opinion.*`), `search-index.json`, `sw.js`,
-  `manifest.json`, `og/`.
+  `sitemap-opinion.xml`), feeds (`feed.xml`, `feed-opinion.*`),
+  `search-index.json`, `sw.js`, `manifest.json`,
+  `visualmanual/v0.2.0/`.
 
 ## 4. Decisiones cardinales
 

@@ -7,8 +7,6 @@ export { CACHE_VERSION };
 /** Exported for tests that assert SW ↔ strategy parity. */
 export const STATIC_PATTERNS = [
   /^\/_next\/static\//,
-  /^\/fonts\//,
-  /^\/og\//,
   /^\/search-index\.json$/,
 ];
 
