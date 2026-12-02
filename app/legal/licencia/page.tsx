@@ -94,7 +94,7 @@ export default function LicenciaPage() {
           <a href="mailto:contacto@alexendros.me">contacto@alexendros.me</a>.
         </p>
         <p>
-          <em>Última actualización: septiembre de 2026.</em>
+          <em>Última actualización: diciembre de 2026.</em>
         </p>
       </section>
     </>

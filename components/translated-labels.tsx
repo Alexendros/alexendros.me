@@ -26,12 +26,6 @@ export function BackOpinionLabel() {
   return <>{t("article.backOpinion")}</>;
 }
 
-/** Renders the aria-label for tags */
-export function TagsLabel() {
-  const { t } = useI18n();
-  return <>{t("article.tagsLabel")}</>;
-}
-
 /** Renders "{N} min de lectura" / "{N} min read" for collection rows */
 export function ReadingTime({
   minutes,
@@ -100,12 +94,6 @@ export function TagPageHeader({ tag, count }: { tag: string; count: number }) {
 export function BackToTagsLabel() {
   const { t } = useI18n();
   return <>{t("tags.backToTags")}</>;
-}
-
-/** Renders the tags-index empty-state message */
-export function TagsEmpty() {
-  const { t } = useI18n();
-  return <>{t("tags.indexEmpty")}</>;
 }
 
 /** Locales-aware <time>: format an ISO date using the active locale */
