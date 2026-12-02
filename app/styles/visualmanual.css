@@ -1,0 +1,122 @@
+/* VisualManual v0.2.0 entra por las hojas de public/visualmanual/v0.2.0/.
+   Esta capa no copia tokens. Apunta el lienzo a --ds-* y apaga el acento:
+   sin data-accent, el latón deja de pintarse. */
+
+:root {
+  --background: var(--ds-background);
+  --foreground: var(--ds-foreground);
+  --card: var(--ds-card);
+  --card-foreground: var(--ds-card-foreground);
+  --popover: var(--ds-popover);
+  --popover-foreground: var(--ds-popover-foreground);
+  --primary: var(--ds-primary);
+  --primary-foreground: var(--ds-primary-foreground);
+  --secondary: var(--ds-secondary);
+  --secondary-foreground: var(--ds-secondary-foreground);
+  --muted: var(--ds-muted);
+  --muted-foreground: var(--ds-muted-foreground);
+  --accent-shadcn: var(--ds-secondary);
+  --accent-foreground: var(--ds-secondary-foreground);
+  --destructive: var(--ds-destructive);
+  --destructive-foreground: var(--ds-destructive-foreground);
+  --border: var(--ds-border);
+  --input: var(--ds-input);
+  --ring: var(--ds-ring);
+  --ax-accent: var(--ds-foreground);
+  --ax-accent-dim: var(--ds-muted-foreground);
+  --ax-accent-bright: var(--ds-foreground);
+  --ax-accent-fg: var(--ds-background);
+  --ax-accent-shimmer: none;
+  --ax-border-focus: var(--ds-ring);
+  --ax-shadow-glow-brand: none;
+  --ax-shadow-glow-brand-light: none;
+  --ax-ring-focus: 0 0 0 2px var(--ds-background), 0 0 0 4px var(--ds-ring);
+}
+
+body {
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+}
+
+body::before,
+.hero-section::before,
+.spot-card::before,
+.article-item::before {
+  content: none;
+}
+
+[data-slot="card"].ds-card,
+a.spot-card.ds-card {
+  max-width: none;
+}
+
+dialog.search-dialog.ds-dialog {
+  max-width: 32rem;
+  padding: 0;
+}
+
+.ds-button.fab-btn {
+  height: auto;
+  border-radius: var(--ds-radius);
+  border-color: transparent;
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+  box-shadow: none;
+  transform: none;
+}
+
+.ds-button.fab-btn:hover,
+.ds-button.fab-btn:active {
+  background: var(--ds-primary-hover);
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.ds-button.fab-btn:hover svg,
+.ds-button.fab-btn svg {
+  transform: none;
+}
+
+.ds-button--ghost.fab-btn,
+.ds-button--outline.fab-btn,
+.ds-button--ghost.fab-btn:hover,
+.ds-button--outline.fab-btn:hover {
+  background: transparent;
+  color: var(--ds-foreground);
+  border-color: var(--ds-border);
+}
+
+.ds-button--icon.ds-button--lg {
+  width: var(--ds-control-height-lg);
+  min-width: var(--ds-control-height-lg);
+}
+
+@media (max-width: 47.99rem) {
+  .desktop-only.ds-button {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .mobile-only.ds-button {
+    display: none;
+  }
+}
+
+.site-nav__link.ds-button,
+.sidebar-link.ds-button {
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--ds-muted-foreground);
+  border-color: transparent;
+  min-height: var(--ds-control-height-lg);
+}
+
+.site-nav__link.ds-button:hover,
+.sidebar-link.ds-button:hover,
+.site-nav__link--active.ds-button,
+.sidebar-link--active.ds-button {
+  background: var(--ds-secondary);
+  color: var(--ds-foreground);
+}

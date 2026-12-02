@@ -16,6 +16,8 @@ const EXCLUDE = [
   `${path.sep}test-results${path.sep}`,
   `${path.sep}playwright-report${path.sep}`,
   "prohibited-state.test.ts",
+  // Copia publicada de VisualManual (OFL incluida). No es copy del sitio.
+  `${path.sep}public${path.sep}visualmanual${path.sep}`,
 ];
 
 const TEXT_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json|css|md|mdx|xml|atom|txt|webmanifest)$/;

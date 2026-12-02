@@ -147,7 +147,7 @@ export function HomeContent({ latestArticles }: HomeContentProps) {
                 <Link
                   key={key}
                   href={withLocalePrefix(prefix, `/opinion/${slug}`)}
-                  className="spot-card reveal"
+                  className="spot-card ds-card reveal"
                   onPointerMove={trackPointer}
                 >
                   <span className="spot-card__meta">0{i + 1}</span>

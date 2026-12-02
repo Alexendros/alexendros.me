@@ -12,5 +12,6 @@
 @import "./styles/prose.css";
 @import "./styles/utilities.css";
 @import "./styles/print.css";
+@import "./styles/visualmanual.css";
 
 @source "../components";

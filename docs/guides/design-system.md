@@ -12,8 +12,9 @@
 ## Fuente canónica
 
 La gramática visual está en el
-[manual](https://visualmanual.alexendros.dev). No se copia a este
-repositorio ni se enlaza su CSS en runtime.
+[manual](https://visualmanual.alexendros.dev) v0.2.0. El sitio enlaza la
+copia vendida en `public/visualmanual/v0.2.0/tokens.css` y
+`components.css`. El hash está en `sri.json` de esa misma versión.
 
 - [DESIGN.md](../../DESIGN.md) — perfil del sitio: desempate, mapa
   `--ds-*` → `--ax-*` y usos del latón
@@ -28,7 +29,9 @@ producto discrepan, manda el orden escrito en `DESIGN.md`.
 ## Qué no hacer
 
 - No importar `tokens/*.tokens.json` ni el Showcase de `webconfig`.
-- No importar `tokens.css` del manual ni vender esa página dentro del repo.
+- No reescribir `tokens.css` ni `components.css`: si cambia la versión,
+  sustituye la carpeta `public/visualmanual/v0.2.0/` por la publicada.
+- No añadir `data-accent`. El acento opcional del manual queda apagado.
 - No introducir hex legacy si el token ya existe en oklch.
 - No cambiar la paleta en un PR de plataforma.
 

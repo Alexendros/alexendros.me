@@ -207,7 +207,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       ref={dialogRef}
       aria-labelledby={titleId}
       className={cn(
-        "search-dialog search-dialog__content",
+        "search-dialog search-dialog__content ds-dialog",
         "fixed top-[15vh] left-1/2 z-[var(--ax-z-modal)] m-0 w-full max-w-lg -translate-x-1/2 p-0",
         "border border-border bg-popover",
       )}
@@ -227,20 +227,20 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("search.placeholder")}
-          className="flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+          className="ds-input flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
           aria-label={t("search.placeholder")}
           aria-activedescendant={activeResultId}
           onKeyDown={onInputKeyDown}
           disabled={loadError}
         />
-        <kbd className="hidden sm:inline-flex items-center gap-0.5 [border-radius:var(--ax-radius-sm)] border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-mono">
+        <kbd className="ds-kbd hidden sm:inline-flex items-center gap-0.5 [border-radius:var(--ax-radius-sm)] border border-border bg-muted px-1.5 py-0.5 text-xs text-muted-foreground font-mono">
           <Command className="size-3" aria-hidden="true" />K
         </kbd>
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+            className="ds-button ds-button--ghost ds-button--icon inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
             aria-label={t("search.clear")}
           >
             <X className="size-4 text-muted-foreground" />

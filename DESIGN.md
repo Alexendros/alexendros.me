@@ -3,9 +3,15 @@
 Este archivo es el perfil del sitio. No es la fuente visual autónoma.
 
 La gramática (cromo, botón, borde, foco, estados, espacio, movimiento) la
-fija el manual en <https://visualmanual.alexendros.dev>. No se copia a este
-repositorio y no se importa su `tokens.css`: el export estático no depende
-de ese origen y el sitio no carga Geist.
+fija el manual en <https://visualmanual.alexendros.dev> v0.2.0. El sitio
+sirve esa versión, byte a byte, desde `public/visualmanual/v0.2.0/`
+(`tokens.css`, `components.css` y `fonts/` con su OFL) y la enlaza en el
+layout. Los controles usan clases `ds-*`. No hay `data-accent`: el acento
+opcional del manual permanece apagado y el latón no pinta el cromo.
+
+La tipografía editorial del ADR 0005 (Source Serif 4, Source Sans 3, IBM
+Plex Mono) sigue en el texto largo. Geist entra solo con las hojas, en las
+piezas `ds-*`.
 
 Los valores de abajo son el contrato (los de «después»). `app/styles/tokens/`
 no cambia con este perfil: el CSS sigue con los literales anteriores hasta
@@ -270,5 +276,6 @@ completa. La sustituye la del manual, todavía no aplicada en CSS:
   `--ax-border-strong`) ≥ 3:1 sobre `--ax-surface-0`. El filete
   (`--ax-separator`, `--ax-border-subtle`) no se exige a 3:1.
 - No usar `--ax-accent` como botón principal ni como éxito, aviso, peligro
-  o info.
-- No importar el Showcase de `webconfig` ni `tokens.css` del manual.
+  o info. En pantalla, `app/styles/visualmanual.css` lo deja en tinta.
+- No importar el Showcase de `webconfig`. Las hojas del manual son la copia
+  vendida de v0.2.0, no un extracto reescrito.

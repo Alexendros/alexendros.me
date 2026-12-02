@@ -1,11 +1,9 @@
 import { Source_Serif_4, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
-import dynamic from "next/dynamic";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { BackToTop } from "@/components/back-to-top";
-import { Atmosphere } from "@/components/atmosphere";
 import { JsonLd } from "@/components/json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n";
@@ -16,8 +14,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { SwRegister } from "@/components/sw-register";
 import { SkipLink } from "@/components/skip-link";
 import { prePaintScriptString } from "@/lib/theme-pre-paint";
-
-const MeshBg = dynamic(() => import("@/components/mesh-bg").then((m) => m.MeshBg));
 
 /** Display / títulos: variable (un solo query; evita fallo Turbopack en Vercel). */
 const sourceSerif = Source_Serif_4({
@@ -87,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      data-accent="gold"
       data-scroll-behavior="smooth"
       className={`${sourceSerif.variable} ${sourceSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
@@ -98,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: `html,body{font-family:var(--font-sans);font-size:var(--text-base);line-height:1.5;letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;margin:0;padding:0;font-feature-settings:"ss01","cv11","calt"}
 html{color-scheme:dark light}
-body{background:var(--ax-surface-0);color:var(--ax-text-primary)}
+body{background:var(--ds-background, var(--ax-surface-0));color:var(--ds-foreground, var(--ax-text-primary))}
 .skip-link{position:absolute;left:-9999px;top:auto;width:0;height:0;overflow:hidden}
 .skip-link:focus,.skip-link:focus-visible{position:fixed;left:1rem;top:1rem;width:auto;height:auto;z-index:var(--ax-z-tooltip);padding:.5rem 1rem;background:var(--primary);color:var(--primary-foreground);border-radius:var(--ax-radius-md)}
 .site-shell{margin-inline:auto;width:100%;max-width:72rem;padding-inline:var(--ax-safe-inset)}
@@ -111,7 +106,7 @@ body{padding-top:var(--ax-banner-offset)}
 .site-nav__links{display:none;align-items:center;gap:.5rem}
 @media(min-width:48rem){.site-nav__links{display:flex}}
 .site-nav__link{position:relative;display:inline-flex;align-items:center;min-height:var(--ax-tap-target);padding:.5rem .75rem;border-radius:var(--ax-radius-md);font-size:var(--text-sm);font-weight:500;color:var(--muted-foreground);text-decoration:none}
-.nav-logo{display:inline-flex;align-items:center;min-height:var(--ax-tap-target);font-family:var(--font-sans);font-size:var(--text-lg);font-weight:700;letter-spacing:-.025em;color:var(--ax-accent);text-decoration:none}
+.nav-logo{display:inline-flex;align-items:center;min-height:var(--ax-tap-target);font-family:var(--font-sans);font-size:var(--text-lg);font-weight:700;letter-spacing:-.025em;color:var(--ds-foreground, var(--ax-text-primary));text-decoration:none}
 .hero-section{position:relative;padding-block:clamp(3rem,8vw,6rem);display:flex;flex-direction:column;gap:clamp(1rem,2vw,1.5rem);max-width:52rem}
 .hero-signature{font-family:var(--font-display),var(--font-sans);font-weight:700;font-size:var(--text-display);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
 .body-layout{display:flex;min-height:100vh;flex-direction:column}
@@ -120,7 +115,7 @@ body{padding-top:var(--ax-banner-offset)}
 .desktop-only{display:none}@media(min-width:48rem){.desktop-only{display:inline-flex;align-items:center;gap:.375rem}}
 .mobile-only{display:block}@media(min-width:48rem){.mobile-only{display:none}}
 .theme-toggle-trigger{min-height:var(--ax-tap-target,2.75rem);min-width:var(--ax-tap-target,2.75rem)}
-h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;line-height:.98;text-wrap:balance;color:var(--ax-text-primary);-webkit-text-fill-color:var(--ax-text-primary);background:none}
+h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;line-height:.98;text-wrap:balance;color:var(--ds-foreground, var(--ax-text-primary));-webkit-text-fill-color:var(--ds-foreground, var(--ax-text-primary));background:none}
 @keyframes hero-fade-in{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hero-animate{animation:none;opacity:1;transform:none}}`,
           }}
@@ -136,6 +131,11 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
 
         {/* Pre-paint theme: read cookie + localStorage, set class + data-theme before paint */}
         <script dangerouslySetInnerHTML={{ __html: prePaintScriptString() }} />
+        {/* Hojas publicadas v0.2.0. Fuera del bundler para conservar el byte del SRI. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/visualmanual/v0.2.0/tokens.css" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/visualmanual/v0.2.0/components.css" />
 
         {/* Pre-paint locale: read localStorage and set lang before paint */}
         <script
@@ -156,8 +156,6 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
           <ThemeProvider>
             <SearchProvider>
               <JsonLd />
-              <Atmosphere />
-              <MeshBg />
               <AntiMonetizationBanner />
               <Nav />
               <main id="main" className="main-content">

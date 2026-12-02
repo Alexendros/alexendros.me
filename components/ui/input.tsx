@@ -36,7 +36,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         data-slot="input"
         data-size={size ?? "default"}
-        className={cn(inputVariants({ size, className }))}
+        className={cn("ds-input", inputVariants({ size, className }))}
         {...props}
       />
     );
