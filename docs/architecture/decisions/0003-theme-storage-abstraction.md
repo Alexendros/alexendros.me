@@ -1,11 +1,20 @@
 # 0003. Storage de tema (theme): abstracción localStorage → IndexedDB-ready
 
-- Estado: proposed
+- Estado: superseded
 - Fecha: 2026-07-17
 - Decisores: Alexendros
 - Etiquetas: arquitectura, frontend, persistencia
 
 > Texto en formato MADR 4.0.0 · https://adr.github.io/madr/
+
+## Superseded (2026-12-02)
+
+El flip a IndexedDB no llegó. `THEME_STORAGE_BACKEND` quedó fijado a
+`localStorage` y el adaptador `IndexedDBThemeStorage` nunca se ejecutó.
+Tras la purga de `__tests__/` (#205) tampoco quedaba cobertura del
+camino IDB. El módulo `lib/theme-storage.ts` conserva la interfaz
+`ThemeStorage` y un solo adaptador `localStorage`; se retiró `idb-keyval`.
+Si hace falta IndexedDB, abre un ADR nuevo.
 
 ## Contexto y planteamiento del problema
 
@@ -166,10 +175,8 @@ siguiente commit cuando se decida atacar el problema del modo privado:
 - PR #110 (`refactor(theme): inline theme bootstrap into ThemeProvider
 useEffect`): borró `public/theme.js` y dejó el bootstrap en
   `components/theme-provider.tsx`.
-- `lib/theme-storage.ts`: implementación de la abstracción.
-- `__tests__/lib/theme-storage.test.ts`: cobertura de ambos adaptadores +
-  flip-point.
-- `vitest.config.ts`: `environment: "happy-dom"` añadido para que
-  `localStorage` esté disponible en tests.
+- `lib/theme-storage.ts`: interfaz `ThemeStorage` + adaptador
+  `localStorage` (el camino IDB se retiró al marcar este ADR
+  superseded).
 - Hoja de ruta de preferencias: pendiente (`preferences.md` en
   `docs/`).

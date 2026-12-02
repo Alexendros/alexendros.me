@@ -69,16 +69,9 @@
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-source-serif), var(--font-source-sans), ui-serif, Georgia, serif;
-
-  /* Keyframes para Tailwind v4 animate-* utilities */
-  --animate-accordion-down: accordion-down var(--ax-duration-base) var(--ax-ease-out-expo);
-  --animate-accordion-up: accordion-up var(--ax-duration-base) var(--ax-ease-out-expo);
 }
 
-/* =====================================================================
-   H1 hero · doctrina Alexendros.me Design System v1 · fade vertical color→semi-transparente.
-   Sólido hasta 55%, transición al 80%, baseline 35% al 100% — NUNCA fade total.
-   ===================================================================== */
+/* H1 hero: tipografía display y contraste de tinta sólida. */
 h1.display,
 .hero h1 {
   font-family: var(--font-display);
@@ -86,7 +79,6 @@ h1.display,
   letter-spacing: -0.025em;
   line-height: 0.98;
   text-wrap: balance;
-  /* Solid fill for WCAG contrast; sin glow: elevación por luminosidad pura. */
   color: var(--ax-text-primary);
   -webkit-text-fill-color: var(--ax-text-primary);
   background: none;
