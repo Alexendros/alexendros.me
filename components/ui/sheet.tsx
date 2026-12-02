@@ -19,8 +19,7 @@ function SheetPortal({ ...props }: React.ComponentProps<typeof SheetPrimitive.Po
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-/* Overlay axds §6: tint semi-opaque surface-0/60 + backdrop-blur(12px).
-   Único uso de blur autorizado en el sistema, reservado a modales/sheets. */
+/* Velo del manual: scrim plano. Sin desenfoque. */
 function SheetOverlay({
   className,
   ...props
@@ -29,7 +28,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-[var(--ax-z-overlay)] [background:color-mix(in_oklab,var(--background)_60%,transparent)] supports-backdrop-filter:backdrop-blur-[12px] [transition-duration:var(--ax-duration-slow)] [transition-timing-function:var(--ax-ease-out-expo)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 z-[var(--ax-z-overlay)] [background:var(--ds-scrim)] [transition-duration:var(--ax-duration-slow)] [transition-timing-function:var(--ax-ease-out-expo)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className,
       )}
       {...props}

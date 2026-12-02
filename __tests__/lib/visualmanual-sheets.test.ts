@@ -30,4 +30,16 @@ describe("hojas VisualManual v0.2.0", () => {
     expect(layout).toContain('href="/visualmanual/v0.2.0/components.css"');
     expect(layout).not.toContain("data-accent");
   });
+
+  it("el velo de la hoja es el scrim del manual, sin desenfoque", () => {
+    const sheet = readFileSync(join(process.cwd(), "components/ui/sheet.tsx"), "utf8");
+    const css = readFileSync(join(process.cwd(), "app/styles/visualmanual.css"), "utf8");
+    expect(sheet).not.toContain("backdrop-blur");
+    expect(sheet).not.toContain("color-mix(in_oklab,var(--background)_60%");
+    expect(sheet).toContain("[background:var(--ds-scrim)]");
+    expect(css).toContain('[data-slot="sheet-overlay"]');
+    expect(css).toContain("background: var(--ds-scrim)");
+    expect(css).toContain("backdrop-filter: none");
+    expect(css).toContain("-webkit-backdrop-filter: none");
+  });
 });

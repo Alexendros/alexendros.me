@@ -123,7 +123,7 @@
       background-color var(--ax-duration-base) var(--ax-ease-out-expo);
   }
 
-  /* ── Sheet (mobile menu) — glass Alexendros.me Design System ──────────────── */
+  /* ── Sheet (mobile menu) — scrim plano del manual ───────── */
   [data-slot="sheet-overlay"] {
     background: var(--ds-scrim);
   }

@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Corregido
+
+- El velo del menú móvil sigue al diálogo del manual: scrim plano, sin desenfoque. El cajón se queda.
+
 ## [0.18.1] — 2026-12-02
 
 ### Corregido
