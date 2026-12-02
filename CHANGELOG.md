@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.18.0] — 2026-12-02
+
+### Cambiado
+
+- El botón principal sigue a `ds-button`: el hover solo cambia el fondo. Sin barrido de brillo, sin halo y sin aplastado. La flecha no se mueve y el contorno no tiñe el borde. El texto se queda.
+
 ## [0.17.0] — 2026-12-02
 
 ### Cambiado

@@ -16,7 +16,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "btn-sheen bg-primary text-primary-foreground hover:[background:var(--ax-primary-hover)] active:[background:var(--ax-primary-hover)]",
+          "bg-primary text-primary-foreground hover:[background:var(--ax-primary-hover)] active:[background:var(--ax-primary-hover)]",
         outline:
           "border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:

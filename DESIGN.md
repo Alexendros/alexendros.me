@@ -219,6 +219,10 @@ con `ds-badge` y un botón de contorno. Sin barrido ni desenfoque.
 opaco, radio de 8 px y sombra de 1 px. Sin desenfoque, sin foco de luz y
 sin elevación.
 
+El botón `default` tampoco. El hover solo cambia el fondo a
+`--ax-primary-hover`. No barre un brillo, no proyecta halo y no se aplasta.
+La flecha no se mueve. El contorno no tiñe el borde.
+
 No son marca. En el contrato siguen a `--ax-primary`. Si el selector ya
 lee `--primary`, no se reescribe: ese alias es el que pasa a apuntar a
 `--ax-primary`.
