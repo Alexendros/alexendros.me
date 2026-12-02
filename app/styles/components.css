@@ -1435,7 +1435,7 @@
     cursor: pointer;
   }
 
-  /* ── Tarjetas con foco de luz (principios y «sigue leyendo») ── */
+  /* ── Fichas (principios y «sigue leyendo»): ds-card opaca, sin cristal ── */
   .principles-grid {
     display: grid;
     gap: 1rem;
@@ -1448,86 +1448,47 @@
   }
   .spot-card {
     position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ax-radius-lg);
-    background: color-mix(in oklab, var(--background) 78%, transparent);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: inherit;
+    padding: var(--ds-space-5);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-card);
+    color: var(--ds-card-foreground);
+    box-shadow: var(--ds-shadow);
     text-decoration: none;
-    transition:
-      border-color var(--ax-duration-base) var(--ax-ease-out-expo),
-      transform var(--ax-duration-base) var(--ax-ease-out-expo);
-  }
-  .spot-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      18rem circle at var(--mx, 50%) var(--my, 30%),
-      color-mix(in oklab, var(--ax-accent) 14%, transparent),
-      transparent 70%
-    );
-    transition: opacity var(--ax-duration-slow) var(--ax-ease-out-expo);
   }
   .spot-card:hover,
   .spot-card:focus-visible {
-    border-color: color-mix(in oklab, var(--ax-accent) 50%, var(--border));
-    transform: translateY(-3px);
-  }
-  .spot-card:hover::before,
-  .spot-card:focus-visible::before {
-    opacity: 1;
+    transform: none;
   }
   .spot-card:focus-visible {
-    outline: 2px solid var(--ax-ring);
-    outline-offset: 2px;
-  }
-  @media (hover: none) {
-    .spot-card::before {
-      display: none;
-    }
-    .spot-card:hover {
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spot-card,
-    .spot-card:hover {
-      transform: none;
-    }
+    outline: var(--ds-focus-width) solid var(--ds-ring);
+    outline-offset: var(--ds-focus-offset);
   }
   .spot-card__meta {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
-    color: var(--ax-accent-dim);
+    color: var(--ds-muted-foreground);
   }
   .spot-card__icon {
     width: 1.5rem;
     height: 1.5rem;
-    color: var(--ax-accent);
+    color: var(--ds-foreground);
   }
   .spot-card__title {
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 600;
     line-height: 1.25;
-    color: var(--foreground);
+    color: var(--ds-foreground);
   }
   .spot-card__body {
     font-size: var(--text-sm);
     line-height: 1.6;
-    color: var(--muted-foreground);
+    color: var(--ds-muted-foreground);
   }
   .spot-card__cta {
     display: inline-flex;
@@ -1537,20 +1498,14 @@
     padding-top: 0.25rem;
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--ax-accent-bright);
-  }
-  .spot-card:hover .spot-card__cta svg {
-    transform: translate(2px, -2px);
-  }
-  .spot-card__cta svg {
-    transition: transform var(--ax-duration-base) var(--ax-ease-out-expo);
+    color: var(--ds-foreground);
   }
 
   /* ── «Sigue leyendo» ── */
   .related {
     margin-top: 3.5rem;
     padding-top: 2rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--ds-separator);
   }
   .related__title {
     font-family: var(--font-display);

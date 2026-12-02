@@ -20,6 +20,7 @@ y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 - El sitio consume VisualManual v0.2.0: hojas vendidas, clases `ds-*`, claro y oscuro, sin acento. El contenido se queda.
 - El tema y el idioma usan el segmento del manual (Claro, Oscuro, Sistema). La cabecera y el cajón son lienzo opaco, sin cristal. El color del navegador y el icono siguen el lienzo de v0.2.0. La elección de tema también se guarda en la cookie `ax-th`, y `data-theme-choice` distingue la elección del tema resuelto. El nombre accesible de ES y EN incluye la sigla visible.
 - El aviso de espacio libre de monetización es un `ds-alert` opaco: insignias `ds-badge`, enlace en contorno y cierre sin giro. Sin desenfoque ni línea que barra el borde. El texto se queda.
+- Las fichas de principios y de «Sigue leyendo» son `ds-card` opacas: radio de 8 px y sombra de 1 px. Sin desenfoque, sin foco de luz y sin elevación. El texto se queda.
 
 ## [0.16.2] — 2026-12-01
 

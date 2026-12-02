@@ -52,8 +52,22 @@ a.spot-card.ds-card {
   border-color: var(--ds-border);
   border-radius: var(--ds-radius);
   box-shadow: var(--ds-shadow);
+}
+
+/* Regla aparte: si el estándar y el prefijo van juntos, el compilador se queda el prefijo. */
+[data-slot="card"].ds-card,
+.spot-card {
   backdrop-filter: none;
+}
+
+[data-slot="card"].ds-card,
+.spot-card {
   -webkit-backdrop-filter: none;
+}
+
+.spot-card:hover,
+.spot-card:focus-visible {
+  transform: none;
 }
 
 .segment {

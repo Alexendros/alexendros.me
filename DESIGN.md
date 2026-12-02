@@ -210,11 +210,14 @@ invertida), no al latón.
 | `::selection`, `.hero-section::before` | `--ax-brand-primary`                |
 | `html { accent-color }`                | `--ax-accent`                       |
 | `mesh-bg.tsx`                          | `--ax-accent`, `--ax-accent-bright` |
-| `.spot-card` en hover                  | `--ax-accent`                       |
 | `.fab-btn[data-state="copied"]`        | `--ax-accent`                       |
 
 El aviso de monetización no está en esta lista. Es un `ds-alert` opaco,
 con `ds-badge` y un botón de contorno. Sin barrido ni desenfoque.
+
+`.spot-card` tampoco. Principios y «Sigue leyendo» son `ds-card`: fondo
+opaco, radio de 8 px y sombra de 1 px. Sin desenfoque, sin foco de luz y
+sin elevación.
 
 No son marca. En el contrato siguen a `--ax-primary`. Si el selector ya
 lee `--primary`, no se reescribe: ese alias es el que pasa a apuntar a
