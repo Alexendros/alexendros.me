@@ -13,10 +13,10 @@ La tipografía editorial del ADR 0005 (Source Serif 4, Source Sans 3, IBM
 Plex Mono) sigue en el texto largo. Geist entra solo con las hojas, en las
 piezas `ds-*`.
 
-Los valores de abajo son el contrato (los de «después»). `app/styles/tokens/`
-no cambia con este perfil: el CSS sigue con los literales anteriores hasta
-el cambio que los aplique. Lo que no está aquí y no contradice al manual
-sigue declarado en esas hojas. Este perfil no borra tokens.
+Los valores de abajo son el contrato vigente. `app/styles/tokens/` ya
+declara esos literales (`colors.css`, `spacing.css`, `motion.css`). Lo que
+no está aquí y no contradice al manual sigue en esas hojas. Este perfil no
+borra tokens.
 
 La gramática anterior de este archivo (lienzo de hue 315, botón de latón,
 borde como alias de una superficie) no es el contrato.
@@ -41,8 +41,9 @@ arranca `:root` en claro; aquí el producto gana el valor por defecto y
 
 - Prefijo `--ax-*`. Paleta en OKLCH. Sin hex de marca.
 - Dark-first. El tema claro existe; no es el arranque.
-- Tipografía del ADR 0005: Source Serif 4, Source Sans 3 e IBM Plex Mono.
-  No se carga Geist. Pesos 400 / 600 / 700.
+- Tipografía del ADR 0005: Source Serif 4, Source Sans 3 e IBM Plex Mono
+  en el texto largo (pesos 400 / 600 / 700). Geist entra solo con las
+  hojas del manual, en las piezas `ds-*`.
 - Colección viva: solo `opinion` (ADR 0006). Sin anuncios ni afiliados.
 - El CTA principal se queda en `--ax-tap-target` (2,75 rem, 44 px). 24 px
   es el suelo de la diana, no la altura de ese control.
@@ -52,10 +53,10 @@ arranca `:root` en claro; aquí el producto gana el valor por defecto y
 ## Mapa `--ds-*` → `--ax-*`
 
 El manual nombra `--ds-*`. Este sitio no renombra sus tokens. La columna
-«Sitio» es el nombre `--ax-*` del contrato. Varios nombres (`--ax-primary`,
+«Sitio» es el nombre `--ax-*` del contrato. Esos nombres (`--ax-primary`,
 `--ax-separator`, `--ax-ring`, `--ax-popover`, `--ax-danger-*`,
-`--ax-space-*`) todavía no están en el CSS; quedan escritos aquí para
-cuando se declaren. Ningún paso de superficie es alias del borde.
+`--ax-space-*`, `--ax-measure`) ya están declarados en
+`app/styles/tokens/`. Ningún paso de superficie es alias del borde.
 
 `--ds-accent` del manual es el lavado neutro del puntero (`oklch(0.94 0 0)`
 en claro, `oklch(0.32 0 0)` en oscuro). No se mapea a `--ax-accent`.
@@ -186,8 +187,8 @@ subrayado de `.site-nav__link` lo usa con `--ax-duration-base`, y se
 conserva. `--ax-duration-instant` (`80ms`) no tiene call sites; el token no
 se borra.
 
-La medida escrita antes, `65ch`, queda sustituida por `68ch`. Todavía no
-está aplicada en CSS.
+La medida escrita antes, `65ch`, queda sustituida por `68ch`. Está
+declarada como `--ax-measure` en `app/styles/tokens/spacing.css`.
 
 ## Marca: quién se queda en latón
 
@@ -250,7 +251,7 @@ No se borra ningún token por estar en esta lista.
 
 La escala de 4 / 8 / 16 / 32 / 64 / 96 px (`xs` … `2xl` en la versión
 anterior de este archivo) queda obsoleta. No está en `spacing.css` y no se
-completa. La sustituye la del manual, todavía no aplicada en CSS:
+completa. La sustituye la del manual, ya declarada en `spacing.css`:
 
 | Manual          | Sitio           | Valor     |
 | --------------- | --------------- | --------- |
