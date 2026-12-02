@@ -840,8 +840,6 @@
     }
   }
 
-  /* ── Misión: título de tarjeta ───────────────────── */
-
   /* ── Contenedor body/layout ──────────────────────── */
   .body-layout {
     display: flex;
@@ -856,27 +854,6 @@
     .main-content {
       padding-bottom: 0;
     }
-  }
-
-  /* El grano del lienzo vive en body::after (z-index -19). */
-  .mesh-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -10;
-    pointer-events: none;
-    opacity: 0.9;
-    /* La malla enmarca el contenido: más tenue tras la columna de lectura. */
-    -webkit-mask-image: radial-gradient(
-      ellipse 55% 60% at 50% 42%,
-      oklch(0 0 0 / 0.32) 0%,
-      #000 80%
-    );
-    mask-image: radial-gradient(ellipse 55% 60% at 50% 42%, oklch(0 0 0 / 0.32) 0%, #000 80%);
-  }
-  :root[data-theme="light"] .mesh-canvas {
-    opacity: 0.7;
   }
 
   /* ── Contenedor home sections (scroll-mt) ────────── */
@@ -903,12 +880,6 @@
   .section-desc {
     color: var(--muted-foreground);
   }
-
-  /* ── Stack vertical por tamaño ────────────────────── */
-
-  /* ── Enlace de tarjeta misión ────────────────────── */
-
-  /* ── Sección StackMarquee en home ────────────────── */
 
   /* ── Avance de navegación ────────────────────────── */
   .back-link {

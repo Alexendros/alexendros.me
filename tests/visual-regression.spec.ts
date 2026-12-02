@@ -39,13 +39,9 @@ test.describe("Visual Regression", { tag: "@visual" }, () => {
           await page.waitForLoadState("networkidle");
           await page.evaluate(() => document.fonts.ready);
 
-          // Hide dynamic elements that cause flaky screenshots
+          // Stabilize animations that cause flaky screenshots
           await page.addStyleTag({
             content: `
-            .particle-bg, .mesh-canvas, .atm__aurora, .atm__haze, .atm__spark, .atm__dust,
-            .marquee-track, [data-testid="particle-bg"] {
-              display: none !important;
-            }
             * {
               animation-duration: 0.01ms !important;
               animation-iteration-count: 1 !important;
