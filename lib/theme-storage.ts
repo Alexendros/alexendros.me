@@ -1,5 +1,3 @@
-import { createStore, get as idbGet, set as idbSet } from "idb-keyval";
-
 export type ThemeValue = "light" | "dark" | "system";
 
 export interface ThemeStorage {
@@ -15,10 +13,7 @@ export function isTheme(value: string): value is ThemeValue {
   return VALID_THEMES.has(value);
 }
 
-/**
- * @internal Exported for unit tests only. Consume via `themeStorage`.
- */
-export class LocalStorageThemeStorage implements ThemeStorage {
+class LocalStorageThemeStorage implements ThemeStorage {
   async get(): Promise<ThemeValue | null> {
     try {
       const raw = localStorage.getItem(THEME_KEY);
@@ -38,40 +33,5 @@ export class LocalStorageThemeStorage implements ThemeStorage {
   }
 }
 
-/**
- * @internal Exported for unit tests only. Consume via `themeStorage`.
- */
-export class IndexedDBThemeStorage implements ThemeStorage {
-  private _store: ReturnType<typeof createStore> | undefined;
-
-  private get store(): ReturnType<typeof createStore> {
-    if (!this._store) {
-      this._store = createStore("alexendros-theme-db", "theme");
-    }
-    return this._store;
-  }
-
-  async get(): Promise<ThemeValue | null> {
-    try {
-      const raw = await idbGet(THEME_KEY, this.store);
-      return typeof raw === "string" && isTheme(raw) ? raw : null;
-    } catch {
-      return null;
-    }
-  }
-
-  async set(value: ThemeValue): Promise<void> {
-    if (!isTheme(value)) return;
-    try {
-      await idbSet(THEME_KEY, value, this.store);
-    } catch {
-      // storage unavailable, blocked, or quota — silently ignore
-    }
-  }
-}
-export const THEME_STORAGE_BACKEND = "localStorage" as "localStorage" | "indexeddb";
-
-export const themeStorage: ThemeStorage =
-  THEME_STORAGE_BACKEND === "indexeddb"
-    ? new IndexedDBThemeStorage()
-    : new LocalStorageThemeStorage();
+/** Persistencia activa del tema. Solo localStorage (ADR 0003 superseded). */
+export const themeStorage: ThemeStorage = new LocalStorageThemeStorage();

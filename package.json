@@ -3,7 +3,7 @@
   "version": "0.18.7",
   "private": true,
   "type": "module",
-  "description": "Sitio web personal de Alexendros \u2014 espacio libre de dinero para opini\u00f3n y pensamiento. Next.js 16, Tailwind v4, TypeScript strict, export est\u00e1tico.",
+  "description": "Sitio web personal de Alexendros — espacio libre de dinero para opinión y pensamiento. Next.js 16, Tailwind v4, TypeScript strict, export estático.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "pnpm run generate-sitemap && pnpm run generate-search-index && pnpm run generate-feeds && next build",
@@ -31,7 +31,7 @@
     "test:e2e:ui": "playwright test --ui",
     "smoke": "node scripts/smoke.mjs",
     "audit:hydration": "tsx scripts/hydration-warning-audit.ts",
-    "release": "echo 'Use GitHub Actions release.yml \u2014 standard-version removed'",
+    "release": "echo 'Use GitHub Actions release.yml — standard-version removed'",
     "release:prepare": "tsx scripts/prepare-release.ts --write",
     "release:check": "tsx scripts/prepare-release.ts --check"
   },
@@ -40,7 +40,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
-    "idb-keyval": "^6.2.2",
     "lucide-react": "^1.25.0",
     "next": "^16.4.6",
     "radix-ui": "^1.6.4",

@@ -4,17 +4,11 @@
 
 ## 0. Entregables
 
-| Archivo                     | Qué es                                                                                                               |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `alexendrosme-round2.patch` | Parche único contra `main` actual (28 archivos, +1695 / −205). Comprobado: aplica limpio en un clon nuevo y compila. |
-| `new-files/`                | Copia suelta de los 8 componentes/libs nuevos o reescritos, para leerlos sin abrir el parche.                        |
-| Este plan                   | Qué se hizo, por qué, cómo aplicarlo y qué falta.                                                                    |
+| Archivo   | Qué es                                                                             |
+| --------- | ---------------------------------------------------------------------------------- |
+| Este plan | Historia de la ronda 2. El parche `alexendrosme-round2.patch` se retiró del árbol. |
 
-```bash
-git checkout -b feat/ronda-2
-git apply --check alexendrosme-round2.patch && git apply alexendrosme-round2.patch
-npm ci && npm run typecheck && npm run lint && npm test && npm run build
-```
+No se vuelve a aplicar el parche: rebobinaría el sitio actual.
 
 ## 1. Estado de verificación
 

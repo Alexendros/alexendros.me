@@ -4,8 +4,8 @@
 
 **Entregables**
 
-- `alexendrosme-frontend-fixes.patch` — 19 archivos, +852 / −499. Aplicable con `git apply`.
-- Este plan.
+- Este plan (historia). El parche `alexendrosme-frontend-fixes.patch` se
+  retiró: aplicarlo rebobinaría el sitio actual.
 
 **Estado de verificación (en el sandbox)**
 
@@ -95,16 +95,8 @@ Todos son CSS puro o CSSOM (la CSP prohíbe `style=""`), degradan sin soporte y 
 
 ## 5. Cómo aplicar
 
-```bash
-cd website-alexendrosme
-git checkout -b fix/frontend-audit
-git apply --check alexendrosme-frontend-fixes.patch && git apply alexendrosme-frontend-fixes.patch
-npm ci
-npm run typecheck && npm run lint && npm test
-npm run build
-```
-
-> El parche **excluye** `public/` (feeds y sitemaps que el build regenera).
+El parche ya no vive en el árbol. Los hallazgos de la tabla de §2 están
+integrados en `main` o supersedidos por la gramática del VisualManual.
 
 ---
 
