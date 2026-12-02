@@ -10,7 +10,6 @@ export interface ThemeStorage {
 export const THEME_KEY = "theme";
 export const VALID_THEMES: ReadonlySet<string> = new Set<ThemeValue>(["light", "dark", "system"]);
 export const VALID_THEME_PATTERN = "light|dark|system" as const;
-export const THEME_PATTERN_REGEX = new RegExp(`(?:^|;\\s*)(?:ax-th=)?(${VALID_THEME_PATTERN})`);
 
 export function isTheme(value: string): value is ThemeValue {
   return VALID_THEMES.has(value);
