@@ -4,9 +4,16 @@ export const NAV_CACHE = `ax-nav-${CACHE_VERSION}`;
 /** Exported for tests that assert SW ↔ strategy parity. */
 export { CACHE_VERSION };
 
-const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/fonts\//, /^\/og\//, /^\/search-index\.json$/];
+/** Exported for tests that assert SW ↔ strategy parity. */
+export const STATIC_PATTERNS = [
+  /^\/_next\/static\//,
+  /^\/fonts\//,
+  /^\/og\//,
+  /^\/search-index\.json$/,
+];
 
-const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/];
+/** Exported for tests that assert SW ↔ strategy parity. */
+export const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/];
 
 export type FetchStrategy = "static-cache-first" | "navigation" | "passthrough" | "never-cache";
 
