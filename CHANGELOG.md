@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Corregido
+
+- «Volver arriba» se queda en su sitio al pasar el puntero. Sin elevación, desenfoque ni sombra extra. El nombre se queda.
+
 ## [0.18.3] — 2026-12-02
 
 ### Corregido
