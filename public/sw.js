@@ -1,7 +1,7 @@
 /* sw.js — Alexendros.me Service Worker v2
  *
  * Estrategia:
- *  - Assets versionados (/_next/static/, /fonts/): cache-first
+ *  - Assets versionados (/_next/static/) y search-index: cache-first
  *  - HTML (navegación): network-first con fallback a caché (incluyendo "/" offline shell)
  *  - /sw.js y /workbox-*.js: NUNCA cacheados
  *  - Otros: network passthrough
@@ -23,8 +23,6 @@ const PRECACHE_URLS = [
 
 const STATIC_PATTERNS = [
   /^\/_next\/static\//,
-  /^\/fonts\//,
-  /^\/og\//,
   /^\/search-index\.json$/,
 ];
 
