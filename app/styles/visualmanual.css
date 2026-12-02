@@ -56,13 +56,20 @@ a.spot-card.ds-card {
 
 /* Regla aparte: si el estándar y el prefijo van juntos, el compilador se queda el prefijo. */
 [data-slot="card"].ds-card,
-.spot-card {
+.spot-card,
+[data-slot="sheet-overlay"] {
   backdrop-filter: none;
 }
 
 [data-slot="card"].ds-card,
-.spot-card {
+.spot-card,
+[data-slot="sheet-overlay"] {
   -webkit-backdrop-filter: none;
+}
+
+/* El diálogo del manual vela con --ds-scrim, sin velo lechoso. */
+[data-slot="sheet-overlay"] {
+  background: var(--ds-scrim);
 }
 
 .spot-card:hover,
