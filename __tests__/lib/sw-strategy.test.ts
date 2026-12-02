@@ -1,13 +1,33 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CACHE_VERSION, selectStrategy } from "@/lib/sw-strategy";
+import { CACHE_VERSION, NEVER_CACHE, STATIC_PATTERNS, selectStrategy } from "@/lib/sw-strategy";
+
+function regexLiteralsFromConst(source: string, constName: string): string[] {
+  const match = source.match(new RegExp(`const ${constName} = \\[([\\s\\S]*?)\\];`));
+  expect(match, `${constName} missing in public/sw.js`).toBeTruthy();
+  const block = match?.[1] ?? "";
+  return [...block.matchAll(/(\/(?:\\.|[^/])+\/)/g)].flatMap((m) =>
+    m[1] !== undefined ? [m[1]] : [],
+  );
+}
 
 describe("SW selectStrategy", () => {
+  const swSource = readFileSync(join(process.cwd(), "public/sw.js"), "utf8");
+
   it("CACHE_VERSION matches public/sw.js", () => {
-    const sw = readFileSync(join(process.cwd(), "public/sw.js"), "utf8");
-    const match = sw.match(/const CACHE_VERSION = "([^"]+)"/);
+    const match = swSource.match(/const CACHE_VERSION = "([^"]+)"/);
     expect(match?.[1]).toBe(CACHE_VERSION);
+  });
+
+  it("STATIC_PATTERNS match public/sw.js", () => {
+    expect(regexLiteralsFromConst(swSource, "STATIC_PATTERNS")).toEqual(
+      STATIC_PATTERNS.map(String),
+    );
+  });
+
+  it("NEVER_CACHE match public/sw.js", () => {
+    expect(regexLiteralsFromConst(swSource, "NEVER_CACHE")).toEqual(NEVER_CACHE.map(String));
   });
 
   it("/_next/static/foo.js → static-cache-first", () => {

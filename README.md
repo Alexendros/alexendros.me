@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.6</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.7</strong> (2026-12-02)</summary>
 
-## [0.18.6] — 2026-12-02
+## [0.18.7] — 2026-12-02
 
-### Eliminado
+### Cambiado
 
-- Cromo que ya no se monta ni se pinta: malla, atmósfera, popover de cristal, barrido del botón, foco de luz, filete interior y las variables de vidrio, halo y sombra alta que nadie referencia. Los controles que quedan usan la sombra y el velo del manual.
+- Una sola plantilla para el ítem RSS/Atom. Los tests fijan la paridad de patrones del service worker con `public/sw.js`.
 
 </details>
 <!-- RELEASE_SECTION_END -->
