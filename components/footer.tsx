@@ -6,16 +6,21 @@ import { ExternalLink, Mail } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { MotionToggle } from "@/components/motion-toggle";
 
+const LEGAL_LABEL_KEYS = {
+  "/legal/aviso-legal": "footer.avisoLegal",
+  "/legal/privacidad": "footer.privacidad",
+  "/legal/cookies": "footer.cookies",
+  "/legal/licencia": "footer.licencia",
+} as const;
+
 export function Footer() {
   const year = new Date().getFullYear();
   const { t } = useI18n();
 
-  const legalNav = [
-    { label: t("footer.avisoLegal"), href: "/legal/aviso-legal" },
-    { label: t("footer.privacidad"), href: "/legal/privacidad" },
-    { label: t("footer.cookies"), href: "/legal/cookies" },
-    { label: t("footer.licencia"), href: "/legal/licencia" },
-  ];
+  const legalNav = siteConfig.legalNav.map((item) => ({
+    href: item.href,
+    label: t(LEGAL_LABEL_KEYS[item.href]),
+  }));
 
   return (
     <footer className="site-footer">

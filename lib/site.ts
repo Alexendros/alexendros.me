@@ -14,11 +14,12 @@ export const siteConfig = {
     twitter: "https://x.com/alexendros",
   },
   nav: [{ label: "(Auto)biografía", href: "#biografia" }],
+  /** Rutas legales canónicas; las etiquetas visibles viven en el diccionario i18n. */
   legalNav: [
-    { label: "Aviso legal", href: "/legal/aviso-legal" },
-    { label: "Privacidad", href: "/legal/privacidad" },
-    { label: "Cookies", href: "/legal/cookies" },
-    { label: "Licencia", href: "/legal/licencia" },
+    { href: "/legal/aviso-legal" },
+    { href: "/legal/privacidad" },
+    { href: "/legal/cookies" },
+    { href: "/legal/licencia" },
   ],
   contact: {
     email: "contacto@alexendros.me",

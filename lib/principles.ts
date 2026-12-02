@@ -4,5 +4,3 @@ export const PRINCIPLE_LINKS = [
   { key: "soberania", slug: "soberania-digital" },
   { key: "protocolos", slug: "protocolos-vs-plataformas" },
 ] as const;
-
-export type PrincipleKey = (typeof PRINCIPLE_LINKS)[number]["key"];

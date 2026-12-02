@@ -20,8 +20,3 @@ export function hreflangAlternates(esPath: string): {
     },
   };
 }
-
-export function enPathFromEs(esPath: string): string {
-  if (esPath === "/" || esPath === "") return "/en";
-  return `/en${esPath.startsWith("/") ? esPath : `/${esPath}`}`;
-}
