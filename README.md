@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.3</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.4</strong> (2026-12-02)</summary>
 
-## [0.18.3] — 2026-12-02
+## [0.18.4] — 2026-12-02
 
 ### Corregido
 
-- El enlace «Escríbeme» / «Write to me» incluye ese texto en el nombre accesible.
+- «Volver arriba» se queda en su sitio al pasar el puntero. Sin elevación, desenfoque ni sombra extra. El nombre se queda.
 
 </details>
 <!-- RELEASE_SECTION_END -->
