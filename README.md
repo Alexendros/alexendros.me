@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.2</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.3</strong> (2026-12-02)</summary>
 
-## [0.18.2] — 2026-12-02
+## [0.18.3] — 2026-12-02
 
 ### Corregido
 
-- El velo del menú móvil sigue al diálogo del manual: scrim plano, sin desenfoque. El cajón se queda.
+- El enlace «Escríbeme» / «Write to me» incluye ese texto en el nombre accesible.
 
 </details>
 <!-- RELEASE_SECTION_END -->

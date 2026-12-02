@@ -9,7 +9,11 @@ export function ContactFab() {
   const { t } = useI18n();
 
   return (
-    <Button asChild className="fab-btn" aria-label={t("contact.emailLabel")}>
+    <Button
+      asChild
+      className="fab-btn"
+      aria-label={`${t("hero.ctaContact")} — ${t("contact.emailLabel")}`}
+    >
       <a href={buildMailto()}>
         <Mail className="icn-sm" aria-hidden="true" />
         <span>{t("hero.ctaContact")}</span>

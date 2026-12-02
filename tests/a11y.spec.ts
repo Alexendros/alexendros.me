@@ -54,6 +54,25 @@ for (const { name, path } of pages) {
   });
 }
 
+test.describe("a11y WCAG 2.5.3 · contacto", () => {
+  for (const path of ["/", "/en"]) {
+    test(`el nombre accesible incluye el texto visible en ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+
+      const link = page.locator("a.fab-btn");
+      await link.scrollIntoViewIfNeeded();
+      const text = (await link.innerText()).replace(/\s+/g, " ").trim();
+      const name = (await link.getAttribute("aria-label")) ?? "";
+      expect(name.toLowerCase()).toContain(text.toLowerCase());
+
+      const results = await analyze(page);
+      const mismatch = results.violations.filter((v) => v.id === "label-content-name-mismatch");
+      expect(mismatch).toHaveLength(0);
+    });
+  }
+});
+
 test.describe("a11y WCAG 2.5.3 · Products en /en", () => {
   test("el nombre accesible incluye el texto visible", async ({ page }) => {
     await page.goto("/en");
