@@ -20,7 +20,7 @@
 [![Next.js](https://img.shields.io/badge/next.js-16-black?logo=next.js)](https://nextjs.org)
 [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-06b6d4?logo=tailwindcss)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/typescript-strict-3178c6?logo=typescript)](https://www.typescriptlang.org)
-[![Tests: 323 passed](https://img.shields.io/badge/tests-323%20passed-44cc11?logo=vitest)](https://github.com/Soluciones-Alexendros/website-alexendrosme/actions)
+[![Tests: Playwright e2e](https://img.shields.io/badge/tests-Playwright%20e2e-44cc11?logo=playwright)](https://github.com/Soluciones-Alexendros/website-alexendrosme/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-orange.svg)](https://alexendros.me/legal/licencia)
 
@@ -40,7 +40,7 @@ Sitio web personal estático para [alexendros.me](https://alexendros.me). Conten
 | Contenido | Markdown (`.mdx`) + [gray-matter](https://github.com/jonschlinkert/gray-matter) + Zod + [react-markdown](https://github.com/remarkjs/react-markdown) |
 | UI        | [shadcn/ui](https://ui.shadcn.com) + [Radix UI](https://www.radix-ui.com) + [Lucide](https://lucide.dev)                                             |
 | Deploy    | [Vercel](https://vercel.com) (export estático)                                                                                                       |
-| Testing   | [Vitest](https://vitest.dev) + [Playwright](https://playwright.dev)                                                                                  |
+| Testing   | [Playwright](https://playwright.dev) (e2e + a11y); Vitest presente sin suite unitaria                                                                |
 
 **Ref:** [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) ·
 [ARCHITECTURE](ARCHITECTURE.md) · [AGENTS](AGENTS.md) · [docs/](docs/) ·

@@ -46,9 +46,14 @@ export function ReadingTime({
 /** Locale-aware count + label picker (e.g. "5 tags" vs "1 tag").
  *  keyPathOne and keyPathMany are full dotted paths into the dictionaries.
  *  Always includes the numeric count; only the label switches between
- *  singular ("tag") and plural ("tags"). Caller composes surrounding sentence. */
-export function pluralizeWithCount(count: number, keyPathOne: string, keyPathMany: string): string {
-  const { t } = useI18n();
+ *  singular ("tag") and plural ("tags"). Caller composes surrounding sentence.
+ *  Takes `t` from the caller's useI18n() so hooks stay at the component top. */
+export function pluralizeWithCount(
+  t: (key: string) => string,
+  count: number,
+  keyPathOne: string,
+  keyPathMany: string,
+): string {
   return `${count} ${count === 1 ? t(keyPathOne) : t(keyPathMany)}`;
 }
 
@@ -69,7 +74,7 @@ export function TagsIndexHeader({ count }: { count: number }) {
     <header className="collection-header">
       <h1 className="headline">{t("tags.indexTitle")}</h1>
       <p className="prose-lead collection-desc">
-        {pluralizeWithCount(count, "tags.countLabelOne", "tags.countLabelMany")}{" "}
+        {pluralizeWithCount(t, count, "tags.countLabelOne", "tags.countLabelMany")}{" "}
         {t("tags.countTotalSuffix")}
       </p>
     </header>
@@ -84,7 +89,7 @@ export function TagPageHeader({ tag, count }: { tag: string; count: number }) {
       <p className="ds-label collection-label">{t("tags.detailLabel")}</p>
       <h1 className="headline">#{tag}</h1>
       <p className="prose-lead collection-desc">
-        {pluralizeWithCount(count, "tags.detailCountOne", "tags.detailCountMany")}.
+        {pluralizeWithCount(t, count, "tags.detailCountOne", "tags.detailCountMany")}.
       </p>
     </header>
   );

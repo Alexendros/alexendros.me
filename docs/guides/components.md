@@ -14,7 +14,8 @@ shadcn con ownership local). Complementa `DESIGN.md` (tokens y principios) y
 2. Patrón: `cva` + `cn` + props tipadas + export nombrado. Sin runtime
    component libraries.
 3. Estados mínimos: `focus-visible`, `disabled`, teclado básico.
-4. Tests en `__tests__/components/<componente>.test.tsx`.
+4. Cobertura de comportamiento vía Playwright e2e en `tests/` cuando el
+   cambio toque UI o rutas.
 5. Las fichas, el campo de búsqueda y el chip del aviso usan clases `ds-*`
    del VisualManual (y, donde hace falta, clases de producto como
    `spot-card`). No hay wrappers React `Card`, `Input`, `Badge` ni

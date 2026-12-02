@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: {
     command: process.env["CI"]
       ? "pnpm run build && pnpm exec serve out -l 3000"
-      : "next dev --turbopack -p 3000",
+      : "pnpm exec next dev --turbopack -p 3000",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env["CI"],
     timeout: 120_000,

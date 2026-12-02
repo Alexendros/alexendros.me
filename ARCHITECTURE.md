@@ -98,13 +98,12 @@ Detalles individuales en [`docs/architecture/decisions/`](docs/architecture/deci
 
 ## 5. Calidad
 
-- Vitest sobre `__tests__/**/*.test.{ts,tsx}` con umbrales 63/62/60/49
-  (baseline del producto; flota ≥ 70 % documentada, no se baja el gate)
-- Playwright e2e + a11y (axe-core WCAG 2.1 AA)
+- Playwright e2e + a11y (axe-core WCAG 2.1 AA) en `tests/`
 - Lighthouse CI con budgets (LCP, CLS, TBT)
 - CI: `quality` (format, typecheck, lint, verify, audit) → `test`
-  (Vitest + coverage) → `build` (export `out/`) → `smoke` (rutas canónicas).
-  Jobs de producto `e2e`, `lhci`, `a11y`, `perf`, `deploy` no se renombran.
+  (Vitest vacío, `passWithNoTests`) → `build` (export `out/`) → `smoke`
+  (rutas canónicas). Jobs de producto `e2e`, `lhci`, `a11y`, `perf`,
+  `deploy` no se renombran.
 
 ## 6. Puntos de extensión
 

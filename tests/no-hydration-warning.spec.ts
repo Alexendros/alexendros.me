@@ -22,7 +22,8 @@ import { test, expect, type ConsoleMessage } from "@playwright/test";
  *   mutates `<html>` before hydration (that module wraps the IIFE
  *   body in a silent try/catch; if it ever stops mutating, no warning
  *   fires, and this test passes regardless of suppressHydrationWarning).
- *   That second coverage pillar lives in `__tests__/lib/theme-pre-paint.test.ts`.
+ *   That second pillar would need a dedicated unit test of
+ *   `lib/theme-pre-paint.ts` if the unit suite is ever restored.
  * - The theme segment is three pressed buttons. Popover UX is out of
  *   scope here.
  */

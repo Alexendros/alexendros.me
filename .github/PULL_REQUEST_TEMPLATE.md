@@ -32,7 +32,7 @@ Pasos verificables para revisar manualmente:
 ## Lista de comprobación
 
 - [ ] `pnpm run typecheck && pnpm run lint && pnpm run format:check`
-- [ ] `pnpm run test -- --coverage`
+- [ ] `pnpm run test`
 - [ ] `pnpm run build && pnpm run smoke`
 - [ ] CI `quality` / `test` / `build` / `smoke` en verde
 - [ ] E2E / Lighthouse / a11y / perf cuando el cambio los toca

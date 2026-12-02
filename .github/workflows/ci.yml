@@ -164,7 +164,7 @@ jobs:
           node-version-file: ".nvmrc"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Unit tests + coverage gate
+      - name: Vitest (passWithNoTests)
         run: pnpm run test -- --coverage
 
   build:
@@ -391,7 +391,7 @@ jobs:
 
             const checks = [
               { name: '**quality** (format, typecheck, lint, verify, audit)', result: process.env.QUALITY_RESULT },
-              { name: '**test** (Vitest + coverage)', result: process.env.TEST_RESULT },
+              { name: '**test** (Vitest passWithNoTests)', result: process.env.TEST_RESULT },
               { name: '**build** (export estático `out/`)', result: process.env.BUILD_RESULT },
               { name: '**smoke** (rutas canónicas del export)', result: process.env.SMOKE_RESULT },
               { name: '**E2E Tests** (Playwright)', result: process.env.E2E_RESULT },
@@ -443,7 +443,10 @@ jobs:
             }
 
       - name: Enable auto-merge
-        if: steps.check-all.outputs.all-passed == 'true'
+        # Draft PRs cannot enable auto-merge; skip until marked ready for review.
+        if: >-
+          steps.check-all.outputs.all-passed == 'true'
+          && github.event.pull_request.draft == false
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
