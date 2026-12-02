@@ -162,7 +162,7 @@ export default function CookiePolicyPage() {
           2016/679 (GDPR) and the guide on the use of cookies published by the AEPD in May 2024.
         </p>
         <p>
-          <em>Last updated: September 2026.</em>
+          <em>Last updated: December 2026.</em>
         </p>
       </section>
     </>

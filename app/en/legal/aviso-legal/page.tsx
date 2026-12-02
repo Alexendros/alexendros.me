@@ -140,7 +140,7 @@ export default function LegalNoticePage() {
           shall be subject to the courts and tribunals competent under applicable regulations.
         </p>
         <p>
-          <em>Last updated: September 2026.</em>
+          <em>Last updated: December 2026.</em>
         </p>
       </section>
     </>

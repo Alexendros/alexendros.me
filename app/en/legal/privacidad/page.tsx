@@ -182,7 +182,7 @@ export default function PrivacyPage() {
           Articles 33 and 34 GDPR.
         </p>
         <p>
-          <em>Last updated: September 2026.</em>
+          <em>Last updated: December 2026.</em>
         </p>
       </section>
     </>
