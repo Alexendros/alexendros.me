@@ -15,6 +15,10 @@ shadcn con ownership local). Complementa `DESIGN.md` (tokens y principios) y
    component libraries.
 3. Estados mínimos: `focus-visible`, `disabled`, teclado básico.
 4. Tests en `__tests__/components/<componente>.test.tsx`.
+5. Las fichas, el campo de búsqueda y el chip del aviso usan clases `ds-*`
+   del VisualManual (y, donde hace falta, clases de producto como
+   `spot-card`). No hay wrappers React `Card`, `Input`, `Badge` ni
+   `Separator`.
 
 ## Componentes disponibles
 
@@ -37,86 +41,28 @@ import { Button } from "@/components/ui/button";
   y estados.
 - Adoptado en CTAs principales (ver `docs/audits/design-system-incremental-t1-cta-inventory.md`).
 
-### `Card` (`components/ui/card.tsx`)
+### `Sheet` (`components/ui/sheet.tsx`)
 
-Subcomponentes: `Card`, `CardHeader`, `CardTitle`, `CardDescription`,
-`CardAction`, `CardContent`, `CardFooter`.
+`Sheet`, `SheetContent`, `SheetTrigger`. Menú móvil y paneles con
+`data-slot` para el CSS del producto y el scrim del manual.
 
-Variantes: `default`, `glass`. Tamaños: `default`, `sm`.
+## Superficies y controles vía `ds-*`
 
-```tsx
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
-
-<Card>
-  <CardHeader>
-    <CardTitle>Título</CardTitle>
-    <CardDescription>Descripción</CardDescription>
-  </CardHeader>
-  <CardContent>Contenido</CardContent>
-  <CardFooter>Pie</CardFooter>
-</Card>;
-```
-
-- Elevación por luminosidad (`--ax-surface-100` sobre `--ax-surface-0`). Sin
-  cristal y sin filete interior.
-- `asChild` permite envolver un elemento interactivo (p. ej. un enlace de
-  tarjeta) conservando los estilos del sistema.
-
-### `Input` (`components/ui/input.tsx`)
-
-Variantes de tamaño vía cva: `default` (h-11), `sm` (h-9).
-
-```tsx
-import { Input } from "@/components/ui/input";
-
-<Input type="search" placeholder="Buscar…" aria-label="Buscar" />
-<Input size="sm" type="text" aria-label="Filtro" />
-```
-
-- Altura mínima de tap target (`h-11` en `default`).
-- Estados `focus-visible` (anillo de marca) y `disabled` consistentes.
-- Validación visual con `aria-invalid` (borde `--ds-danger`).
-
-## Componentes existentes
-
-- `Sheet` (`components/ui/sheet.tsx`): `Sheet`, `SheetContent`,
-  `SheetTrigger`.
-- `Separator` (`components/ui/separator.tsx`).
-- `Badge` (`components/ui/badge.tsx`): estados `success`, `warning`,
-  `danger` e `info`. Sin estado en la página no se monta.
+- Fichas del home y «sigue leyendo»: `spot-card ds-card` (enlace).
+- Búsqueda: `<input class="ds-input">` en `search-dialog`.
+- Chip del aviso de monetización: clase `ds-badge` en el markup del banner.
 
 ## Candidatos aprobados (no implementados aún)
 
 - `Dialog` (búsqueda global).
 - `Toast` (aviso PWA), condicional a un segundo consumidor.
 
-## Cuándo usar Card vs superficies ad-hoc
-
-- Usa `Card` para contenedores genéricos reutilizables (listados, paneles,
-  bloques de contenido) que no necesiten animaciones especiales.
-- `spot-card` y `article-item` siguen como clases propias. Sin foco de luz
-  ni filete interior.
-- Prefiere `Card` cuando la superficie no necesita una clase de layout propia.
-
-## Cuándo usar Input
-
-- Único campo de entrada actual: búsqueda global (`search-dialog`).
-- Para nuevos formularios o filtros, usar `Input` en lugar de `<input>` suelto.
-- Validación visual con `aria-invalid` (borde `--ds-danger`).
-
 ## Regla de oro
 
 - Solo tokens `--ax-*` o capa semántica shadcn (`bg-card`, `text-foreground`, …).
   Prohibido hardcodear colores, spacing o radii.
 - Estados mínimos exigidos en todo componente tocado: `focus-visible`,
-  `disabled` y, en Input, `aria-invalid`.
+  `disabled`.
 
-Ver inventario completo en
+Ver inventario histórico en
 `docs/audits/design-system-incremental-t1-cta-inventory.md`.
