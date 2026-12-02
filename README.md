@@ -106,16 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.17.0</strong> (2026-12-02)</summary>
+<summary><strong>v0.18.0</strong> (2026-12-02)</summary>
 
-## [0.17.0] — 2026-12-02
+## [0.18.0] — 2026-12-02
 
 ### Cambiado
 
-- El sitio consume VisualManual v0.2.0: hojas vendidas, clases `ds-*`, claro y oscuro, sin acento. El contenido se queda.
-- El tema y el idioma usan el segmento del manual (Claro, Oscuro, Sistema). La cabecera y el cajón son lienzo opaco, sin cristal. El color del navegador y el icono siguen el lienzo de v0.2.0. La elección de tema también se guarda en la cookie `ax-th`, y `data-theme-choice` distingue la elección del tema resuelto. El nombre accesible de ES y EN incluye la sigla visible.
-- El aviso de espacio libre de monetización es un `ds-alert` opaco: insignias `ds-badge`, enlace en contorno y cierre sin giro. Sin desenfoque ni línea que barra el borde. El texto se queda.
-- Las fichas de principios y de «Sigue leyendo» son `ds-card` opacas: radio de 8 px y sombra de 1 px. Sin desenfoque, sin foco de luz y sin elevación. El texto se queda.
+- El botón principal sigue a `ds-button`: el hover solo cambia el fondo. Sin barrido de brillo, sin halo y sin aplastado. La flecha no se mueve y el contorno no tiñe el borde. El texto se queda.
 
 </details>
 <!-- RELEASE_SECTION_END -->

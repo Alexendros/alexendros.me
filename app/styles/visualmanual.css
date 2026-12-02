@@ -131,6 +131,27 @@ dialog.search-dialog.ds-dialog {
   transform: none;
 }
 
+/* El botón del manual solo cambia el fondo. Sin barrido, halo ni aplastado. */
+[data-slot="button"].ds-button:hover,
+[data-slot="button"].ds-button:active {
+  box-shadow: none;
+  transform: none;
+}
+
+[data-slot="button"].ds-button--outline:hover,
+[data-slot="button"].ds-button--outline:active {
+  border-color: var(--ds-border);
+}
+
+[data-slot="button"].ds-button:hover .btn-arrow,
+[data-slot="button"].ds-button .btn-arrow {
+  transform: none;
+}
+
+[data-slot="button"].ds-button.btn-sheen::after {
+  content: none;
+}
+
 .ds-button--ghost.fab-btn,
 .ds-button--outline.fab-btn,
 .ds-button--ghost.fab-btn:hover,
