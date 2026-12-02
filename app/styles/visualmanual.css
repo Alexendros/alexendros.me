@@ -67,11 +67,6 @@ a.spot-card.ds-card {
   transform: none;
 }
 
-/* El índice del artículo en el móvil es un disclosure. El manual, en .ds-details, no pone sombra. */
-.toc-mobile {
-  box-shadow: none;
-}
-
 .segment {
   display: inline-flex;
   align-items: stretch;
