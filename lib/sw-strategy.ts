@@ -6,14 +6,18 @@
  * archivos en sincronía cuando se altere una ruta o una estrategia.
  */
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 
 export const STATIC_CACHE = `ax-static-${CACHE_VERSION}`;
 export const PAGES_CACHE = `ax-pages-${CACHE_VERSION}`;
 export const DATA_CACHE = `ax-data-${CACHE_VERSION}`;
 export const CURRENT_CACHES = [STATIC_CACHE, PAGES_CACHE, DATA_CACHE];
 
-export const OFFLINE_URL = "/offline.html";
+/**
+ * Vercel sirve el export con URLs limpias (`/offline`); el export local y
+ * `serve out` usan el fichero (`/offline.html`). El SW precachea ambas.
+ */
+export const OFFLINE_URLS = ["/offline", "/offline.html"];
 
 /** Exported for tests that assert SW ↔ strategy parity. */
 export { CACHE_VERSION };

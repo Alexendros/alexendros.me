@@ -104,13 +104,18 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.1</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.3</strong> (2026-12-09)</summary>
 
-## [0.19.1] — 2026-12-09
+## [0.19.3] — 2026-12-09
 
-### Corregido
+### Cambiado
 
-- Los archivos sin extensión del export (`/apple-icon`, `/opinion/:slug/opengraph-image`) se sirven como `image/png` y el manifest como `application/manifest+json`; los feeds usan sus tipos RSS, Atom y JSON. Evita previews sociales e iconos PWA rotos.
+- Documentación: síntesis radical a 13 archivos .md (7 raíz + 7 docs/), purga de 7 directorios históricos y 10 archivos obsoletos, consolidación en docs/SECURITY.md, docs/guides.md, docs/runbooks.md, tests/README.md; migración DESIGN.md/STYLEGUIDE.md/ROADMAP.md a docs/; actualización AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md, README.md
+
+### Añadido
+
+- Licencia propietaria en LICENSES/proprietary.txt y LICENSE; badge README actualizado a Proprietary
+- Eliminados .zed/ y .impeccable/
 
 </details>
 <!-- RELEASE_SECTION_END -->

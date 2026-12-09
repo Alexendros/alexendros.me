@@ -34,7 +34,8 @@
       "source": "/ideas/:slug",
       "destination": "/opinion/:slug",
       "permanent": true
-    }
+    },
+    { "source": "/offline.html", "destination": "/offline", "permanent": true }
   ],
   "headers": [
     {
