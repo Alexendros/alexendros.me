@@ -1,20 +1,39 @@
-const CACHE_VERSION = "v3";
+/**
+ * Espejo tipado de las estrategias de `public/sw.js`.
+ *
+ * El SW se sirve tal cual (sin bundler) y este módulo documenta/verifica la
+ * misma tabla de decisión para tests y para futuros cambios. Mantener ambos
+ * archivos en sincronía cuando se altere una ruta o una estrategia.
+ */
+
+const CACHE_VERSION = "v4";
+
 export const STATIC_CACHE = `ax-static-${CACHE_VERSION}`;
-export const NAV_CACHE = `ax-nav-${CACHE_VERSION}`;
+export const PAGES_CACHE = `ax-pages-${CACHE_VERSION}`;
+export const DATA_CACHE = `ax-data-${CACHE_VERSION}`;
+export const CURRENT_CACHES = [STATIC_CACHE, PAGES_CACHE, DATA_CACHE];
+
+export const OFFLINE_URL = "/offline.html";
+
 /** Exported for tests that assert SW ↔ strategy parity. */
 export { CACHE_VERSION };
 
-/** Exported for tests that assert SW ↔ strategy parity. */
-export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/search-index\.json$/];
+/** Assets inmutables: cache-first. */
+export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
 
-/** Exported for tests that assert SW ↔ strategy parity. */
-export const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/];
+/** Feeds y search-index: network-first (frescura con respaldo). */
+export const DATA_PATTERNS = [/^\/search-index\.json$/, /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom)$/];
 
-export type FetchStrategy = "static-cache-first" | "navigation" | "passthrough" | "never-cache";
+/** Nunca se cachean ni se interceptan (SW, workbox, analítica de Vercel). */
+export const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/, /^\/_vercel\//, /^\/va\//];
+
+export type FetchStrategy =
+  "never-cache" | "static-cache-first" | "data-network-first" | "navigation-swr" | "passthrough";
 
 export function selectStrategy(pathname: string, mode: string): FetchStrategy {
   if (NEVER_CACHE.some((re) => re.test(pathname))) return "never-cache";
   if (STATIC_PATTERNS.some((re) => re.test(pathname))) return "static-cache-first";
-  if (mode === "navigate") return "navigation";
+  if (DATA_PATTERNS.some((re) => re.test(pathname))) return "data-network-first";
+  if (mode === "navigate") return "navigation-swr";
   return "passthrough";
 }
