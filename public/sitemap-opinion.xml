@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://alexendros.me/opinion</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alexendros.me/en/opinion</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -19,6 +19,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://alexendros.me/opinion/manifiesto-eligete-a-ti/opengraph-image</image:loc>
+      <image:title>Manifiesto «¡Elígete a ti!»</image:title>
+      <image:caption>Por qué elegí quién soy, cómo me reconstruyo y por qué la identidad no debería ser un disfraz prestado.</image:caption>
+      <image:license>https://creativecommons.org/licenses/by-nc-sa/4.0/</image:license>
     </image:image>
   </url>
   <url>
@@ -34,6 +37,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://alexendros.me/opinion/soberania-digital/opengraph-image</image:loc>
+      <image:title>La soberanía digital no es opcional</image:title>
+      <image:caption>Recuperar el control de lo digital es un acto de libertad, no un hobby técnico.</image:caption>
+      <image:license>https://creativecommons.org/licenses/by-nc-sa/4.0/</image:license>
     </image:image>
   </url>
   <url>
@@ -49,6 +55,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://alexendros.me/opinion/protocolos-vs-plataformas/opengraph-image</image:loc>
+      <image:title>Menos plataformas, más protocolos</image:title>
+      <image:caption>Las plataformas son jardines amurallados. Los protocolos son caminos abiertos. La diferencia es política.</image:caption>
+      <image:license>https://creativecommons.org/licenses/by-nc-sa/4.0/</image:license>
     </image:image>
   </url>
   <url>
@@ -64,6 +73,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://alexendros.me/opinion/critica-tecnologica/opengraph-image</image:loc>
+      <image:title>Crítica tecnológica: más allá del ludismo</image:title>
+      <image:caption>Rechazar la tecnología por sistema es tan ingenuo como adoptarla sin pensar. La crítica honesta exige matices.</image:caption>
+      <image:license>https://creativecommons.org/licenses/by-nc-sa/4.0/</image:license>
     </image:image>
   </url>
   <url>
@@ -79,6 +91,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://alexendros.me/opinion/escape-del-feudo-algoritmico/opengraph-image</image:loc>
+      <image:title>Escape del feudo algorítmico</image:title>
+      <image:caption>Los algoritmos no están pensados para servirte: están pensados para retenerte. Hay salida.</image:caption>
+      <image:license>https://creativecommons.org/licenses/by-nc-sa/4.0/</image:license>
     </image:image>
   </url>
   <url>

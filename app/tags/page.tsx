@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllTags, getArticlesByTag } from "@/lib/content/loader";
+import { getAllTags, getContentCollection } from "@/lib/content/loader";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { siteConfig } from "@/lib/site";
 import { LocaleLink } from "@/components/locale-link";
@@ -7,6 +7,7 @@ import { tagPath } from "@/lib/seo/tags";
 import { TagsIndexHeader, BackHomeLabel } from "@/components/translated-labels";
 import { rootOgImageUrl } from "@/lib/seo/og";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
+import type { JsonLdLanguage } from "@/lib/seo/collection";
 
 const alts = hreflangAlternates("/tags");
 
@@ -32,16 +33,54 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function TagsIndexPage() {
+interface TagsIndexPageProps {
+  locale?: JsonLdLanguage;
+}
+
+export default async function TagsIndexPage({ locale = "es" }: TagsIndexPageProps) {
   const tags = await getAllTags();
-  const tagsWithCount = await Promise.all(
-    tags.map(async (tag) => ({ tag, count: (await getArticlesByTag(tag)).length })),
-  );
+  const articles = await getContentCollection("opinion");
+  const counts = new Map<string, number>();
+  for (const article of articles) {
+    for (const tag of article.frontmatter.tags) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+  }
+  const tagsWithCount = tags.map((tag) => ({ tag, count: counts.get(tag) ?? 0 }));
+  const prefix = locale === "en" ? "/en" : "";
+  const pageUrl = `${siteConfig.url}${prefix}/tags`;
+  const itemListName = locale === "en" ? "Tags" : "Etiquetas";
+  const tagListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${pageUrl}#tags`,
+    name: itemListName,
+    inLanguage: locale,
+    numberOfItems: tags.length,
+    itemListElement: tags.map((tag, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `#${tag}`,
+      url: `${siteConfig.url}${prefix}${tagPath(tag)}`,
+    })),
+  };
 
   if (tags.length === 0) {
     return (
       <>
-        <BreadcrumbJsonLd items={[{ name: "Etiquetas", href: `${siteConfig.url}/tags` }]} />
+        <script
+          type="application/ld+json"
+          id="tags-item-list-json-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(tagListJsonLd) }}
+        />
+        <BreadcrumbJsonLd
+          items={[
+            {
+              name: locale === "en" ? "Tags" : "Etiquetas",
+              href: `${siteConfig.url}${prefix}/tags`,
+            },
+          ]}
+        />
         <div className="site-shell article-shell">
           <TagsIndexHeader count={0} />
           <footer className="section-footer">
@@ -56,7 +95,19 @@ export default async function TagsIndexPage() {
 
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Etiquetas", href: `${siteConfig.url}/tags` }]} />
+      <script
+        type="application/ld+json"
+        id="tags-item-list-json-ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tagListJsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          {
+            name: locale === "en" ? "Tags" : "Etiquetas",
+            href: `${siteConfig.url}${prefix}/tags`,
+          },
+        ]}
+      />
       <div className="site-shell article-shell">
         <TagsIndexHeader count={tags.length} />
 

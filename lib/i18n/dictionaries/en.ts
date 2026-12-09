@@ -102,11 +102,13 @@ const en: TranslationDict = {
     ariaLabel: "Current theme: {theme}. Change theme.",
     groupLabel: "Theme",
     announced: "Theme: {theme}.",
+    select: "Change theme to {theme}",
   },
 
   localeToggle: {
     ariaLabel: "Current language: {locale}. Change language.",
     groupLabel: "Language",
+    select: "Change language to {locale}",
   },
 
   collection: {
@@ -121,6 +123,16 @@ const en: TranslationDict = {
     minutesShort: "min read",
     tocTitle: "On this page",
     related: "Keep reading",
+    share: "Share article",
+    linkCopied: "Link copied",
+    linkCopyError: "Couldn't copy the link",
+    copySectionLink: "Copy section link",
+    sectionLinkCopied: "Section link copied",
+    sectionLinkCopyError: "Couldn't copy the section link",
+    readerMode: "Reader mode",
+    readerModeOn: "Exit reader mode",
+    readerModeOff: "Turn on reader mode",
+    loading: "Loading article…",
   },
 
   opinion: {
@@ -138,6 +150,7 @@ const en: TranslationDict = {
     countTotalSuffix: "in total.",
     detailCountOne: "article with this tag",
     detailCountMany: "articles with this tag",
+    loading: "Loading articles…",
   },
 
   pwa: {
@@ -155,8 +168,13 @@ const en: TranslationDict = {
     sectionOpinion: "Opinion",
     shortcut: "Search (Ctrl/⌘K)",
     loadError: "Could not load the search index. Please try again later.",
+    retry: "Try again",
     loading: "Loading search index...",
     clear: "Clear search",
+    close: "Close search",
+    pageTitle: "Search",
+    pageLead:
+      "Search the opinion articles. You can also open the search dialog with Ctrl/⌘K from any page.",
   },
 
   errors: {
@@ -167,6 +185,13 @@ const en: TranslationDict = {
     errorDesc: "An unexpected error occurred. You can try again or go back home.",
     errorRetry: "Try again",
     errorCta: "Back to home",
+    articleErrorTitle: "Couldn't load the article",
+    articleErrorDesc:
+      "The article is unavailable right now. Try again or go back to the collection.",
+    articleErrorCta: "Back to Opinion",
+    tagErrorTitle: "Couldn't load the tag",
+    tagErrorDesc: "The tag is unavailable right now. Try again or go back to the index.",
+    tagErrorCta: "View all tags",
   },
 
   contact: {
@@ -176,6 +201,11 @@ const en: TranslationDict = {
     copy: "Copy email",
     copied: "Email copied",
     copyError: "Couldn't copy the email",
+  },
+
+  sheet: {
+    label: "Navigation menu",
+    close: "Close panel",
   },
 };
 

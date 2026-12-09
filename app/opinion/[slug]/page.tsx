@@ -11,11 +11,17 @@ import { hreflangAlternates } from "@/lib/seo/hreflang";
 import { BackOpinionLabel } from "@/components/translated-labels";
 import { LocaleLink } from "@/components/locale-link";
 import { RelatedArticles } from "@/components/related-articles";
+import { ReadingProgress } from "@/components/reading-progress";
+import { ReaderToggle } from "@/components/reader-toggle";
+import { ShareArticle } from "@/components/share-article";
 import type { Metadata } from "next";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+/** Restaura el modo lectura antes del primer pintado (misma clave que ReaderToggle). */
+const READER_PRE_PAINT = `(function(){try{if(localStorage.getItem("ax-reader")==="on"){document.documentElement.setAttribute("data-reader","on")}}catch(e){}})()`;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const articles = await getContentCollection("opinion");
@@ -60,6 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function OpinionArticle({ params }: Props) {
   const { slug } = await params;
+  return <OpinionArticleView slug={slug} locale="es" />;
+}
+
+/**
+ * Vista compartida ES/EN para que ambos árboles emitan el mismo HTML, pero con
+ * `url`, `@id` e `inLanguage` coherentes con su prefijo real.
+ */
+export async function OpinionArticleView({ slug, locale }: { slug: string; locale: "es" | "en" }) {
   const article = await getRawContent("opinion", slug);
 
   if (!article) notFound();
@@ -73,6 +87,10 @@ export default async function OpinionArticle({ params }: Props) {
   const tocItems = extractToc(article.content);
   const ogImage = articleOgImageUrl("opinion", slug);
   const published = article.frontmatter.date;
+  const prefix = locale === "en" ? "/en" : "";
+  const canonicalUrl = `${siteConfig.url}${prefix}/opinion/${slug}`;
+  const sectionUrl = `${siteConfig.url}${prefix}/opinion`;
+  const sectionLabel = locale === "en" ? "Opinion" : "Opinión";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -81,6 +99,8 @@ export default async function OpinionArticle({ params }: Props) {
     description: article.frontmatter.description,
     datePublished: published,
     dateModified: published,
+    // El cuerpo editorial sigue en español en ambos árboles; el idioma de la
+    // página (chrome) no es el idioma del artículo.
     inLanguage: "es",
     keywords: article.frontmatter.tags?.join(", "),
     image: ogImage,
@@ -96,15 +116,16 @@ export default async function OpinionArticle({ params }: Props) {
       alternateName: siteConfig.name,
       url: siteConfig.url,
     },
-    url: `${siteConfig.url}/opinion/${slug}`,
+    url: canonicalUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteConfig.url}/opinion/${slug}`,
+      "@id": canonicalUrl,
     },
   };
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: READER_PRE_PAINT }} />
       <script
         type="application/ld+json"
         id="article-json-ld"
@@ -112,22 +133,23 @@ export default async function OpinionArticle({ params }: Props) {
       />
       <BreadcrumbJsonLd
         items={[
-          { name: "Opinión", href: `${siteConfig.url}/opinion` },
-          { name: article.frontmatter.title, href: `${siteConfig.url}/opinion/${slug}` },
+          { name: sectionLabel, href: sectionUrl },
+          { name: article.frontmatter.title, href: canonicalUrl },
         ]}
       />
 
-      <div className="read-progress" aria-hidden="true" />
+      <ReadingProgress targetId="article-main" />
       <div className="site-shell article-shell">
         <div className="article-nav">
           <LocaleLink href="/opinion" className="ds-caption back-link">
             <BackOpinionLabel />
           </LocaleLink>
+          <ReaderToggle />
         </div>
 
         <div className="article-layout">
           <ArticleToc items={tocItems} />
-          <article className="article-main">
+          <article className="article-main" id="article-main" lang="es">
             <header className="article-head">
               <h1 className="headline article-title">{article.frontmatter.title}</h1>
               <ArticleMeta
@@ -135,6 +157,13 @@ export default async function OpinionArticle({ params }: Props) {
                 readingTime={article.readingTime}
                 tags={article.frontmatter.tags}
               />
+              <div className="article-actions">
+                <ShareArticle
+                  url={canonicalUrl}
+                  title={article.frontmatter.title}
+                  text={article.frontmatter.description}
+                />
+              </div>
               {article.frontmatter.description ? (
                 <p className="article-lead">{article.frontmatter.description}</p>
               ) : null}

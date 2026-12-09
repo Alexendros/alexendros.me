@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Check, Link2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
+import { useScrollSpy } from "@/lib/hooks/useScrollSpy";
 import type { ToCItem } from "@/lib/content/toc";
 
 interface Props {
@@ -12,13 +15,19 @@ interface Props {
 function TocNav({
   items,
   activeId,
+  copiedId,
   onNavigate,
+  onCopy,
   label,
+  copyLabel,
 }: {
   items: ToCItem[];
   activeId: string;
+  copiedId: string | null;
   onNavigate: (e: React.MouseEvent<HTMLAnchorElement>, id: string) => void;
+  onCopy: (item: ToCItem) => void;
   label: string;
+  copyLabel: string;
 }) {
   return (
     <nav aria-label={label}>
@@ -29,10 +38,24 @@ function TocNav({
               href={`#${item.id}`}
               className={cn("toc-link", activeId === item.id && "toc-link--active")}
               onClick={(e) => onNavigate(e, item.id)}
-              aria-current={activeId === item.id ? "true" : undefined}
+              aria-current={activeId === item.id ? "location" : undefined}
             >
               {item.text}
             </a>
+            <button
+              type="button"
+              className="toc-copy"
+              onClick={() => onCopy(item)}
+              aria-label={`${copyLabel}: ${item.text}`}
+              title={copyLabel}
+              data-state={copiedId === item.id ? "copied" : undefined}
+            >
+              {copiedId === item.id ? (
+                <Check className="icn-sm" aria-hidden="true" />
+              ) : (
+                <Link2 className="icn-sm" aria-hidden="true" />
+              )}
+            </button>
           </li>
         ))}
       </ul>
@@ -42,8 +65,10 @@ function TocNav({
 
 export function ArticleToc({ items }: Props) {
   const { t } = useI18n();
-  const [activeId, setActiveId] = useState<string>("");
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const activeHash = useScrollSpy(items.map((item) => item.id));
+  const activeId = activeHash.startsWith("#") ? activeHash.slice(1) : "";
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { status: copyStatus, copy } = useCopyToClipboard();
 
   const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -55,31 +80,22 @@ export function ArticleToc({ items }: Props) {
     window.history.replaceState(null, "", `#${id}`);
   }, []);
 
+  const handleCopy = useCallback(
+    async (item: ToCItem) => {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const copied = await copy(`${base}#${item.id}`);
+      setCopiedId(copied ? item.id : null);
+    },
+    [copy],
+  );
+
   useEffect(() => {
-    if (items.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }
-      },
-      { rootMargin: "-80px 0px -60% 0px", threshold: 0 },
-    );
-
-    for (const item of items) {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    }
-
-    observerRef.current = observer;
-    return () => {
-      observer.disconnect();
-      observerRef.current = null;
-    };
-  }, [items]);
+    if (copyStatus === "idle") setCopiedId(null);
+  }, [copyStatus]);
 
   if (items.length === 0) return null;
+
+  const copyLabel = t("article.copySectionLink");
 
   return (
     <>
@@ -88,8 +104,11 @@ export function ArticleToc({ items }: Props) {
         <TocNav
           items={items}
           activeId={activeId}
+          copiedId={copiedId}
           onNavigate={handleClick}
+          onCopy={handleCopy}
           label={t("article.tocTitle")}
+          copyLabel={copyLabel}
         />
       </details>
 
@@ -98,10 +117,21 @@ export function ArticleToc({ items }: Props) {
         <TocNav
           items={items}
           activeId={activeId}
+          copiedId={copiedId}
           onNavigate={handleClick}
+          onCopy={handleCopy}
           label={t("article.tocTitle")}
+          copyLabel={copyLabel}
         />
       </aside>
+
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {copyStatus === "copied"
+          ? t("article.sectionLinkCopied")
+          : copyStatus === "error"
+            ? t("article.sectionLinkCopyError")
+            : ""}
+      </span>
     </>
   );
 }

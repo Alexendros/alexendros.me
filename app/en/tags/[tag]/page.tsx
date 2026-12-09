@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { generateStaticParams as gen, default as TagPage } from "@/app/tags/[tag]/page";
 import { resolveTagLabel } from "@/lib/content/loader";
 import { siteConfig } from "@/lib/site";
-import { tagPath } from "@/lib/seo/tags";
+import { tagPath, slugifyTag } from "@/lib/seo/tags";
 import { rootOgImageUrl } from "@/lib/seo/og";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
 
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label) return {};
   const path = tagPath(label);
   const alts = hreflangAlternates(path);
+  const isCanonical = tag === slugifyTag(label);
   return {
     title: `#${label} · Tags`,
     description: `Articles tagged #${label}.`,
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/en${path}`,
       languages: alts.languages,
     },
+    ...(isCanonical ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: `#${label} · Alexendros`,
       description: `Articles tagged #${label}.`,
@@ -38,4 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default TagPage;
+export default function EnTagPage(props: Props) {
+  return <TagPage params={props.params} locale="en" />;
+}

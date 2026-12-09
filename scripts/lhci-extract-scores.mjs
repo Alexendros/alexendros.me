@@ -38,13 +38,33 @@ const a11y = score("accessibility");
 const bp = score("best-practices");
 const seo = score("seo");
 
+/** Valor numérico de una auditoría (vacío si Lighthouse no la midió). */
+const metric = (id) => {
+  const value = data.audits?.[id]?.numericValue;
+  return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : "";
+};
+
+const lcp = metric("largest-contentful-paint");
+const cls = metric("cumulative-layout-shift");
+const tbt = metric("total-blocking-time");
+const inp = metric("interaction-to-next-paint");
+const fcp = metric("first-contentful-paint");
+const ttfb = metric("server-response-time");
+
 console.log(`Using report: ${reportPath}`);
 console.log(`perf=${perf}`);
 console.log(`a11y=${a11y}`);
 console.log(`bp=${bp}`);
 console.log(`seo=${seo}`);
+console.log(`lcp=${lcp}`);
+console.log(`cls=${cls}`);
+console.log(`tbt=${tbt}`);
+console.log(`inp=${inp}`);
 
 if (process.env.GITHUB_OUTPUT) {
   const { appendFileSync } = await import("node:fs");
-  appendFileSync(process.env.GITHUB_OUTPUT, `perf=${perf}\na11y=${a11y}\nbp=${bp}\nseo=${seo}\n`);
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `perf=${perf}\na11y=${a11y}\nbp=${bp}\nseo=${seo}\nlcp=${lcp}\ncls=${cls}\ntbt=${tbt}\ninp=${inp}\nfcp=${fcp}\nttfb=${ttfb}\n`,
+  );
 }

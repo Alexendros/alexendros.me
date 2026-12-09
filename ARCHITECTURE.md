@@ -98,10 +98,10 @@ Detalles individuales en [`docs/architecture/decisions/`](docs/architecture/deci
 
 ## 5. Calidad
 
-- Playwright e2e + a11y (axe-core WCAG 2.1 AA) en `tests/`
+- Playwright e2e + a11y (axe-core WCAG 2.1 y 2.2 AA) en `tests/`
 - Lighthouse CI con budgets (LCP, CLS, TBT)
 - CI: `quality` (format, typecheck, lint, verify, audit) → `test`
-  (Vitest vacío, `passWithNoTests`) → `build` (export `out/`) → `smoke`
+  (Vitest con umbral de cobertura) → `build` (export `out/`) → `smoke`
   (rutas canónicas). Jobs de producto `e2e`, `lhci`, `a11y`, `perf`,
   `deploy` no se renombran.
 
@@ -135,7 +135,7 @@ Detalles individuales en [`docs/architecture/decisions/`](docs/architecture/deci
 - Vercel Web Analytics (`@vercel/analytics`) activo.
 - Lighthouse CI con budgets (LCP, CLS, TBT) en
   `.github/workflows/lighthouse-scores.yml`.
-- Tests a11y axe-core WCAG 2.1 AA + health-check en CI.
+- Tests a11y axe-core WCAG 2.1 y 2.2 AA + health-check en CI.
 
 ## 10. Riesgos conocidos
 

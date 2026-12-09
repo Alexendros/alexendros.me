@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generateStaticParams as gen, default as OpinionArticle } from "@/app/opinion/[slug]/page";
+import { generateStaticParams as gen, OpinionArticleView } from "@/app/opinion/[slug]/page";
 import { getRawContent } from "@/lib/content/loader";
 import { siteConfig } from "@/lib/site";
 import { articleOgImageUrl } from "@/lib/seo/og";
@@ -42,4 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default OpinionArticle;
+export default async function EnOpinionArticle({ params }: Props) {
+  const { slug } = await params;
+  return <OpinionArticleView slug={slug} locale="en" />;
+}

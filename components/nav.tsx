@@ -63,7 +63,7 @@ export function Nav() {
     const header = headerRef.current;
     if (!header) return;
     const onScroll = () => {
-      header.dataset.scrolled = window.scrollY > 8 ? "true" : "false";
+      header.dataset["scrolled"] = window.scrollY > 8 ? "true" : "false";
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

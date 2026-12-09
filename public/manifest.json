@@ -1,14 +1,19 @@
 {
+  "id": "/",
   "name": "Alexendros",
   "short_name": "Alexendros",
   "description": "Espacio personal libre de dinero — opinión y pensamiento desde Valencia.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#090909",
   "theme_color": "#090909",
   "orientation": "any",
   "lang": "es",
+  "dir": "ltr",
+  "categories": ["technology", "philosophy", "blog"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icon.svg",
@@ -19,9 +24,36 @@
     {
       "src": "/apple-icon",
       "sizes": "180x180",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
-  "categories": ["technology", "philosophy", "blog"],
-  "prefer_related_applications": false
+  "shortcuts": [
+    {
+      "name": "Opinión",
+      "short_name": "Opinión",
+      "description": "Ensayos y crítica en voz humana.",
+      "url": "/opinion",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Etiquetas",
+      "short_name": "Etiquetas",
+      "description": "Explora los artículos por tema.",
+      "url": "/tags",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
 }

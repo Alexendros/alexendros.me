@@ -32,15 +32,15 @@ Sitio web personal estático para [alexendros.me](https://alexendros.me). Conten
 
 ## Stack
 
-| Capa      | Tecnología                                                                                                                                           |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack)                                                                                             |
-| Estilos   | [Tailwind CSS v4](https://tailwindcss.com) + design system `--ax-*`                                                                                  |
-| Tipado    | [TypeScript](https://www.typescriptlang.org) strict                                                                                                  |
-| Contenido | Markdown (`.mdx`) + [gray-matter](https://github.com/jonschlinkert/gray-matter) + Zod + [react-markdown](https://github.com/remarkjs/react-markdown) |
-| UI        | [shadcn/ui](https://ui.shadcn.com) + [Radix UI](https://www.radix-ui.com) + [Lucide](https://lucide.dev)                                             |
-| Deploy    | [Vercel](https://vercel.com) (export estático)                                                                                                       |
-| Testing   | [Playwright](https://playwright.dev) (e2e + a11y); Vitest presente sin suite unitaria                                                                |
+| Capa      | Tecnología                                                                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack)                                                                                                  |
+| Estilos   | [Tailwind CSS v4](https://tailwindcss.com) + design system `--ax-*`                                                                                       |
+| Tipado    | [TypeScript](https://www.typescriptlang.org) strict                                                                                                       |
+| Contenido | Markdown (`.mdx`) + [gray-matter](https://github.com/jonschlinkert/gray-matter) + Zod + [react-markdown](https://github.com/remarkjs/react-markdown)      |
+| UI        | [shadcn/ui](https://ui.shadcn.com) + [Radix UI](https://www.radix-ui.com) + [Lucide](https://lucide.dev)                                                  |
+| Deploy    | [Vercel](https://vercel.com) (export estático)                                                                                                            |
+| Testing   | [Playwright](https://playwright.dev) (e2e + a11y WCAG 2.1/2.2); [Vitest](https://vitest.dev) (unitarios, componentes y contratos con umbral de cobertura) |
 
 **Ref:** [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) ·
 [ARCHITECTURE](ARCHITECTURE.md) · [AGENTS](AGENTS.md) · [docs/](docs/) ·
@@ -106,18 +106,33 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.18.8</strong> (2026-12-02)</summary>
+<summary><strong>v0.19.0</strong> (2026-12-09)</summary>
 
-## [0.18.8] — 2026-12-02
+## [0.19.0] — 2026-12-09
+
+### Añadido
+
+- Búsqueda semántica ligera compartida entre el diálogo (Ctrl/⌘K) y la nueva página `/search`, destino real del `SearchAction` (noindex) con reintento de carga.
+- Modo lectura inmersivo persistente, progreso de lectura real, Web Share API con copia de respaldo, copia de enlaces de sección y boundaries/skeletons por segmento.
+- JSON-LD ampliado: `CollectionPage`, `ItemList` de etiquetas, `FAQPage` legal, `SearchAction` y `@id` estables; sitemap con etiquetas ES/EN, imágenes con licencia y legales EN; feeds RSS/Atom/JSON descubribles.
+- PWA con service worker v4 (estrategias por recurso, offline y cachés limpias), manifest completo y medición de Web Vitals sin cookies.
+- Suite Vitest real (unitarios, componentes y contratos) con umbral de cobertura del 80 %, axe-core WCAG 2.2 y pruebas de reflujo y tamaño de objetivo.
+- `REUSE.toml`, `LICENSES/`, ROPA, mapa normativo y declaración de accesibilidad; inventario de cookies y `localStorage` verificado contra el código.
+- `robots.ts` estático, cabeceras de seguridad endurecidas y CSP sin atributos inline.
 
 ### Cambiado
 
-- Una sola gramática visual sobre VisualManual: botón, FAB y aviso sin cromo que luego se anulaba; icono público en oklch.
+- TypeScript con `exactOptionalPropertyTypes`, `noImplicitOverride` y `noPropertyAccessFromIndexSignature`; schemas Zod centralizados en `lib/schemas/`.
+- El idioma de la ruta manda sobre `localStorage`; `/en` mantiene `lang` y navegación coherentes y `/en/search` existe.
+- El TOC conserva acentos, desambigua encabezados repetidos e ignora bloques de código; los artículos EN emiten su propia URL e idioma en JSON-LD.
+- `Permissions-Policy` permite `clipboard-write=(self)` para que copiar y compartir funcionen.
 
-### Eliminado
+### Corregido
 
-- Rutas `/fonts` y `/og` del service worker y de `vercel.json` (ya no existen en `public/`).
-- Adaptador IndexedDB / `idb-keyval`, keyframes accordion, scripts de auditoría sin llamador y parches `git apply` obsoletos.
+- El modo lectura se desactiva al salir del artículo y no compite con el `Escape` del diálogo de búsqueda.
+- `validate-jsonld` falla ante JSON mal formado y valida campos mínimos por tipo.
+- Variantes legacy de etiquetas con mayúsculas/acentos quedan `noindex` y canonicalizadas.
+- El job `test` ejecuta la cobertura real y los documentos canónicos describen la suite vigente.
 
 </details>
 <!-- RELEASE_SECTION_END -->

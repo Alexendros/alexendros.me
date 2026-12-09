@@ -18,15 +18,10 @@ test.describe("Tags navigation", () => {
     await expect(firstPill).toBeVisible();
     const href = (await firstPill.getAttribute("href")) ?? "";
     await page.goto(href);
-    // La página de tag muestra un h1 con el nombre del tag
+    // La página de tag muestra un h1 con el nombre del tag y al menos un artículo
+    await expect(page).toHaveURL(/\/tags\/[^/]+$/);
     await expect(page.locator("h1")).toBeVisible();
-    // Debería listar al menos un artículo
-    await expect(page.locator("article").first())
-      .toBeVisible({ timeout: 5000 })
-      .catch(() => {
-        // Si no hay artículos visibles (posible en CI lento), al menos la URL es correcta
-        expect(page.url()).toMatch(/\/tags\//);
-      });
+    await expect(page.locator("article").first()).toBeVisible({ timeout: 5000 });
   });
 
   test("tag detail heading muestra #tag-name", async ({ page }) => {

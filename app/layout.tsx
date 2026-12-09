@@ -12,21 +12,27 @@ import { AntiMonetizationBanner } from "@/components/anti-monetization-banner";
 import { siteConfig } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SwRegister } from "@/components/sw-register";
+import { WebVitals } from "@/components/web-vitals";
 import { SkipLink } from "@/components/skip-link";
 import { prePaintScriptString } from "@/lib/theme-pre-paint";
 
-/** Display / títulos: variable (un solo query; evita fallo Turbopack en Vercel). */
+/**
+ * Display / títulos: variable (un solo query; evita fallo Turbopack en Vercel).
+ * `preload: true` (por defecto) adelanta las dos variables usadas above-the-fold.
+ */
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-source-serif",
   display: "swap",
+  preload: true,
 });
 
-/** Body / UI: variable. */
+/** Body / UI: variable. También se precarga: se usa en el CSS crítico. */
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   variable: "--font-source-sans",
   display: "swap",
+  preload: true,
 });
 
 /** Código y labels: un peso (Plex Mono no es variable en next/font). */
@@ -88,7 +94,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Critical above-the-fold CSS — paints nav + hero before stylesheet loads. */}
+        {/* Resource hints de la analítica de Vercel: script (va) y beacon (vitals). */}
+        <link rel="preconnect" href="https://va.vercel-scripts.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
+        <link rel="preconnect" href="https://vitals.vercel-insights.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
+
+        {/* CSS crítico above-the-fold (nav + hero + reserva del banner).
+            Se mantiene inline y bloqueante a propósito: pinta el primer frame
+            antes de que lleguen los stylesheets de Next/Tailwind y evita FOUC y
+            CLS. Su hash está autorizado en la CSP de vercel.json: no moverlo a
+            un archivo externo ni diferirlo sin actualizar esa CSP. */}
         <style
           dangerouslySetInnerHTML={{
             __html: `html,body{font-family:var(--font-sans);font-size:var(--text-base);line-height:1.5;letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;margin:0;padding:0;font-feature-settings:"ss01","cv11","calt"}
@@ -123,8 +139,25 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
 
         {/* PWA: manifest + apple touch icon */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)" />
+        {/* Feeds: autodescubrimiento para lectores RSS/Atom/JSON */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Alexendros (RSS)"
+          href="/feed.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/atom+xml"
+          title="Alexendros (Atom)"
+          href="/feed.atom"
+        />
+        <link
+          rel="alternate"
+          type="application/feed+json"
+          title="Alexendros (JSON Feed)"
+          href="/feed.json"
+        />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -137,10 +170,10 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/visualmanual/v0.2.0/components.css" />
 
-        {/* Pre-paint locale: read localStorage and set lang before paint */}
+        {/* Pre-paint locale: la ruta manda; nunca hereda `en` de localStorage en páginas ES. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var l=null;try{l=localStorage.getItem('ax-locale')}catch(e){};var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0||l==='en'){document.documentElement.lang='en'}}catch(e){}})()`,
+            __html: `(function(){try{var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0){document.documentElement.lang='en'}}catch(e){}})()`,
           }}
         />
         {/* Pre-paint banner offset: reserve nav space before first paint to avoid CLS */}
@@ -165,6 +198,7 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
               <BackToTop />
               {/* Vercel Web Analytics — privacy-first, no cookies. Activate in Vercel Dashboard → Analytics → Enable */}
               <Analytics />
+              <WebVitals />
               <SwRegister />
               {/* Pre-paint banner measure: el banner es fixed y body reserva su altura
                   vía --ax-banner-offset. La estimación del <head> (3.25/3.5rem) falla

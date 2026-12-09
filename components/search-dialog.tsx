@@ -1,48 +1,12 @@
 "use client";
 
-import { useEffect, useState, useCallback, useId, useRef } from "react";
+import { useEffect, useMemo, useState, useId, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, FileText, Command, X } from "lucide-react";
+import { Search, FileText, Command, X, Eraser } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
-
-interface SearchIndexItem {
-  slug: string;
-  type: "opinion";
-  title: string;
-  description: string;
-  tags: string[];
-  content: string;
-}
-
-export function highlightMatches(text: string, query: string): React.ReactNode {
-  if (!query.trim()) return text;
-  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const parts = text.split(new RegExp(`(${escapedQuery})`, "gi"));
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <mark key={i} className="bg-primary/20 text-foreground rounded-sm px-0.5">
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
-}
-
-function getContentSnippet(content: string, query: string, maxLength = 150): string {
-  if (!query.trim()) return content.slice(0, maxLength) + (content.length > maxLength ? "..." : "");
-  const lower = content.toLowerCase();
-  const idx = lower.indexOf(query.toLowerCase());
-  if (idx === -1) return content.slice(0, maxLength) + (content.length > maxLength ? "..." : "");
-
-  const start = Math.max(0, idx - 60);
-  const end = Math.min(content.length, idx + query.length + 60);
-  let snippet = content.slice(start, end);
-  if (start > 0) snippet = "…" + snippet;
-  if (end < content.length) snippet += "…";
-  return snippet;
-}
+import type { SearchIndexItem } from "@/lib/schemas/search-index";
+import { contentSnippet, highlightMatches, loadSearchIndex, searchIndex } from "@/lib/search";
 
 interface SearchDialogProps {
   open: boolean;
@@ -113,14 +77,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     setLoading(true);
     setLoadError(false);
 
-    fetch("/search-index.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`search index HTTP ${res.status}`);
-        }
-        return res.json();
-      })
-      .then((data: SearchIndexItem[]) => {
+    loadSearchIndex()
+      .then((data) => {
         if (cancelled) return;
         setIndex(data);
         setLoadError(false);
@@ -138,38 +96,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     };
   }, [open, fetched]);
 
-  const results = useCallback(() => {
-    if (!query.trim() || !index.length) return [];
-
-    const q = query.toLowerCase().trim();
-    const scored = index
-      .map((item) => {
-        let score = 0;
-        const titleLower = item.title.toLowerCase();
-        const descLower = item.description.toLowerCase();
-        const tagLower = item.tags.join(" ").toLowerCase();
-        const contentLower = item.content.toLowerCase();
-
-        if (titleLower.includes(q)) score += 100;
-        if (titleLower.startsWith(q)) score += 50;
-        if (tagLower.includes(q)) score += 30;
-        if (descLower.includes(q)) score += 20;
-        if (contentLower.includes(q)) score += 10;
-
-        return { item, score };
-      })
-      .filter((s) => s.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    return scored;
-  }, [query, index]);
+  const scored = useMemo(
+    () => (query.trim() && index.length ? searchIndex(index, query) : []),
+    [query, index],
+  );
 
   const handleSelect = (slug: string, type: string) => {
     onOpenChange(false);
     router.push(`/${type}/${slug}`);
   };
 
-  const scored = results();
   const opinionResults = scored.filter((r) => r.item.type === "opinion");
   const selectedIndex =
     opinionResults.length === 0 ? -1 : Math.min(activeIndex, opinionResults.length - 1);
@@ -243,12 +179,20 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             className="ds-button ds-button--ghost ds-button--icon inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
             aria-label={t("search.clear")}
           >
-            <X className="size-4 text-muted-foreground" />
+            <Eraser className="size-4 text-muted-foreground" aria-hidden="true" />
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => onOpenChange(false)}
+          className="ds-button ds-button--ghost ds-button--icon inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+          aria-label={t("search.close")}
+        >
+          <X className="size-4 text-muted-foreground" aria-hidden="true" />
+        </button>
       </div>
 
-      <div className="overflow-y-auto max-h-[60vh] p-2">
+      <div className="overflow-y-auto max-h-[60vh] p-2" aria-live="polite">
         {loading && (
           <p className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.loading")}
@@ -264,6 +208,14 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         {!loading && !loadError && query.trim() && scored.length === 0 && (
           <p className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.noResults").replace("{query}", query)}
+          </p>
+        )}
+
+        {!loading && !loadError && query.trim() && scored.length > 0 && (
+          <p className="sr-only">
+            {t("search.results")
+              .replace("{count}", String(scored.length))
+              .replace("{query}", query)}
           </p>
         )}
 
@@ -302,7 +254,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground line-clamp-1">
-                  {highlightMatches(getContentSnippet(item.content, query), query)}
+                  {highlightMatches(contentSnippet(item.content, query), query)}
                 </p>
                 {item.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1">

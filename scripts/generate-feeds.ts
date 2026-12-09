@@ -7,25 +7,26 @@ import { siteConfig } from "@/lib/site";
 async function main() {
   const opinion = await getContentCollection("opinion");
 
-  const { rss, atom } = generateFeeds({
+  const { rss, atom, json } = generateFeeds({
     site: siteConfig,
     collections: { opinion },
   });
   await fs.writeFile(path.join(process.cwd(), "public", "feed.xml"), rss, "utf-8");
   await fs.writeFile(path.join(process.cwd(), "public", "feed.atom"), atom, "utf-8");
+  await fs.writeFile(path.join(process.cwd(), "public", "feed.json"), json, "utf-8");
 
-  const { rss: opinionRss, atom: opinionAtom } = generateCollectionFeeds(
-    siteConfig,
-    "opinion",
-    "Opinión",
-    opinion,
-  );
+  const {
+    rss: opinionRss,
+    atom: opinionAtom,
+    json: opinionJson,
+  } = generateCollectionFeeds(siteConfig, "opinion", "Opinión", opinion);
   await fs.writeFile(path.join(process.cwd(), "public", "feed-opinion.xml"), opinionRss, "utf-8");
   await fs.writeFile(path.join(process.cwd(), "public", "feed-opinion.atom"), opinionAtom, "utf-8");
+  await fs.writeFile(path.join(process.cwd(), "public", "feed-opinion.json"), opinionJson, "utf-8");
 
   console.log("Feeds generated:");
-  console.log("  public/feed.xml + public/feed.atom (master)");
-  console.log("  public/feed-opinion.xml + public/feed-opinion.atom");
+  console.log("  public/feed.xml + public/feed.atom + public/feed.json (master)");
+  console.log("  public/feed-opinion.xml + public/feed-opinion.atom + public/feed-opinion.json");
 }
 
 main().catch((error) => {

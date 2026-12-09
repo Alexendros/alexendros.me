@@ -1,41 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Opinión · Alexendros</title>
-  <link href="https://alexendros.me/opinion" />
+  <link rel="alternate" type="text/html" href="https://alexendros.me/opinion" />
+  <link rel="self" type="application/atom+xml" href="https://alexendros.me/feed-opinion.atom" />
+  <link rel="alternate" type="application/feed+json" href="https://alexendros.me/feed-opinion.json" />
   <id>https://alexendros.me/opinion</id>
-  <updated>2026-12-02T17:14:36.398Z</updated>
+  <updated>2026-12-09T02:36:42.922Z</updated>
   <subtitle>Opinión — Espacio personal y libre de dinero de Alexendros: opinión y reflexiones sobre libertad y vida digital desde Valencia. Sin anuncios ni captación.</subtitle>
+  <author>
+    <name>Alexendros</name>
+    <email>contacto@alexendros.me</email>
+  </author>
   <entry>
     <title>Manifiesto «¡Elígete a ti!»</title>
-    <link href="https://alexendros.me/opinion/manifiesto-eligete-a-ti" />
+    <link rel="alternate" type="text/html" href="https://alexendros.me/opinion/manifiesto-eligete-a-ti" />
+    <link rel="enclosure" type="image/png" href="https://alexendros.me/opinion/manifiesto-eligete-a-ti/opengraph-image" />
     <id>https://alexendros.me/opinion/manifiesto-eligete-a-ti</id>
     <updated>2026-07-07T00:00:00.000Z</updated>
     <summary>Por qué elegí quién soy, cómo me reconstruyo y por qué la identidad no debería ser un disfraz prestado.</summary>
   </entry>
   <entry>
     <title>La soberanía digital no es opcional</title>
-    <link href="https://alexendros.me/opinion/soberania-digital" />
+    <link rel="alternate" type="text/html" href="https://alexendros.me/opinion/soberania-digital" />
+    <link rel="enclosure" type="image/png" href="https://alexendros.me/opinion/soberania-digital/opengraph-image" />
     <id>https://alexendros.me/opinion/soberania-digital</id>
     <updated>2026-06-20T10:00:00.000Z</updated>
     <summary>Recuperar el control de lo digital es un acto de libertad, no un hobby técnico.</summary>
   </entry>
   <entry>
     <title>Menos plataformas, más protocolos</title>
-    <link href="https://alexendros.me/opinion/protocolos-vs-plataformas" />
+    <link rel="alternate" type="text/html" href="https://alexendros.me/opinion/protocolos-vs-plataformas" />
+    <link rel="enclosure" type="image/png" href="https://alexendros.me/opinion/protocolos-vs-plataformas/opengraph-image" />
     <id>https://alexendros.me/opinion/protocolos-vs-plataformas</id>
     <updated>2026-06-18T09:00:00.000Z</updated>
     <summary>Las plataformas son jardines amurallados. Los protocolos son caminos abiertos. La diferencia es política.</summary>
   </entry>
   <entry>
     <title>Crítica tecnológica: más allá del ludismo</title>
-    <link href="https://alexendros.me/opinion/critica-tecnologica" />
+    <link rel="alternate" type="text/html" href="https://alexendros.me/opinion/critica-tecnologica" />
+    <link rel="enclosure" type="image/png" href="https://alexendros.me/opinion/critica-tecnologica/opengraph-image" />
     <id>https://alexendros.me/opinion/critica-tecnologica</id>
     <updated>2026-06-15T14:30:00.000Z</updated>
     <summary>Rechazar la tecnología por sistema es tan ingenuo como adoptarla sin pensar. La crítica honesta exige matices.</summary>
   </entry>
   <entry>
     <title>Escape del feudo algorítmico</title>
-    <link href="https://alexendros.me/opinion/escape-del-feudo-algoritmico" />
+    <link rel="alternate" type="text/html" href="https://alexendros.me/opinion/escape-del-feudo-algoritmico" />
+    <link rel="enclosure" type="image/png" href="https://alexendros.me/opinion/escape-del-feudo-algoritmico/opengraph-image" />
     <id>https://alexendros.me/opinion/escape-del-feudo-algoritmico</id>
     <updated>2026-06-10T16:00:00.000Z</updated>
     <summary>Los algoritmos no están pensados para servirte: están pensados para retenerte. Hay salida.</summary>

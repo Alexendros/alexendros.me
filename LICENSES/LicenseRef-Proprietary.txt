@@ -1,0 +1,8 @@
+The name, logo and distinctive signs of Alexendros (including the site icon
+public/icon.svg) are excluded from the MIT and CC BY-NC-SA 4.0 licences that
+cover the rest of this repository.
+
+Copyright (c) 2026 Alejandro Domingo Agustí (Alexendros). All rights reserved.
+
+No licence is granted for the use of these distinctive signs. The MIT licence
+covering the source code does not grant trademark or branding rights.

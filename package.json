@@ -1,6 +1,6 @@
 {
   "name": "website-alexendrosme",
-  "version": "0.18.8",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "description": "Sitio web personal de Alexendros — espacio libre de dinero para opinión y pensamiento. Next.js 16, Tailwind v4, TypeScript strict, export estático.",
@@ -18,7 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/a11y-wcag22.spec.ts",
     "test:visual": "playwright test --grep @visual",
     "test:hash": "tsx scripts/hash-inline-blocks.ts",
     "deploy": "vercel deploy --prod --yes",

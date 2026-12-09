@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
 import { rootOgImageUrl } from "@/lib/seo/og";
@@ -28,16 +29,17 @@ export default function PrivacyPage() {
       <BreadcrumbJsonLd
         items={[{ name: "Privacy policy", href: `${siteConfig.url}/en/legal/privacidad` }]}
       />
+      <LegalFaqJsonLd page="privacidad" locale="en" />
       <h1>Privacy policy</h1>
 
       <p>
         This policy explains what personal data is processed when you visit alexendros.me, for what
-        purpose and on what legal basis, in accordance with Regulation (EU) 2016/679 (GDPR) and
-        Spanish Organic Law 3/2018 (LOPDGDD).
+        purpose, on what legal basis and for how long, in accordance with Regulation (EU) 2016/679
+        (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).
       </p>
 
       <section aria-labelledby="priv-responsable">
-        <h2 id="priv-responsable">Data controller</h2>
+        <h2 id="priv-responsable">Who is the data controller?</h2>
         <p>
           Alejandro Domingo Agustí, NIF 21002968N, C/ Puebla de Farnals 51-18, Valencia, Spain.{" "}
           <a href="mailto:contacto@alexendros.me">contacto@alexendros.me</a>.
@@ -45,7 +47,7 @@ export default function PrivacyPage() {
       </section>
 
       <section aria-labelledby="priv-datos">
-        <h2 id="priv-datos">What data we process and why</h2>
+        <h2 id="priv-datos">What data is processed and why?</h2>
         <table className="legal-table">
           <thead>
             <tr>
@@ -53,6 +55,7 @@ export default function PrivacyPage() {
               <th scope="col">Data</th>
               <th scope="col">Purpose</th>
               <th scope="col">Legal basis</th>
+              <th scope="col">Retention</th>
             </tr>
           </thead>
           <tbody>
@@ -63,79 +66,98 @@ export default function PrivacyPage() {
               </td>
               <td data-label="Purpose">Handle and reply to your enquiry</td>
               <td data-label="Legal basis">Consent (Art. 6.1.a GDPR)</td>
+              <td data-label="Retention">
+                Up to 1 year from the last contact; afterwards they are deleted unless a legal
+                obligation requires retention
+              </td>
             </tr>
             <tr>
               <td data-label="Source">Deployment and hosting provider (Vercel)</td>
-              <td data-label="Data">IP address, user agent, requested URL and timestamp</td>
+              <td data-label="Data">
+                IP address, user agent, requested URL, request headers and timestamp
+              </td>
               <td data-label="Purpose">Serve the site, keep it secure and prevent abuse</td>
               <td data-label="Legal basis">Legitimate interest (Art. 6.1.f GDPR)</td>
+              <td data-label="Retention">
+                Runtime logs: 1 hour to 30 days depending on the Vercel plan
+              </td>
             </tr>
             <tr>
               <td data-label="Source">Web analytics (Vercel Web Analytics)</td>
               <td data-label="Data">
-                Page URL, referrer, approximate country, operating system, browser and device type
+                Page URL and path, referrer, approximate country and city, operating system,
+                browser, device type and date
               </td>
               <td data-label="Purpose">Measure aggregate use of the site</td>
               <td data-label="Legal basis">Legitimate interest (Art. 6.1.f GDPR)</td>
+              <td data-label="Retention">
+                1 month on Hobby, 12 months on Pro and 24 months on Enterprise or with Web Analytics
+                Plus; the visitor session is discarded after 24 hours
+              </td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section aria-labelledby="priv-analitica">
-        <h2 id="priv-analitica">About web analytics</h2>
+        <h2 id="priv-analitica">Are cookies used for analytics?</h2>
         <p>
           The site uses Vercel Web Analytics to obtain aggregated visit statistics. This system does
-          not set third-party cookies or track users across sites: it identifies each visit with an
-          anonymous derived value, not with data that could identify you directly. No profiles are
-          created, no advertising is shown, and the data is neither sold nor shared for commercial
-          purposes.
+          not set cookies or track users across sites: it identifies each visit with a hash derived
+          from the request, not with data that could identify you directly, and discards the visitor
+          session after 24 hours. No profiles are created, no advertising is shown, and the data is
+          neither sold nor shared for commercial purposes.
         </p>
       </section>
 
       <section aria-labelledby="priv-conservacion">
-        <h2 id="priv-conservacion">How long we keep data</h2>
+        <h2 id="priv-conservacion">How long is data kept?</h2>
         <p>
-          Emails you send are kept for as long as necessary to handle the conversation and, where
-          applicable, for the statutory limitation periods of legal liabilities. Technical hosting
-          and analytics information is kept according to the retention periods of the respective
-          providers.
+          Emails you send are kept for as long as necessary to handle the conversation and then, for
+          up to one year from the last contact, unless a legal obligation requires a longer period.
+          Technical hosting information is kept according to the retention periods of the Vercel
+          plan (1 hour to 30 days) and analytics data according to the plan's reporting window (1 to
+          24 months). When they are no longer needed, they are deleted or anonymised.
         </p>
       </section>
 
       <section aria-labelledby="priv-destinatarios">
-        <h2 id="priv-destinatarios">Recipients and data processors</h2>
+        <h2 id="priv-destinatarios">Who is data shared with?</h2>
         <p>
           We do not share data with third parties for commercial purposes. The following providers
           access technical data as data processors, under contracts compliant with the GDPR:
         </p>
         <ul>
           <li>
-            <strong>Vercel Inc.</strong> — deployment and hosting of the site, and the web analytics
-            service.
+            <strong>Vercel Inc.</strong> — deployment, hosting and CDN of the site, and the web
+            analytics service. It acts as processor for the site's data and as controller for the
+            data generated by the service itself, in accordance with its privacy notice.
           </li>
           <li>
-            <strong>Hostinger</strong> — domain registration and DNS service.
+            <strong>Hostinger</strong> — domain registration and DNS service. It processes the
+            domain holder's data, not visitors' data.
           </li>
           <li>
             <strong>Proton AG (Proton Mail)</strong> — email service based in Switzerland, with
             end-to-end encryption between Proton users.
           </li>
         </ul>
+        <p>No Google Analytics, Meta Pixel, advertising platforms or other recipients are used.</p>
       </section>
 
       <section aria-labelledby="priv-transferencias">
-        <h2 id="priv-transferencias">International transfers</h2>
+        <h2 id="priv-transferencias">Are there international transfers?</h2>
         <p>
-          Vercel Inc. is established in the United States. Data transfers arising from its service
-          rely on the standard contractual clauses approved by the European Commission and on the
-          safeguards provided in its data processing agreement. Proton AG is based in Switzerland, a
-          country with an adequacy decision from the European Commission.
+          Vercel Inc. is established in the United States and is certified under the EU-US Data
+          Privacy Framework. As an additional safeguard, its data processing addendum incorporates
+          the standard contractual clauses approved by the European Commission. Proton AG is based
+          in Switzerland, a country with an adequacy decision from the European Commission.
+          Hostinger provides the service from the European Union.
         </p>
       </section>
 
       <section aria-labelledby="priv-derechos">
-        <h2 id="priv-derechos">Your rights</h2>
+        <h2 id="priv-derechos">What are your rights?</h2>
         <p>You may exercise the following rights:</p>
         <ul>
           <li>
@@ -174,7 +196,7 @@ export default function PrivacyPage() {
       </section>
 
       <section aria-labelledby="priv-seguridad">
-        <h2 id="priv-seguridad">Security</h2>
+        <h2 id="priv-seguridad">What security measures apply?</h2>
         <p>
           We apply technical and organisational measures appropriate to the risk to protect personal
           data (Art. 32 GDPR). If a security breach likely to result in a risk to people's rights
@@ -182,7 +204,7 @@ export default function PrivacyPage() {
           Articles 33 and 34 GDPR.
         </p>
         <p>
-          <em>Last updated: December 2026.</em>
+          <em>Last reviewed: December 2026 (2026-12).</em>
         </p>
       </section>
     </>

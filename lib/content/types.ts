@@ -1,16 +1,7 @@
-import { z } from "zod";
+import type { Frontmatter } from "@/lib/schemas/frontmatter";
 
-export const FrontmatterSchema = z.object({
-  title: z.string(),
-  date: z.string().datetime(),
-  tags: z.array(z.string()).default([]),
-  description: z.string().optional(),
-  status: z.string().optional(),
-  canonical: z.string().url().optional(),
-  draft: z.boolean().default(false),
-});
-
-export type Frontmatter = z.infer<typeof FrontmatterSchema>;
+export { FrontmatterSchema } from "@/lib/schemas/frontmatter";
+export type { Frontmatter } from "@/lib/schemas/frontmatter";
 
 export interface ContentItem {
   slug: string;

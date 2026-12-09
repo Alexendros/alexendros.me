@@ -6,6 +6,13 @@
     @apply border-border;
   }
 
+  /* WCAG 2.4.7 / 2.4.11 — visible keyboard focus on every interactive element.
+     Component rules may refine it; this is the baseline that cannot be lost. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -50,6 +57,13 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");
   }
+}
+
+/* Reflow (WCAG 1.4.10): los <hr class="site-shell"> combinan width:100% con el
+   padding horizontal de `.site-shell`; con el `content-box` heredado superaban
+   el viewport a 320 px. Sin capa para ganar al estilo de componentes. */
+hr.site-shell {
+  box-sizing: border-box;
 }
 
 /* Alto contraste: fuera de capa para ganar a la utilidad de outline. */

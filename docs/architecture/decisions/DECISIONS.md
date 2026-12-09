@@ -17,5 +17,6 @@
 | 0004 | Pre-paint theme cookie + inline script     | accepted   |
 | 0005 | Tipografía editorial                       | accepted   |
 | 0006 | Consolidación de contenido y rutas legales | accepted   |
+| 0007 | Cumplimiento 2026: legal, cabeceras, REUSE | accepted   |
 
 Nuevas decisiones: copia `0001-template.md` y registra la fila en esta tabla.

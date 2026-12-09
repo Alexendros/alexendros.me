@@ -102,11 +102,13 @@ const es: TranslationDict = {
     ariaLabel: "Tema actual: {theme}. Cambiar tema.",
     groupLabel: "Tema",
     announced: "Tema: {theme}.",
+    select: "Cambiar tema a {theme}",
   },
 
   localeToggle: {
     ariaLabel: "Idioma actual: {locale}. Cambiar idioma.",
     groupLabel: "Idioma",
+    select: "Cambiar idioma a {locale}",
   },
 
   collection: {
@@ -121,6 +123,16 @@ const es: TranslationDict = {
     minutesShort: "min de lectura",
     tocTitle: "En este artículo",
     related: "Sigue leyendo",
+    share: "Compartir artículo",
+    linkCopied: "Enlace copiado",
+    linkCopyError: "No se pudo copiar el enlace",
+    copySectionLink: "Copiar enlace de la sección",
+    sectionLinkCopied: "Enlace de la sección copiado",
+    sectionLinkCopyError: "No se pudo copiar el enlace de la sección",
+    readerMode: "Modo lectura",
+    readerModeOn: "Salir del modo lectura",
+    readerModeOff: "Activar modo lectura",
+    loading: "Cargando artículo…",
   },
 
   opinion: {
@@ -138,6 +150,7 @@ const es: TranslationDict = {
     countTotalSuffix: "en total.",
     detailCountOne: "artículo con esta etiqueta",
     detailCountMany: "artículos con esta etiqueta",
+    loading: "Cargando artículos…",
   },
 
   pwa: {
@@ -155,8 +168,13 @@ const es: TranslationDict = {
     sectionOpinion: "Opinión",
     shortcut: "Buscar (Ctrl/⌘K)",
     loadError: "No se pudo cargar el índice de búsqueda. Intenta de nuevo más tarde.",
+    retry: "Reintentar",
     loading: "Cargando índice de búsqueda...",
     clear: "Limpiar búsqueda",
+    close: "Cerrar búsqueda",
+    pageTitle: "Buscar",
+    pageLead:
+      "Busca en los artículos de opinión. También puedes abrir el buscador con Ctrl/⌘K desde cualquier página.",
   },
 
   errors: {
@@ -167,6 +185,13 @@ const es: TranslationDict = {
     errorDesc: "Se ha producido un error inesperado. Puedes reintentarlo o volver al inicio.",
     errorRetry: "Reintentar",
     errorCta: "Volver al inicio",
+    articleErrorTitle: "No se pudo cargar el artículo",
+    articleErrorDesc:
+      "El artículo no está disponible en este momento. Reintenta o vuelve a la colección.",
+    articleErrorCta: "Volver a Opinión",
+    tagErrorTitle: "No se pudo cargar la etiqueta",
+    tagErrorDesc: "La etiqueta no está disponible en este momento. Reintenta o vuelve al índice.",
+    tagErrorCta: "Ver todas las etiquetas",
   },
 
   contact: {
@@ -176,6 +201,11 @@ const es: TranslationDict = {
     copy: "Copiar correo",
     copied: "Correo copiado",
     copyError: "No se pudo copiar el correo",
+  },
+
+  sheet: {
+    label: "Menú de navegación",
+    close: "Cerrar panel",
   },
 };
 

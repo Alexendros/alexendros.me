@@ -18,10 +18,10 @@ export function LocaleToggle() {
           type="button"
           lang={item.value}
           aria-pressed={locale === item.value}
+          aria-label={`${item.label} — ${t("localeToggle.select").replace("{locale}", item.name)}`}
           onClick={() => setLocale(item.value)}
         >
           {item.label}
-          <span className="ds-vh">{item.name}</span>
         </button>
       ))}
     </div>

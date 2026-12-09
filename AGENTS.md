@@ -76,8 +76,9 @@ crearlos como **draft**.
 ## Stack y comandos
 
 - Node 24 (`.nvmrc`), pnpm 11 (`packageManager`), TypeScript strict, Next.js 16, Tailwind v4
-- Suite activa: Playwright e2e en `tests/`. El job `test` de Vitest pasa
-  vacío (`passWithNoTests`); la cobertura de código ya no se mide en CI.
+- Suite activa: Playwright e2e/a11y en `tests/` y Vitest (unitarios, componentes
+  y contratos) con umbral global de cobertura del 80 % (`pnpm run test:coverage`).
+  El job `test` de CI ejecuta la cobertura.
 
 ```bash
 nvm use && pnpm install --frozen-lockfile

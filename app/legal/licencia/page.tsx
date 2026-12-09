@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
+import { hreflangAlternates } from "@/lib/seo/hreflang";
+
+const alts = hreflangAlternates("/legal/licencia");
 
 export const metadata: Metadata = {
   title: "Licencia",
   description:
     "Licencias de los contenidos y del código fuente de alexendros.me: CC BY-NC-SA 4.0 y MIT.",
-  alternates: { canonical: "/legal/licencia" },
+  alternates: { canonical: alts.canonical, languages: alts.languages },
 };
 
 export default function LicenciaPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Licencia", href: `${siteConfig.url}/legal/licencia` }]} />
+      <LegalFaqJsonLd page="licencia" />
       <h1>Licencia</h1>
 
       <p>
@@ -21,7 +26,7 @@ export default function LicenciaPage() {
       </p>
 
       <section aria-labelledby="lic-contenido">
-        <h2 id="lic-contenido">Contenidos editoriales — CC BY-NC-SA 4.0</h2>
+        <h2 id="lic-contenido">¿Qué licencia tienen los contenidos editoriales?</h2>
         <p>
           Los artículos, textos e ilustraciones originales se publican bajo la licencia{" "}
           <a
@@ -60,7 +65,7 @@ export default function LicenciaPage() {
       </section>
 
       <section aria-labelledby="lic-codigo">
-        <h2 id="lic-codigo">Código fuente — MIT</h2>
+        <h2 id="lic-codigo">¿Qué licencia tiene el código fuente?</h2>
         <p>
           El código fuente de este sitio se publica bajo la licencia{" "}
           <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">
@@ -79,7 +84,7 @@ export default function LicenciaPage() {
       </section>
 
       <section aria-labelledby="lic-exclusiones">
-        <h2 id="lic-exclusiones">Qué queda fuera</h2>
+        <h2 id="lic-exclusiones">¿Qué queda fuera de las licencias?</h2>
         <p>
           Ninguna de las dos licencias cubre el nombre, el logotipo ni los signos distintivos del
           titular. Tampoco cubren los materiales de terceros —tipografías, librerías de software y
@@ -87,14 +92,25 @@ export default function LicenciaPage() {
         </p>
       </section>
 
+      <section aria-labelledby="lic-spdx">
+        <h2 id="lic-spdx">¿Qué identificadores SPDX se usan?</h2>
+        <p>
+          El repositorio declara las licencias con identificadores SPDX: <code>MIT</code> para el
+          código fuente y <code>CC-BY-NC-SA-4.0</code> para los contenidos editoriales y los
+          recursos del manual de diseño, mediante el archivo <code>REUSE.toml</code> y los textos de{" "}
+          <code>LICENSES/</code>. Las tipografías incluidas se distribuyen bajo la SIL Open Font
+          License 1.1 (<code>OFL-1.1</code>).
+        </p>
+      </section>
+
       <section aria-labelledby="lic-contacto">
-        <h2 id="lic-contacto">Contacto</h2>
+        <h2 id="lic-contacto">¿Cómo resolver dudas sobre el uso?</h2>
         <p>
           Si tienes dudas sobre el uso de estos materiales, escríbeme a{" "}
           <a href="mailto:contacto@alexendros.me">contacto@alexendros.me</a>.
         </p>
         <p>
-          <em>Última actualización: diciembre de 2026.</em>
+          <em>Última revisión: diciembre de 2026 (2026-12).</em>
         </p>
       </section>
     </>

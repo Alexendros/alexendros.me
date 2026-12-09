@@ -24,7 +24,7 @@ test.describe("Article table of contents", () => {
 
     for (let i = 0; i < count; i++) {
       const href = await tocLinks.nth(i).getAttribute("href");
-      expect(href).toMatch(/^#[a-z0-9-]+$/);
+      expect(href).toMatch(/^#[\p{L}\p{N}-]+$/u);
     }
   });
 
