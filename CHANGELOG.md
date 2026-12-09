@@ -13,6 +13,17 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.19.3] — 2026-12-09
+
+### Cambiado
+
+- Documentación: síntesis radical a 13 archivos .md (7 raíz + 7 docs/), purga de 7 directorios históricos y 10 archivos obsoletos, consolidación en docs/SECURITY.md, docs/guides.md, docs/runbooks.md, tests/README.md; migración DESIGN.md/STYLEGUIDE.md/ROADMAP.md a docs/; actualización AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md, README.md
+
+### Añadido
+
+- Licencia propietaria en LICENSES/proprietary.txt y LICENSE; badge README actualizado a Proprietary
+- Eliminados .zed/ y .impeccable/
+
 ## [0.19.2] — 2026-12-09 · corrección SEO
 
 ### Corregido

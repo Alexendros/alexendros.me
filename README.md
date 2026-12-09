@@ -21,7 +21,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-06b6d4?logo=tailwindcss)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/typescript-strict-3178c6?logo=typescript)](https://www.typescriptlang.org)
 [![Tests: Playwright e2e](https://img.shields.io/badge/tests-Playwright%20e2e-44cc11?logo=playwright)](https://github.com/Soluciones-Alexendros/website-alexendrosme/actions)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 [![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-orange.svg)](https://alexendros.me/legal/licencia)
 
 ## Qué es
@@ -42,8 +42,7 @@ Sitio web personal estático para [alexendros.me](https://alexendros.me). Conten
 | Deploy    | [Vercel](https://vercel.com) (export estático)                                                                                                            |
 | Testing   | [Playwright](https://playwright.dev) (e2e + a11y WCAG 2.1/2.2); [Vitest](https://vitest.dev) (unitarios, componentes y contratos con umbral de cobertura) |
 
-**Ref:** [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) ·
-[ARCHITECTURE](ARCHITECTURE.md) · [AGENTS](AGENTS.md) · [docs/](docs/) ·
+**Ref:** [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [AGENTS](AGENTS.md) · [docs/](docs/) ·
 [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
 
 ## Desarrollo local
@@ -84,14 +83,13 @@ pnpm run typecheck
 ├── content/              # MDX (opinion)
 ├── lib/                  # Utilidades (cn, content loader, schemas)
 ├── public/               # Assets estáticos
-├── DESIGN.md             # Sistema de diseño v1
 ├── ARCHITECTURE.md       # Decisiones técnicas
-└── docs/                 # ADRs, guías y runbooks
+├── docs/                 # DESIGN.md, STYLEGUIDE.md, SECURITY.md, guides.md, runbooks.md, ROADMAP.md
 ```
 
 ## Sistema de diseño
 
-Ver [DESIGN.md](DESIGN.md) para documentación completa de tokens, componentes y principios.
+Ver [docs/DESIGN.md](docs/DESIGN.md) para documentación completa de tokens, componentes y principios.
 
 Tokens con prefijo `--ax-*` para colores, motion, spacing y layout. Triple cadena de aliases compatible con shadcn/ui.
 
@@ -102,17 +100,22 @@ Código fuente: [MIT](LICENSE). Detalle de ambas:
 [página de licencia](https://alexendros.me/legal/licencia).
 Contribuciones: [CONTRIBUTING.md](CONTRIBUTING.md).
 Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
-[SECURITY.md](SECURITY.md). Soporte: [SUPPORT.md](SUPPORT.md).
+[SECURITY.md](SECURITY.md).
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.2</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.3</strong> (2026-12-09)</summary>
 
-## [0.19.2] — 2026-12-09 · corrección SEO
+## [0.19.3] — 2026-12-09
 
-### Corregido
+### Cambiado
 
-- Los artículos de opinión dejan de anunciar una traducción EN inexistente: `hreflang` solo `es` + `x-default`, `/en/opinion/:slug` canonicaliza al artículo ES y el cambio de idioma desde un artículo lleva a la colección `/en/opinion`.
+- Documentación: síntesis radical a 13 archivos .md (7 raíz + 7 docs/), purga de 7 directorios históricos y 10 archivos obsoletos, consolidación en docs/SECURITY.md, docs/guides.md, docs/runbooks.md, tests/README.md; migración DESIGN.md/STYLEGUIDE.md/ROADMAP.md a docs/; actualización AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md, README.md
+
+### Añadido
+
+- Licencia propietaria en LICENSES/proprietary.txt y LICENSE; badge README actualizado a Proprietary
+- Eliminados .zed/ y .impeccable/
 
 </details>
 <!-- RELEASE_SECTION_END -->

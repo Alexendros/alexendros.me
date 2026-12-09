@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { buildMailto } from "@/lib/contact";
 import { PRINCIPLE_LINKS } from "@/lib/principles";
 import { extractToc } from "@/lib/content/toc";
@@ -6,6 +7,7 @@ import {
   CACHE_VERSION,
   DATA_PATTERNS,
   NEVER_CACHE,
+  OFFLINE_URLS,
   PAGES_CACHE,
   selectStrategy,
   STATIC_CACHE,
@@ -107,7 +109,13 @@ describe("sw-strategy", () => {
   it("expone una versión coherente en los nombres de caché", () => {
     expect(STATIC_CACHE).toBe(`ax-static-${CACHE_VERSION}`);
     expect(PAGES_CACHE).toBe(`ax-pages-${CACHE_VERSION}`);
-    expect(CACHE_VERSION).toBe("v4");
+    expect(CACHE_VERSION).toBe("v5");
+  });
+
+  it("precachea la página offline en sus variantes limpia y .html", () => {
+    expect(OFFLINE_URLS).toEqual(["/offline", "/offline.html"]);
+    const sw = readFileSync("public/sw.js", "utf8");
+    for (const url of OFFLINE_URLS) expect(sw).toContain(`"${url}"`);
   });
 
   it("nunca cachea el service worker ni los bundles de workbox", () => {

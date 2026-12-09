@@ -1,21 +1,30 @@
-MIT License
+Licencia Propietaria — Todos los derechos reservados
 
-Copyright (c) 2026 Alejandro Domingo Agustí (Alexendros)
+Copyright (c) 2024-2026 Alejandro Domingo Agustí (Alexendros).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Este repositorio contiene código y contenido personal protegido por derechos
+de autor. No se concede ninguna licencia para usar, copiar, modificar,
+fusionar, publicar, distribuir, sublicenciar, ni vender copias del Software
+o del Contenido, ni para permitir a terceros hacerlo, sin el permiso previo
+por escrito del titular de los derechos.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+El contenido editorial (artículos, opiniones, textos en content/opinion/,
+páginas legales) está protegido como obra literaria. El código fuente
+(aplicación Next.js, componentes, utilidades, configuración, tests,
+documentación técnica) está protegido como obra de software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Queda expresamente prohibido:
+- El uso comercial del contenido editorial o del código
+- La creación de obras derivadas sin autorización
+- La redistribución del contenido o código en cualquier medio
+- El uso del nombre, marca, logotipo o identidad visual de "Alexendros" o
+  "alexendros.me" sin autorización
+- El entrenamiento de modelos de IA/ML con este contenido o código
+
+Para solicitar permisos, contacte a: contacto@alexendros.me
+
+Las dependencias de terceros (listadas en package.json) mantienen sus propias
+licencias originales según lo definido en sus respectivos paquetes y en el
+archivo REUSE.toml.
+
+Texto completo: LICENSES/proprietary.txt
