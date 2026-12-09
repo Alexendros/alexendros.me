@@ -106,33 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.0</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.1</strong> (2026-12-09)</summary>
 
-## [0.19.0] — 2026-12-09
-
-### Añadido
-
-- Búsqueda semántica ligera compartida entre el diálogo (Ctrl/⌘K) y la nueva página `/search`, destino real del `SearchAction` (noindex) con reintento de carga.
-- Modo lectura inmersivo persistente, progreso de lectura real, Web Share API con copia de respaldo, copia de enlaces de sección y boundaries/skeletons por segmento.
-- JSON-LD ampliado: `CollectionPage`, `ItemList` de etiquetas, `FAQPage` legal, `SearchAction` y `@id` estables; sitemap con etiquetas ES/EN, imágenes con licencia y legales EN; feeds RSS/Atom/JSON descubribles.
-- PWA con service worker v4 (estrategias por recurso, offline y cachés limpias), manifest completo y medición de Web Vitals sin cookies.
-- Suite Vitest real (unitarios, componentes y contratos) con umbral de cobertura del 80 %, axe-core WCAG 2.2 y pruebas de reflujo y tamaño de objetivo.
-- `REUSE.toml`, `LICENSES/`, ROPA, mapa normativo y declaración de accesibilidad; inventario de cookies y `localStorage` verificado contra el código.
-- `robots.ts` estático, cabeceras de seguridad endurecidas y CSP sin atributos inline.
-
-### Cambiado
-
-- TypeScript con `exactOptionalPropertyTypes`, `noImplicitOverride` y `noPropertyAccessFromIndexSignature`; schemas Zod centralizados en `lib/schemas/`.
-- El idioma de la ruta manda sobre `localStorage`; `/en` mantiene `lang` y navegación coherentes y `/en/search` existe.
-- El TOC conserva acentos, desambigua encabezados repetidos e ignora bloques de código; los artículos EN emiten su propia URL e idioma en JSON-LD.
-- `Permissions-Policy` permite `clipboard-write=(self)` para que copiar y compartir funcionen.
+## [0.19.1] — 2026-12-09
 
 ### Corregido
 
-- El modo lectura se desactiva al salir del artículo y no compite con el `Escape` del diálogo de búsqueda.
-- `validate-jsonld` falla ante JSON mal formado y valida campos mínimos por tipo.
-- Variantes legacy de etiquetas con mayúsculas/acentos quedan `noindex` y canonicalizadas.
-- El job `test` ejecuta la cobertura real y los documentos canónicos describen la suite vigente.
+- Los archivos sin extensión del export (`/apple-icon`, `/opinion/:slug/opengraph-image`) se sirven como `image/png` y el manifest como `application/manifest+json`; los feeds usan sus tipos RSS, Atom y JSON. Evita previews sociales e iconos PWA rotos.
 
 </details>
 <!-- RELEASE_SECTION_END -->

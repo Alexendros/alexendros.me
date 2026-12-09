@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.19.1] — 2026-12-09
+
+### Corregido
+
+- Los archivos sin extensión del export (`/apple-icon`, `/opinion/:slug/opengraph-image`) se sirven como `image/png` y el manifest como `application/manifest+json`; los feeds usan sus tipos RSS, Atom y JSON. Evita previews sociales e iconos PWA rotos.
+
 ## [0.19.0] — 2026-12-09
 
 ### Añadido
