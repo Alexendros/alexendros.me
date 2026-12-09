@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased] · corrección offline
+
+### Corregido
+
+- El fallback offline del service worker funciona en producción: Vercel sirve el export con URL limpia (`/offline`), así que el SW precachea y usa `/offline` además de `/offline.html` (caché `v5`). `/offline.html` redirige a `/offline` para clientes antiguos.
+
 ## [0.19.2] — 2026-12-09 · corrección SEO
 
 ### Corregido

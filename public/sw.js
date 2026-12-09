@@ -14,14 +14,17 @@
  * activate reclama los clientes abiertos para que el nuevo SW tome el control.
  */
 
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const STATIC_CACHE = `ax-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `ax-pages-${CACHE_VERSION}`;
 const DATA_CACHE = `ax-data-${CACHE_VERSION}`;
 const CURRENT_CACHES = [STATIC_CACHE, PAGES_CACHE, DATA_CACHE];
 
-const OFFLINE_URL = "/offline.html";
-const PRECACHE_URLS = ["/", "/offline.html", "/manifest.json", "/icon.svg"];
+// Vercel sirve el export con URLs limpias (`/offline`); `serve out` y el export
+// local usan el fichero (`/offline.html`). Se precachean ambas y se usa la
+// primera disponible para no romper el fallback en ningún entorno.
+const OFFLINE_URLS = ["/offline", "/offline.html"];
+const PRECACHE_URLS = ["/", ...OFFLINE_URLS, "/manifest.json", "/icon.svg"];
 
 const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
 const DATA_PATTERNS = [
@@ -102,8 +105,13 @@ function staleWhileRevalidate(event) {
 
     // Preferimos la copia de la propia ruta (p. ej. "/" precacheado) antes
     // que la página genérica de offline.
-    const fallback = (await caches.match(request)) || (await caches.match(OFFLINE_URL));
-    if (fallback) return fallback;
+    const own = await caches.match(request);
+    if (own) return own;
+
+    for (const url of OFFLINE_URLS) {
+      const fallback = await caches.match(url);
+      if (fallback) return fallback;
+    }
 
     return new Response("Offline", {
       status: 503,
