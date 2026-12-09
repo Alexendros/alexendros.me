@@ -38,4 +38,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default TagPage;
+export default function EnTagPage(props: Props) {
+  return <TagPage params={props.params} locale="en" />;
+}

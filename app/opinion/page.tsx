@@ -7,6 +7,8 @@ import { hreflangAlternates } from "@/lib/seo/hreflang";
 import { OpinionFeatured, OpinionArchive } from "@/components/opinion-list";
 import { LocaleLink } from "@/components/locale-link";
 import { CollectionLabel, CollectionEmpty, BackHomeLabel } from "@/components/translated-labels";
+import { CollectionPageJsonLd } from "@/components/collection-json-ld";
+import type { JsonLdLanguage } from "@/lib/seo/collection";
 
 const alts = hreflangAlternates("/opinion");
 
@@ -33,13 +35,43 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function OpinionPage() {
+interface OpinionPageProps {
+  locale?: JsonLdLanguage;
+}
+
+export default async function OpinionPage({ locale = "es" }: OpinionPageProps) {
   const articles = await getContentCollection("opinion");
   const [featured, ...archive] = articles;
+  const prefix = locale === "en" ? "/en" : "";
+  const collectionUrl = `${siteConfig.url}${prefix}/opinion`;
 
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Opinión", href: `${siteConfig.url}/opinion` }]} />
+      <CollectionPageJsonLd
+        id="opinion-collection-json-ld"
+        url={collectionUrl}
+        name={locale === "en" ? "Opinion" : "Opinión"}
+        description={
+          locale === "en"
+            ? "First-person writing on freedom, attention and digital life."
+            : "Escritos en primera persona sobre libertad, atención y vida digital."
+        }
+        inLanguage={locale}
+        articles={articles.map((article) => ({
+          title: article.frontmatter.title,
+          url: `${siteConfig.url}${prefix}/opinion/${article.slug}`,
+          description: article.frontmatter.description,
+          date: article.frontmatter.date,
+        }))}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          {
+            name: locale === "en" ? "Opinion" : "Opinión",
+            href: `${siteConfig.url}${prefix}/opinion`,
+          },
+        ]}
+      />
       <div className="site-shell article-shell">
         <header className="collection-header">
           <p className="ds-label collection-label">

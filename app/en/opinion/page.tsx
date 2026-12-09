@@ -22,4 +22,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [rootOgImageUrl()] },
 };
 
-export default OpinionPage;
+export default function EnOpinionPage() {
+  return <OpinionPage locale="en" />;
+}

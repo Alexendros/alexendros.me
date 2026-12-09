@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { getAllTags, getArticlesByTag } from "@/lib/content/loader";
+import { getAllTags, getArticlesByTag, getContentCollection } from "@/lib/content/loader";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { ItemListJsonLd } from "@/components/collection-json-ld";
 import { siteConfig } from "@/lib/site";
 import { LocaleLink } from "@/components/locale-link";
 import { tagPath } from "@/lib/seo/tags";
 import { TagsIndexHeader, BackHomeLabel } from "@/components/translated-labels";
 import { rootOgImageUrl } from "@/lib/seo/og";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
+import type { JsonLdLanguage } from "@/lib/seo/collection";
 
 const alts = hreflangAlternates("/tags");
 
@@ -32,16 +34,48 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function TagsIndexPage() {
+interface TagsIndexPageProps {
+  locale?: JsonLdLanguage;
+}
+
+export default async function TagsIndexPage({ locale = "es" }: TagsIndexPageProps) {
   const tags = await getAllTags();
+  const articles = await getContentCollection("opinion");
   const tagsWithCount = await Promise.all(
     tags.map(async (tag) => ({ tag, count: (await getArticlesByTag(tag)).length })),
+  );
+  const prefix = locale === "en" ? "/en" : "";
+  const pageUrl = `${siteConfig.url}${prefix}/tags`;
+  const itemList = (
+    <ItemListJsonLd
+      id="tags-item-list-json-ld"
+      url={pageUrl}
+      name={locale === "en" ? "Tags" : "Etiquetas"}
+      description={
+        locale === "en" ? "Browse articles by tag." : "Navega los artículos por etiqueta."
+      }
+      inLanguage={locale}
+      articles={articles.map((article) => ({
+        title: article.frontmatter.title,
+        url: `${siteConfig.url}${prefix}/opinion/${article.slug}`,
+        description: article.frontmatter.description,
+        date: article.frontmatter.date,
+      }))}
+    />
   );
 
   if (tags.length === 0) {
     return (
       <>
-        <BreadcrumbJsonLd items={[{ name: "Etiquetas", href: `${siteConfig.url}/tags` }]} />
+        {itemList}
+        <BreadcrumbJsonLd
+          items={[
+            {
+              name: locale === "en" ? "Tags" : "Etiquetas",
+              href: `${siteConfig.url}${prefix}/tags`,
+            },
+          ]}
+        />
         <div className="site-shell article-shell">
           <TagsIndexHeader count={0} />
           <footer className="section-footer">
@@ -56,7 +90,15 @@ export default async function TagsIndexPage() {
 
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Etiquetas", href: `${siteConfig.url}/tags` }]} />
+      {itemList}
+      <BreadcrumbJsonLd
+        items={[
+          {
+            name: locale === "en" ? "Tags" : "Etiquetas",
+            href: `${siteConfig.url}${prefix}/tags`,
+          },
+        ]}
+      />
       <div className="site-shell article-shell">
         <TagsIndexHeader count={tags.length} />
 

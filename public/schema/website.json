@@ -1,13 +1,23 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://alexendros.me/#website",
   "name": "Alexendros",
   "url": "https://alexendros.me",
   "description": "Espacio personal y libre de dinero de Alexendros: opinión y reflexiones sobre libertad y vida digital desde Valencia. Sin anuncios ni captación.",
   "author": {
+    "@id": "https://alexendros.me/#person",
     "@type": "Person",
     "name": "Alejandro Domingo Agustí",
     "alternateName": "Alexendros"
   },
-  "inLanguage": ["es", "en"]
+  "inLanguage": ["es", "en"],
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://alexendros.me/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
 }

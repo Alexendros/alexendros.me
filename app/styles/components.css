@@ -436,6 +436,7 @@
   }
   .flex-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
   }
@@ -749,6 +750,7 @@
     min-width: 0;
   }
   .opinion-archive__title {
+    min-height: 24px;
     font-weight: 600;
     font-size: var(--text-lg);
     line-height: 1.35;
@@ -952,6 +954,9 @@
     border-radius: var(--ax-radius-md);
   }
   .toc-mobile__summary {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     text-transform: uppercase;

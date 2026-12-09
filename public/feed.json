@@ -1,0 +1,50 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Alexendros",
+  "home_page_url": "https://alexendros.me",
+  "feed_url": "https://alexendros.me/feed.json",
+  "description": "Espacio personal y libre de dinero de Alexendros: opinión y reflexiones sobre libertad y vida digital desde Valencia. Sin anuncios ni captación.",
+  "language": "es",
+  "items": [
+    {
+      "id": "https://alexendros.me/opinion/manifiesto-eligete-a-ti",
+      "url": "https://alexendros.me/opinion/manifiesto-eligete-a-ti",
+      "title": "Manifiesto «¡Elígete a ti!»",
+      "summary": "Por qué elegí quién soy, cómo me reconstruyo y por qué la identidad no debería ser un disfraz prestado.",
+      "date_published": "2026-07-07T00:00:00.000Z",
+      "image": "https://alexendros.me/opinion/manifiesto-eligete-a-ti/opengraph-image"
+    },
+    {
+      "id": "https://alexendros.me/opinion/soberania-digital",
+      "url": "https://alexendros.me/opinion/soberania-digital",
+      "title": "La soberanía digital no es opcional",
+      "summary": "Recuperar el control de lo digital es un acto de libertad, no un hobby técnico.",
+      "date_published": "2026-06-20T10:00:00.000Z",
+      "image": "https://alexendros.me/opinion/soberania-digital/opengraph-image"
+    },
+    {
+      "id": "https://alexendros.me/opinion/protocolos-vs-plataformas",
+      "url": "https://alexendros.me/opinion/protocolos-vs-plataformas",
+      "title": "Menos plataformas, más protocolos",
+      "summary": "Las plataformas son jardines amurallados. Los protocolos son caminos abiertos. La diferencia es política.",
+      "date_published": "2026-06-18T09:00:00.000Z",
+      "image": "https://alexendros.me/opinion/protocolos-vs-plataformas/opengraph-image"
+    },
+    {
+      "id": "https://alexendros.me/opinion/critica-tecnologica",
+      "url": "https://alexendros.me/opinion/critica-tecnologica",
+      "title": "Crítica tecnológica: más allá del ludismo",
+      "summary": "Rechazar la tecnología por sistema es tan ingenuo como adoptarla sin pensar. La crítica honesta exige matices.",
+      "date_published": "2026-06-15T14:30:00.000Z",
+      "image": "https://alexendros.me/opinion/critica-tecnologica/opengraph-image"
+    },
+    {
+      "id": "https://alexendros.me/opinion/escape-del-feudo-algoritmico",
+      "url": "https://alexendros.me/opinion/escape-del-feudo-algoritmico",
+      "title": "Escape del feudo algorítmico",
+      "summary": "Los algoritmos no están pensados para servirte: están pensados para retenerte. Hay salida.",
+      "date_published": "2026-06-10T16:00:00.000Z",
+      "image": "https://alexendros.me/opinion/escape-del-feudo-algoritmico/opengraph-image"
+    }
+  ]
+}
