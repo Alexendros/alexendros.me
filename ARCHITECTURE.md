@@ -69,6 +69,11 @@ public/             sitemaps, feeds, search-index, visualmanual
   con gray-matter + Zod. `lib/i18n/` · diccionarios es/en. `lib/seo/` ·
   breadcrumb JSON-LD, hreflang, OG helpers. `lib/feed.ts` · RSS/Atom.
   `lib/og-image.tsx` · OG dinámicas (OPINION_THEME).
+- Los artículos de `opinion` mantienen el cuerpo editorial en español
+  también en `/en/opinion/[slug]`: declaran `hreflang` solo `es` +
+  `x-default`, canonicalizan al artículo ES y el toggle de idioma desde un
+  artículo ES lleva a la colección `/en/opinion`. La colección sí anuncia
+  su variante `en`.
 
 ### `content/`
 
