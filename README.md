@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.2</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.3</strong> (2026-12-09)</summary>
 
-## [0.19.2] — 2026-12-09 · corrección SEO
+## [0.19.3] — 2026-12-09 · corrección offline
 
 ### Corregido
 
-- Los artículos de opinión dejan de anunciar una traducción EN inexistente: `hreflang` solo `es` + `x-default`, `/en/opinion/:slug` canonicaliza al artículo ES y el cambio de idioma desde un artículo lleva a la colección `/en/opinion`.
+- El fallback offline del service worker funciona en producción: Vercel sirve el export con URL limpia (`/offline`), así que el SW precachea y usa `/offline` además de `/offline.html` (caché `v5`). `/offline.html` redirige a `/offline` para clientes antiguos.
 
 </details>
 <!-- RELEASE_SECTION_END -->
