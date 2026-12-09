@@ -1,0 +1,43 @@
+version = 1
+
+SPDX-PackageName = "website-alexendrosme"
+SPDX-PackageSupplier = "Person: Alejandro Domingo Agustí (Alexendros)"
+SPDX-PackageDownloadLocation = "https://alexendros.me"
+
+# Código fuente, configuración y documentación: MIT.
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alejandro Domingo Agustí (Alexendros)"
+SPDX-License-Identifier = "MIT"
+
+# Contenido editorial y recursos del manual de diseño: CC BY-NC-SA 4.0.
+[[annotations]]
+path = ["content/**", "public/visualmanual/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alejandro Domingo Agustí (Alexendros)"
+SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
+
+# El icono y los signos distintivos quedan fuera de las licencias abiertas.
+[[annotations]]
+path = ["public/icon.svg"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alejandro Domingo Agustí (Alexendros)"
+SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+# Tipografías incluidas en el manual de diseño: SIL Open Font License 1.1.
+[[annotations]]
+path = [
+  "public/visualmanual/v0.2.0/fonts/*.woff2",
+  "public/visualmanual/v0.2.0/fonts/OFL.txt",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2023 Vercel, in collaboration with basement.studio"
+SPDX-License-Identifier = "OFL-1.1"
+
+# El propio archivo de configuración de REUSE se publica bajo MIT.
+[[annotations]]
+path = ["REUSE.toml"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Alejandro Domingo Agustí (Alexendros)"
+SPDX-License-Identifier = "MIT"

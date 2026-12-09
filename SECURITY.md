@@ -64,6 +64,48 @@ de la Información y de Comercio Electrónico (LSSI-CE) cuando aplique.
 Para consultas no urgentes y solicitudes de información sobre seguridad
 del proyecto: security@alexendros.me.
 
+## Cabeceras de seguridad desplegadas
+
+`vercel.json` aplica estas cabeceras a todas las rutas (regla `/(.*)`):
+
+| Cabecera                            | Valor                                                  |
+| ----------------------------------- | ------------------------------------------------------ |
+| `Content-Security-Policy`           | `default-src 'self'` + directivas de la tabla inferior |
+| `Strict-Transport-Security`         | `max-age=63072000; includeSubDomains; preload`         |
+| `X-Frame-Options`                   | `DENY`                                                 |
+| `X-Content-Type-Options`            | `nosniff`                                              |
+| `X-Permitted-Cross-Domain-Policies` | `none`                                                 |
+| `Referrer-Policy`                   | `strict-origin-when-cross-origin`                      |
+| `Permissions-Policy`                | Lista cerrada de funciones deshabilitadas              |
+| `Cross-Origin-Opener-Policy`        | `same-origin`                                          |
+| `Cross-Origin-Embedder-Policy`      | `credentialless`                                       |
+| `Cross-Origin-Resource-Policy`      | `same-origin`                                          |
+| `X-DNS-Prefetch-Control`            | `on`                                                   |
+
+Directivas CSP relevantes:
+
+- `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com`
+- `script-src-attr 'none'` — sin manejadores inline.
+- `style-src 'self' 'sha256-…'` — solo el bloque de estilos del build.
+- `style-src-attr 'none'` — sin atributos `style` inline.
+- `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'
+https://vitals.vercel-insights.com`.
+- `frame-ancestors 'none'`, `base-uri 'none'`, `form-action 'none'`,
+  `object-src 'none'`.
+
+`script-src-attr 'none'` y `style-src-attr 'none'` se añadieron después de
+comprobar que el HTML exportado no contiene atributos `style="..."` ni
+manejadores `on*="..."`:
+
+```bash
+grep -rl 'style="' out --include=*.html        # sin resultados
+grep -rEo ' on[a-z]+="' out --include=*.html    # sin resultados
+```
+
+Las reglas de caché (`/_next/static/(.*)`, `/visualmanual/v0.2.0/(.*)`,
+`/search-index.json`, `/manifest.json` y `/icon.svg`) y las de
+`/.well-known/openpgpkey/**` se mantienen sin cambios.
+
 ## Dependencias
 
 CI ejecuta `pnpm audit --prod --audit-level=high` en el job `quality`
