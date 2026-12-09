@@ -290,6 +290,19 @@
     color: var(--muted-foreground);
   }
 
+  /* Las tablas legales superan la medida de prosa en pantallas anchas:
+     seis columnas dentro de 68ch obligaban a romper tokens como `ax-th`. */
+  @media (min-width: 64rem) {
+    .legal-doc .legal-table {
+      width: calc(100% + 8rem);
+      margin-inline: -4rem;
+    }
+    .legal-table th:first-child,
+    .legal-table td:first-child {
+      white-space: nowrap;
+    }
+  }
+
   @media (max-width: 39.99rem) {
     .legal-table,
     .legal-table tbody,

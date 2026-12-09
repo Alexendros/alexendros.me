@@ -62,6 +62,10 @@ describe("searchIndex", () => {
   it("ignora mayúsculas y espacios sobrantes", () => {
     expect(searchIndex(index, "  SOBERANÍA ").map((r) => r.item.slug)).toEqual(["soberania"]);
   });
+
+  it("ignora diacríticos: «soberania» encuentra «Soberanía»", () => {
+    expect(searchIndex(index, "soberania").map((r) => r.item.slug)).toEqual(["soberania"]);
+  });
 });
 
 describe("contentSnippet", () => {
@@ -89,6 +93,14 @@ describe("highlightMatches", () => {
       createElement(Fragment, null, highlightMatches("Soberanía y soberanía", "soberanía")),
     );
     expect(html.match(/<mark/g)).toHaveLength(2);
+  });
+
+  it("resalta aunque la consulta no lleve tilde", () => {
+    const html = renderToStaticMarkup(
+      createElement(Fragment, null, highlightMatches("Soberanía digital", "soberania")),
+    );
+    expect(html).toContain("<mark");
+    expect(html).toContain("Soberanía");
   });
 
   it("devuelve el texto intacto sin consulta", () => {

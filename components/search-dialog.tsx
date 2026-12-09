@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useId, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, FileText, Command, X } from "lucide-react";
+import { Search, FileText, Command, X, Eraser } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { SearchIndexItem } from "@/lib/schemas/search-index";
@@ -179,7 +179,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             className="ds-button ds-button--ghost ds-button--icon inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
             aria-label={t("search.clear")}
           >
-            <X className="size-4 text-muted-foreground" />
+            <Eraser className="size-4 text-muted-foreground" aria-hidden="true" />
           </button>
         )}
         <button

@@ -99,7 +99,9 @@ export async function OpinionArticleView({ slug, locale }: { slug: string; local
     description: article.frontmatter.description,
     datePublished: published,
     dateModified: published,
-    inLanguage: locale,
+    // El cuerpo editorial sigue en español en ambos árboles; el idioma de la
+    // página (chrome) no es el idioma del artículo.
+    inLanguage: "es",
     keywords: article.frontmatter.tags?.join(", "),
     image: ogImage,
     author: {
@@ -147,7 +149,7 @@ export async function OpinionArticleView({ slug, locale }: { slug: string; local
 
         <div className="article-layout">
           <ArticleToc items={tocItems} />
-          <article className="article-main" id="article-main">
+          <article className="article-main" id="article-main" lang="es">
             <header className="article-head">
               <h1 className="headline article-title">{article.frontmatter.title}</h1>
               <ArticleMeta

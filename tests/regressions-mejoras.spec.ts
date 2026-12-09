@@ -38,3 +38,28 @@ test.describe("cambio de idioma", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 });
+
+test.describe("búsqueda", () => {
+  test("/search?q=soberania encuentra resultados aunque falte la tilde", async ({ page }) => {
+    await page.goto("/search?q=soberania");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator(".search-page__row")).toHaveCount(3);
+    await expect(page.locator(".search-page__status")).toContainText("3 resultado(s)");
+    await expect(page.locator(".search-page__row mark").first()).toBeVisible();
+  });
+});
+
+test.describe("idioma del contenido", () => {
+  test("/en/opinion declara el cuerpo editorial en español", async ({ page }) => {
+    await page.goto("/en/opinion/soberania-digital");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#article-main")).toHaveAttribute("lang", "es");
+
+    const jsonLd = await page.locator("#article-json-ld").innerText();
+    expect(JSON.parse(jsonLd).inLanguage).toBe("es");
+    expect(JSON.parse(jsonLd).url).toContain("/en/opinion/soberania-digital");
+  });
+});
