@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function AvisoLegalPage() {
       <BreadcrumbJsonLd
         items={[{ name: "Aviso legal", href: `${siteConfig.url}/legal/aviso-legal` }]}
       />
+      <LegalFaqJsonLd page="aviso-legal" />
       <h1>Aviso legal</h1>
 
       <p>

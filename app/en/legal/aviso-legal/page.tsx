@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
 import { rootOgImageUrl } from "@/lib/seo/og";
@@ -28,6 +29,7 @@ export default function LegalNoticePage() {
       <BreadcrumbJsonLd
         items={[{ name: "Legal notice", href: `${siteConfig.url}/en/legal/aviso-legal` }]}
       />
+      <LegalFaqJsonLd page="aviso-legal" locale="en" />
       <h1>Legal notice</h1>
 
       <p>
