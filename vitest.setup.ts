@@ -10,18 +10,9 @@
  * working in-memory Storage-backed implementation when it is unusable.
  */
 export function installLocalStorageMock(): void {
-  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
-  if (descriptor?.get) {
-    // Native Node getter present but may return undefined. Probe it.
-    try {
-      const native = (globalThis as unknown as { localStorage: Storage }).localStorage;
-      native.clear();
-      return;
-    } catch {
-      // fall through and install the mock
-    }
-  }
-
+  // Se instala siempre en entornos DOM: en Node 26 el getter nativo devuelve
+  // `undefined` (y avisa por consola) cuando falta --localstorage-file, y
+  // happy-dom no siempre gana la carrera por el descriptor global.
   const store = new Map<string, string>();
   const storage: Storage = {
     get length(): number {
@@ -52,4 +43,8 @@ export function installLocalStorageMock(): void {
   });
 }
 
-installLocalStorageMock();
+// Solo hace falta en entornos DOM (happy-dom); en Node 26 cualquier acceso al
+// getter nativo emite un ExperimentalWarning si falta --localstorage-file.
+if (typeof window !== "undefined") {
+  installLocalStorageMock();
+}
