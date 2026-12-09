@@ -24,6 +24,12 @@ y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 - Licencia propietaria en LICENSES/proprietary.txt y LICENSE; badge README actualizado a Proprietary
 - Eliminados .zed/ y .impeccable/
 
+## [0.19.2] — 2026-12-09 · corrección SEO
+
+### Corregido
+
+- Los artículos de opinión dejan de anunciar una traducción EN inexistente: `hreflang` solo `es` + `x-default`, `/en/opinion/:slug` canonicaliza al artículo ES y el cambio de idioma desde un artículo lleva a la colección `/en/opinion`.
+
 ## [0.19.1] — 2026-12-09
 
 ### Corregido
