@@ -13,6 +13,32 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased] — 2026-12-09
+
+### Añadido
+
+- Búsqueda semántica ligera compartida entre el diálogo (Ctrl/⌘K) y la nueva página `/search`, destino real del `SearchAction` (noindex) con reintento de carga.
+- Modo lectura inmersivo persistente, progreso de lectura real, Web Share API con copia de respaldo, copia de enlaces de sección y boundaries/skeletons por segmento.
+- JSON-LD ampliado: `CollectionPage`, `ItemList` de etiquetas, `FAQPage` legal, `SearchAction` y `@id` estables; sitemap con etiquetas ES/EN, imágenes con licencia y legales EN; feeds RSS/Atom/JSON descubribles.
+- PWA con service worker v4 (estrategias por recurso, offline y cachés limpias), manifest completo y medición de Web Vitals sin cookies.
+- Suite Vitest real (unitarios, componentes y contratos) con umbral de cobertura del 80 %, axe-core WCAG 2.2 y pruebas de reflujo y tamaño de objetivo.
+- `REUSE.toml`, `LICENSES/`, ROPA, mapa normativo y declaración de accesibilidad; inventario de cookies y `localStorage` verificado contra el código.
+- `robots.ts` estático, cabeceras de seguridad endurecidas y CSP sin atributos inline.
+
+### Cambiado
+
+- TypeScript con `exactOptionalPropertyTypes`, `noImplicitOverride` y `noPropertyAccessFromIndexSignature`; schemas Zod centralizados en `lib/schemas/`.
+- El idioma de la ruta manda sobre `localStorage`; `/en` mantiene `lang` y navegación coherentes y `/en/search` existe.
+- El TOC conserva acentos, desambigua encabezados repetidos e ignora bloques de código; los artículos EN emiten su propia URL e idioma en JSON-LD.
+- `Permissions-Policy` permite `clipboard-write=(self)` para que copiar y compartir funcionen.
+
+### Corregido
+
+- El modo lectura se desactiva al salir del artículo y no compite con el `Escape` del diálogo de búsqueda.
+- `validate-jsonld` falla ante JSON mal formado y valida campos mínimos por tipo.
+- Variantes legacy de etiquetas con mayúsculas/acentos quedan `noindex` y canonicalizadas.
+- El job `test` ejecuta la cobertura real y los documentos canónicos describen la suite vigente.
+
 ## [0.18.8] — 2026-12-02
 
 ### Cambiado
