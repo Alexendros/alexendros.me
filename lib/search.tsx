@@ -6,6 +6,16 @@ export interface ScoredResult {
   score: number;
 }
 
+/**
+ * Descarga el índice estático. Único punto de acceso para el diálogo y la
+ * página `/search`, de modo que el manejo de errores no se duplique.
+ */
+export async function loadSearchIndex(signal?: AbortSignal): Promise<SearchIndexItem[]> {
+  const res = await fetch("/search-index.json", signal ? { signal } : undefined);
+  if (!res.ok) throw new Error(`search index HTTP ${res.status}`);
+  return (await res.json()) as SearchIndexItem[];
+}
+
 /** Envuelve las coincidencias de `query` en `<mark>` para el resaltado. */
 export function highlightMatches(text: string, query: string): ReactNode {
   if (!query.trim()) return text;

@@ -15,15 +15,7 @@ export interface CollectionArticleRef {
   date?: string | undefined;
 }
 
-interface CollectionPageInput {
-  url: string;
-  name: string;
-  description?: string | undefined;
-  inLanguage: JsonLdLanguage;
-  articles: CollectionArticleRef[];
-}
-
-interface ItemListInput {
+interface CollectionJsonLdInput {
   url: string;
   name: string;
   description?: string | undefined;
@@ -61,7 +53,7 @@ export function buildCollectionPageJsonLd({
   description,
   inLanguage,
   articles,
-}: CollectionPageInput) {
+}: CollectionJsonLdInput) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -89,7 +81,7 @@ export function buildItemListJsonLd({
   description,
   inLanguage,
   articles,
-}: ItemListInput) {
+}: CollectionJsonLdInput) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

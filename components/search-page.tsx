@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { LocaleLink } from "@/components/locale-link";
 import { useI18n } from "@/lib/i18n";
 import type { SearchIndexItem } from "@/lib/schemas/search-index";
-import { contentSnippet, highlightMatches, searchIndex } from "@/lib/search";
+import { contentSnippet, highlightMatches, loadSearchIndex, searchIndex } from "@/lib/search";
 
 /**
  * Página `/search`: destino del `SearchAction` de JSON-LD.
@@ -29,12 +29,8 @@ export function SearchPage() {
   useEffect(() => {
     let cancelled = false;
 
-    fetch("/search-index.json")
-      .then((res) => {
-        if (!res.ok) throw new Error(`search index HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: SearchIndexItem[]) => {
+    loadSearchIndex()
+      .then((data) => {
         if (cancelled) return;
         setItems(data);
         setLoading(false);

@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState, useCallback, useId, useRef } from "react";
+import { useEffect, useMemo, useState, useId, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, FileText, Command, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { SearchIndexItem } from "@/lib/schemas/search-index";
-import { contentSnippet, highlightMatches, searchIndex } from "@/lib/search";
+import { contentSnippet, highlightMatches, loadSearchIndex, searchIndex } from "@/lib/search";
 
 interface SearchDialogProps {
   open: boolean;
@@ -77,14 +77,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     setLoading(true);
     setLoadError(false);
 
-    fetch("/search-index.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(`search index HTTP ${res.status}`);
-        }
-        return res.json();
-      })
-      .then((data: SearchIndexItem[]) => {
+    loadSearchIndex()
+      .then((data) => {
         if (cancelled) return;
         setIndex(data);
         setLoadError(false);
@@ -102,17 +96,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     };
   }, [open, fetched]);
 
-  const results = useCallback(() => {
-    if (!query.trim() || !index.length) return [];
-    return searchIndex(index, query);
-  }, [query, index]);
+  const scored = useMemo(
+    () => (query.trim() && index.length ? searchIndex(index, query) : []),
+    [query, index],
+  );
 
   const handleSelect = (slug: string, type: string) => {
     onOpenChange(false);
     router.push(`/${type}/${slug}`);
   };
 
-  const scored = results();
   const opinionResults = scored.filter((r) => r.item.type === "opinion");
   const selectedIndex =
     opinionResults.length === 0 ? -1 : Math.min(activeIndex, opinionResults.length - 1);
