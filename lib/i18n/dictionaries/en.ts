@@ -123,6 +123,16 @@ const en: TranslationDict = {
     minutesShort: "min read",
     tocTitle: "On this page",
     related: "Keep reading",
+    share: "Share article",
+    linkCopied: "Link copied",
+    linkCopyError: "Couldn't copy the link",
+    copySectionLink: "Copy section link",
+    sectionLinkCopied: "Section link copied",
+    sectionLinkCopyError: "Couldn't copy the section link",
+    readerMode: "Reader mode",
+    readerModeOn: "Exit reader mode",
+    readerModeOff: "Turn on reader mode",
+    loading: "Loading article…",
   },
 
   opinion: {
@@ -140,6 +150,7 @@ const en: TranslationDict = {
     countTotalSuffix: "in total.",
     detailCountOne: "article with this tag",
     detailCountMany: "articles with this tag",
+    loading: "Loading articles…",
   },
 
   pwa: {
@@ -169,6 +180,13 @@ const en: TranslationDict = {
     errorDesc: "An unexpected error occurred. You can try again or go back home.",
     errorRetry: "Try again",
     errorCta: "Back to home",
+    articleErrorTitle: "Couldn't load the article",
+    articleErrorDesc:
+      "The article is unavailable right now. Try again or go back to the collection.",
+    articleErrorCta: "Back to Opinion",
+    tagErrorTitle: "Couldn't load the tag",
+    tagErrorDesc: "The tag is unavailable right now. Try again or go back to the index.",
+    tagErrorCta: "View all tags",
   },
 
   contact: {
