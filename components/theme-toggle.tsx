@@ -24,6 +24,7 @@ export function ThemeToggle() {
               type="button"
               data-choice={value}
               aria-pressed={theme === value}
+              aria-label={t("theme.select").replace("{theme}", label)}
               onClick={() => {
                 if (theme === value) return;
                 setTheme(value);

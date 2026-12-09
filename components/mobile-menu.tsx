@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useSearch } from "@/components/search-provider";
@@ -55,6 +55,7 @@ export function MobileMenu({ activeHash }: { activeHash: string }) {
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="sheet-panel">
+        <SheetTitle className="sr-only">{t("sheet.label")}</SheetTitle>
         <div className="sheet-body">
           <Link
             href={homeHref}
