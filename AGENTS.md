@@ -6,9 +6,9 @@
   Mantenedor: fuentes de verdad, autonomía, comandos y Definition of Done.
 - **Estructura:** Destinatarios → fuentes de verdad → unidad de trabajo →
   autonomía → stack y comandos → convenciones → layout → Definition of Done.
-- **Contenido a integrar según contexto:** Adapta layout, scripts pnpm y umbrales
-  de cobertura de este sitio. No copies un `AGENTS.md` de CLI/SaaS ni muevas
-  stack/devops a este repo (viven en alexendros.dev). No reescribas rutas de
+- **Contenido a integrar según contexto:** Adapte layout, scripts pnpm y umbrales
+  de cobertura de este sitio. No copie un `AGENTS.md` de CLI/SaaS ni mueva
+  stack/devops a este repo (viven en alexendros.dev). No reescriba rutas de
   contenido ni el export estático sin ADR.
 
 **Destinatarios:** agentes de código y el rol Mantenedor que trabajen en este
@@ -21,12 +21,15 @@ el lenguaje ni la UI del producto.
 1. [README.md](./README.md) — qué es el sitio y cómo arrancarlo
 2. Este archivo
 3. [ARCHITECTURE.md](./ARCHITECTURE.md)
-4. [docs/architecture/decisions/](./docs/architecture/decisions/) — ADRs; el
-   stub [`DECISIONS.md`](./DECISIONS.md) apunta aquí
-5. [CONTRIBUTING.md](./CONTRIBUTING.md)
-6. [SECURITY.md](./SECURITY.md)
-7. [DESIGN.md](./DESIGN.md) / [STYLEGUIDE.md](./STYLEGUIDE.md) — perfil
-   `--ax-*`; la gramática visual está en el manual enlazado desde `DESIGN.md`
+4. [CONTRIBUTING.md](./CONTRIBUTING.md)
+5. [SECURITY.md](./SECURITY.md) — política de seguridad, reporte de vulnerabilidades, cabeceras
+6. [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — código de conducta
+7. [CHANGELOG.md](./CHANGELOG.md) — historial de cambios (Keep a Changelog)
+8. [docs/DESIGN.md](./docs/DESIGN.md) / [docs/STYLEGUIDE.md](./docs/STYLEGUIDE.md) — perfil `--ax-*`; la gramática visual está en el manual enlazado desde `docs/DESIGN.md`
+9. [docs/SECURITY.md](./docs/SECURITY.md) — normativa aplicable (RGPD, LSSI-CE, WCAG, ePrivacy) + ROPA art. 30 + evidencias
+10. [docs/guides.md](./docs/guides.md) — guías técnicas: desarrollo, calidad, accesibilidad, design system, componentes
+11. [docs/runbooks.md](./docs/runbooks.md) — runbooks: CI/deploy, política de despliegue, procedimiento release
+12. [docs/ROADMAP.md](./docs/ROADMAP.md) — planificación por fases
 
 No reinventes requisitos. Si falta ancla, paras y preguntas.
 
@@ -59,10 +62,10 @@ crearlos como **draft**.
 
 ## Autonomía
 
-**Puedes sin preguntar**
+**Puede sin preguntar**
 
 - Tests que fijan comportamiento ya aceptado
-- Corregir lint/format/typecheck causados por tu cambio
+- Corregir lint/format/typecheck causados por su cambio
 - Docs de guía/runbook en español
 - Refactors locales que no cambien rutas públicas ni el copy editorial
 
@@ -95,7 +98,7 @@ en el mismo workflow y no se renombran (branch protection).
 ## Convenciones
 
 - Ramas `feat/` `fix/` `docs/` `chore/` (los agentes Cloud usan `cursor/…`)
-- Sin hooks pre-commit: corre format/lint en local o déjalos al CI
+- Sin hooks pre-commit: corra format/lint en local o déjelos al CI
 - Idioma: README/CONTRIBUTING/docs de guía en español
 - No commitees `out/`, `.next/`, `coverage/`, `test-results/` ni secretos
 
@@ -107,7 +110,8 @@ components/     UI (shadcn/ui + Radix + Lucide)
 content/        MDX: opinion/
 lib/            loader, i18n, seo, feed, theme
 public/         sitemaps, feeds, search-index, og/
-docs/           architecture/, guides/, runbooks/
+docs/           DESIGN.md, STYLEGUIDE.md, SECURITY.md, guides.md, runbooks.md, ROADMAP.md, README.md
+tests/          README.md (infraestructura Playwright + Vitest)
 ```
 
 ## Definition of Done
@@ -127,3 +131,13 @@ docs/           architecture/, guides/, runbooks/
 - El clone `Portales/alexendrosme` corresponde al repo GitHub `Soluciones-Alexendros/website-alexendrosme`; producción publicada: `https://alexendros.me`.
 - Al tocar CI, `renovate.json`, `SECURITY.md` o `CODEOWNERS`, alinear con `Soluciones-Alexendros/repo-standard`.
 - Renovate es el único bot de dependencias; Dependabot solo para alertas (no añadir `dependabot.yml`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

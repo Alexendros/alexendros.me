@@ -2,29 +2,43 @@
 
 ### Propósito de este documento
 
-- **Objetivos:** Indexar la documentación de producto (ADRs, guías y
-  runbooks) y apuntar a los contratos de la raíz.
-- **Estructura:** Tabla de rutas `docs/` → enlaces a README, AGENTS,
-  ARCHITECTURE, CONTRIBUTING y SECURITY.
-- **Contenido a integrar según contexto:** Adapta el índice al árbol de
-  este repo. No copies guías de CLI/SaaS. El design system se documenta
-  en `DESIGN.md` y `guides/design-system.md`.
+- **Objetivos:** Indexar la documentación de producto y apuntar a los contratos de la raíz.
+- **Estructura:** Tabla de fuentes de verdad (raíz) → tabla de documentación viva (docs/).
+- **Contenido a integrar según contexto:** Adapte el índice al árbol de este repo. No copie guías de CLI/SaaS. El design system se documenta en `docs/DESIGN.md` y `docs/STYLEGUIDE.md`.
 
-| Ruta                                                 | Para qué                          |
-| ---------------------------------------------------- | --------------------------------- |
-| [architecture/decisions/](./architecture/decisions/) | ADRs (MADR 4.0.0)                 |
-| [compliance/](./compliance/)                         | Mapa normativo y ROPA             |
-| [guides/desarrollo.md](./guides/desarrollo.md)       | Arranque local y PR               |
-| [guides/calidad.md](./guides/calidad.md)             | Coverage y jobs de CI             |
-| [guides/accesibilidad.md](./guides/accesibilidad.md) | Declaración WCAG 2.2 AA y límites |
-| [guides/design-system.md](./guides/design-system.md) | Tokens `--ax-*` y STYLEGUIDE      |
-| [guides/components.md](./guides/components.md)       | Uso de `components/ui/`           |
-| [runbooks/ci-deploy.md](./runbooks/ci-deploy.md)     | Fallos de CI y deploy Vercel      |
-| [reconversion-me.md](./reconversion-me.md)           | Plan histórico de reconversión    |
-| [CHANGELOG.md](./CHANGELOG.md)                       | Síntesis cronológica de hitos     |
-| [test-infrastructure.md](./test-infrastructure.md)   | Entorno Vitest                    |
-| [audits/](./audits/)                                 | Informes de auditoría históricos  |
+---
 
-En la raíz: [README.md](../README.md), [AGENTS.md](../AGENTS.md),
-[ARCHITECTURE.md](../ARCHITECTURE.md), [CONTRIBUTING.md](../CONTRIBUTING.md),
-[SECURITY.md](../SECURITY.md).
+## Fuentes de Verdad (Raíz)
+
+| Archivo                                     | Propósito                                                                |
+| ------------------------------------------- | ------------------------------------------------------------------------ |
+| [README.md](../README.md)                   | Qué es el sitio, stack, comandos, arranque                               |
+| [AGENTS.md](../AGENTS.md)                   | Contrato operativo para agentes/IA                                       |
+| [ARCHITECTURE.md](../ARCHITECTURE.md)       | Arquitectura, módulos, decisiones cardinales, stack                      |
+| [CONTRIBUTING.md](../CONTRIBUTING.md)       | Cómo contribuir (estándar GitHub)                                        |
+| [SECURITY.md](../SECURITY.md)               | Política de seguridad, versiones soportadas, reporte de vulnerabilidades |
+| [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Código de conducta                                                       |
+| [CHANGELOG.md](../CHANGELOG.md)             | Historial de cambios (Keep a Changelog)                                  |
+
+---
+
+## Documentación Viva (Esta Carpeta)
+
+| Archivo                          | Contenido                                                                                                        |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [DESIGN.md](./DESIGN.md)         | Perfil design system: tokens `--ax-*`, perfil VisualManual, reglas visuales, desempate, mapa `--ds-*` → `--ax-*` |
+| [STYLEGUIDE.md](./STYLEGUIDE.md) | Convenciones código: TypeScript, React, estilos, naming, accesibilidad, tests, commits, documentación            |
+| [SECURITY.md](./SECURITY.md)     | Normativa aplicable (RGPD, LSSI-CE, WCAG, ePrivacy) + ROPA art. 30 + evidencias + seguridad de la plataforma     |
+| [guides.md](./guides.md)         | Guías técnicas: desarrollo local, calidad/CI, accesibilidad, design system, componentes                          |
+| [runbooks.md](./runbooks.md)     | Runbooks: CI/deploy, política de despliegue, procedimiento de release                                            |
+| [ROADMAP.md](./ROADMAP.md)       | Roadmap por fases (completado / en progreso / futuro)                                                            |
+
+---
+
+## Tests
+
+- [tests/README.md](../tests/README.md) — Infraestructura Playwright e2e/a11y + Vitest con cobertura 80%
+
+---
+
+En la raíz: [README.md](../README.md), [AGENTS.md](../AGENTS.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [CHANGELOG.md](../CHANGELOG.md).

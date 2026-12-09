@@ -7,14 +7,13 @@
   system.
 - **Estructura:** Idioma → setup → flujo de trabajo → comprobaciones antes
   del PR → reglas (ADRs, tests, artefactos, seguridad).
-- **Contenido a integrar según contexto:** Adapta scripts pnpm y el contrato
-  e2e de este repo. No copies un flujo de monorepo ni el de una CLI.
-  No muevas contenido editorial a alexendros.dev desde aquí.
+- **Contenido a integrar según contexto:** Adapte scripts pnpm y el contrato
+  e2e de este repo. No copie un flujo de monorepo ni el de una CLI.
+  No mueva contenido editorial a alexendros.dev desde aquí.
 
-Idioma: este fichero en español, `README.md` y `docs/guides|runbooks` en
-español. No re-traducir sin motivo.
+Idioma: este fichero en español, `README.md` y `docs/` en español. No re-traduza sin motivo.
 
-Lee también [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md) y
+Lea también [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md) y
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Setup
@@ -38,7 +37,7 @@ pnpm run test:e2e
   `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `build`, `ci`.
 - Cada PR se mergea con squash. El mensaje del squash respeta Conventional
   Commits y referencia el issue cerrado mediante `Cierra #N` cuando aplique.
-- No hay hooks pre-commit: corre `format:check` y `lint` en local o déjalos
+- No hay hooks pre-commit: corra `format:check` y `lint` en local o déjelos
   al job `quality` del CI.
 
 ## Antes de un PR
@@ -49,21 +48,20 @@ pnpm run build && pnpm run smoke
 pnpm run test:e2e
 ```
 
-Abre el PR con la plantilla (Qué, Por qué, Cómo probar y la lista de
+Abra el PR con la plantilla (Qué, Por qué, Cómo probar y la lista de
 comprobación). El CI debe quedar verde: jobs `quality`, `test`, `build` y
-`smoke`. Pide revisión a `@Alexendros` (`.github/CODEOWNERS`).
+`smoke`. Pida revisión a `@Alexendros` (`.github/CODEOWNERS`).
 
 ## Reglas
 
-- Si tu aportación afecta a la arquitectura o a una decisión transversal,
-  documenta la decisión en [`docs/architecture/decisions/`](docs/architecture/decisions/)
-  siguiendo MADR 4.0.0.
-- La suite activa es Playwright e2e en `tests/`. El job `test` de Vitest
-  pasa vacío (`passWithNoTests`); la cobertura de código ya no se mide.
-  Documentado en [`docs/guides/calidad.md`](docs/guides/calidad.md).
+- Si su aportación afecta a la arquitectura o a una decisión transversal,
+  documente la decisión en `docs/` siguiendo MADR 4.0.0.
+- La suite activa es Playwright e2e en `tests/`. Vitest ejecuta tests
+  unitarios y de contratos con cobertura global del 80 % (`pnpm run test:coverage`).
+  Documentado en [`docs/guides.md`](docs/guides.md).
 - No commitear `out/`, `.next/`, `coverage/`, `test-results/` ni secretos.
 - Vulnerabilidades: [SECURITY.md](SECURITY.md), no un issue público.
 
 ## Contacto
 
-Para dudas sobre el proceso de contribución escribe a contacto@alexendros.me.
+Para dudas sobre el proceso de contribución escriba a contacto@alexendros.me.

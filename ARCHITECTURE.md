@@ -97,9 +97,11 @@ public/             sitemaps, feeds, search-index, visualmanual
 - **Hostinger** para DNS por consolidar en un único proveedor el dominio,
   los nameservers y la facturación.
 
-Detalles individuales en [`docs/architecture/decisions/`](docs/architecture/decisions/)
-(0002 reconversión, 0003 theme-storage, 0004 pre-paint, 0005 tipografía editorial, 0006 contenido y rutas legales). El stub
-[`DECISIONS.md`](DECISIONS.md) apunta aquí.
+Detalles individuales en `docs/SECURITY.md` (normativa y ROPA) y
+`docs/runbooks.md` (procedimientos operativos). Las decisiones ADR
+históricas (0002 reconversión, 0003 theme-storage, 0004 pre-paint, 0005
+tipografía editorial, 0006 contenido y rutas legales) resumen en
+`CHANGELOG.md`.
 
 ## 5. Calidad
 
