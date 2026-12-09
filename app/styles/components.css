@@ -509,13 +509,21 @@
   }
 
   .sheet-logo {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    min-height: max(1.5rem, 24px);
     font-family: var(--font-sans);
     font-size: var(--text-lg);
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--ax-accent);
     margin-bottom: 1.5rem;
+  }
+  .sheet-logo:focus-visible,
+  .sidebar-link:focus-visible {
+    outline: 2px solid var(--ax-ring);
+    outline-offset: 2px;
+    border-radius: var(--ax-radius-md);
   }
 
   .sheet-body {

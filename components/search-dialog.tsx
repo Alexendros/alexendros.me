@@ -5,15 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, FileText, Command, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
-
-interface SearchIndexItem {
-  slug: string;
-  type: "opinion";
-  title: string;
-  description: string;
-  tags: string[];
-  content: string;
-}
+import type { SearchIndexItem } from "@/lib/schemas/search-index";
 
 export function highlightMatches(text: string, query: string): React.ReactNode {
   if (!query.trim()) return text;
@@ -248,7 +240,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         )}
       </div>
 
-      <div className="overflow-y-auto max-h-[60vh] p-2">
+      <div className="overflow-y-auto max-h-[60vh] p-2" aria-live="polite">
         {loading && (
           <p className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.loading")}
@@ -264,6 +256,14 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         {!loading && !loadError && query.trim() && scored.length === 0 && (
           <p className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.noResults").replace("{query}", query)}
+          </p>
+        )}
+
+        {!loading && !loadError && query.trim() && scored.length > 0 && (
+          <p className="sr-only">
+            {t("search.results")
+              .replace("{count}", String(scored.length))
+              .replace("{query}", query)}
           </p>
         )}
 

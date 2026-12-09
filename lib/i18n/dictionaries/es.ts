@@ -102,11 +102,13 @@ const es: TranslationDict = {
     ariaLabel: "Tema actual: {theme}. Cambiar tema.",
     groupLabel: "Tema",
     announced: "Tema: {theme}.",
+    select: "Cambiar tema a {theme}",
   },
 
   localeToggle: {
     ariaLabel: "Idioma actual: {locale}. Cambiar idioma.",
     groupLabel: "Idioma",
+    select: "Cambiar idioma a {locale}",
   },
 
   collection: {
@@ -176,6 +178,11 @@ const es: TranslationDict = {
     copy: "Copiar correo",
     copied: "Correo copiado",
     copyError: "No se pudo copiar el correo",
+  },
+
+  sheet: {
+    label: "Menú de navegación",
+    close: "Cerrar panel",
   },
 };
 

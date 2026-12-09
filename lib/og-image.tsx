@@ -1,21 +1,12 @@
 import { ImageResponse } from "next/og";
 import { getRawContent } from "@/lib/content/loader";
+import type { OgTheme as CanonicalOgTheme } from "@/lib/schemas/og-theme";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const CONTENT_TYPE = "image/png";
 
-export interface OGTheme {
-  /** Gradient background, e.g. "linear-gradient(135deg, #17130f 0%, #2a2318 100%)" */
-  background: string;
-  /** Accent color for branding (label + separator), e.g. "#d9b267" */
-  accent: string;
-  /** Title text color, e.g. "#f5f0ea" */
-  title: string;
-  /** Description text color, e.g. "#a09888" */
-  description: string;
-  /** Muted color for metadata (date), e.g. "#6b6358" */
-  muted: string;
-}
+/** Compatibilidad: el tipo canónico vive en `lib/schemas/og-theme`. */
+export type OGTheme = CanonicalOgTheme;
 
 /** Hex derivados de tokens OKLCH (Satori no pinta oklch de forma fiable). */
 export const OPINION_THEME: OGTheme = {

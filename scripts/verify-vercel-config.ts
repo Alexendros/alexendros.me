@@ -29,7 +29,7 @@ const pkg: PackageJson = JSON.parse(readFileSync("package.json", "utf-8"));
 
 const buildCmd = vercel.buildCommand;
 const installCmd = vercel.installCommand;
-const pkgBuild = pkg.scripts?.build;
+const pkgBuild = pkg.scripts?.["build"];
 
 let exitCode = 0;
 
@@ -66,9 +66,9 @@ if (!installCmd) {
 
 // ── 3. Remote consistency: vercel.json vs Vercel dashboard ──
 // Only runs if VERCEL_TOKEN is set (CI or local with token)
-const vercelToken = process.env.VERCEL_TOKEN;
-const vercelOrgId = process.env.VERCEL_ORG_ID;
-const vercelProjectId = process.env.VERCEL_PROJECT_ID;
+const vercelToken = process.env["VERCEL_TOKEN"];
+const vercelOrgId = process.env["VERCEL_ORG_ID"];
+const vercelProjectId = process.env["VERCEL_PROJECT_ID"];
 
 if (vercelToken && vercelOrgId && vercelProjectId) {
   try {

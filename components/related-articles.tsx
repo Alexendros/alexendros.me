@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 export interface RelatedItem {
   slug: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
   readingTime: number;
 }
 
