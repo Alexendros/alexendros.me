@@ -36,10 +36,12 @@ describe("pathForLocaleSwitch", () => {
   it("pasa de ES a EN conservando la ruta", () => {
     expect(pathForLocaleSwitch("/", "en")).toBe("/en");
     expect(pathForLocaleSwitch("/opinion", "en")).toBe("/en/opinion");
-    expect(pathForLocaleSwitch("/opinion/soberania-digital", "en")).toBe(
-      "/en/opinion/soberania-digital",
-    );
     expect(pathForLocaleSwitch("", "en")).toBe("/en");
+  });
+
+  it("desde un artículo ES cae en la colección EN (cuerpo sin traducir)", () => {
+    expect(pathForLocaleSwitch("/opinion/soberania-digital", "en")).toBe("/en/opinion");
+    expect(pathForLocaleSwitch("/opinion/soberania-digital/", "en")).toBe("/en/opinion");
   });
 
   it("no navega si ya está en el árbol EN", () => {
@@ -50,6 +52,9 @@ describe("pathForLocaleSwitch", () => {
   it("pasa de EN a ES eliminando el prefijo", () => {
     expect(pathForLocaleSwitch("/en", "es")).toBe("/");
     expect(pathForLocaleSwitch("/en/opinion", "es")).toBe("/opinion");
+    expect(pathForLocaleSwitch("/en/opinion/soberania-digital", "es")).toBe(
+      "/opinion/soberania-digital",
+    );
     expect(pathForLocaleSwitch("/en/", "es")).toBe("/");
     expect(pathForLocaleSwitch("/en/opinion/", "es")).toBe("/opinion/");
   });

@@ -27,10 +27,15 @@ export function withLocalePrefix(prefix: string, path: string): string {
  * Same-origin path when switching locale via the URL tree.
  * Collapses duplicate slashes so `/en//host` cannot become protocol-relative `//host`.
  */
+/** `/opinion/<slug>`: artículo. El cuerpo editorial solo existe en español. */
+const ARTICLE_PATH = /^\/opinion\/[^/]+$/;
+
 export function pathForLocaleSwitch(pathname: string, newLocale: "es" | "en"): string | null {
   const path = pathname || "/";
   if (newLocale === "en") {
     if (path === "/en" || path.startsWith("/en/")) return null;
+    // Sin homólogo EN del cuerpo, el toggle desde un artículo cae en la colección.
+    if (ARTICLE_PATH.test(path.replace(/\/+$/, ""))) return "/en/opinion";
     const dest = path === "/" ? "/en" : `/en${path}`;
     return dest.replace(/\/{2,}/g, "/");
   }

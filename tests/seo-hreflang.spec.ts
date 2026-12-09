@@ -17,13 +17,32 @@ test.describe("hreflang + /en locale tree", () => {
     await expect(page.getByRole("banner")).toBeVisible();
   });
 
-  test("opinion article pairs hreflang including /en/opinion/…", async ({ page }) => {
+  test("artículo de opinión no anuncia traducción EN (cuerpo solo en ES)", async ({ page }) => {
     await page.goto("/opinion/critica-tecnologica");
-    const en = page.locator('link[rel="alternate"][hreflang="en"]');
-    await expect(en).toHaveAttribute(
+    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
       "href",
-      "https://alexendros.me/en/opinion/critica-tecnologica",
+      "https://alexendros.me/opinion/critica-tecnologica",
     );
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+      "href",
+      "https://alexendros.me/opinion/critica-tecnologica",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://alexendros.me/opinion/critica-tecnologica",
+    );
+  });
+
+  test("/en/opinion/[slug] canonicaliza al artículo ES y no se anuncia como EN", async ({
+    page,
+  }) => {
+    await page.goto("/en/opinion/critica-tecnologica");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://alexendros.me/opinion/critica-tecnologica",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(0);
   });
 
   test("locale toggle navigates to /en counterpart", async ({ page }, testInfo) => {
@@ -33,6 +52,16 @@ test.describe("hreflang + /en locale tree", () => {
       "Locale toggle is not reliably clickable in the mobile-sm chrome",
     );
     await page.goto("/opinion");
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en\/opinion\/?$/);
+  });
+
+  test("desde un artículo el toggle lleva a la colección EN", async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "mobile-sm",
+      "Locale toggle is not reliably clickable in the mobile-sm chrome",
+    );
+    await page.goto("/opinion/soberania-digital");
     await page.getByRole("button", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en\/opinion\/?$/);
   });

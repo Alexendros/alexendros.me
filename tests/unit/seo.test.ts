@@ -38,14 +38,28 @@ describe("hreflangAlternates", () => {
   });
 
   it("construye las variantes ES/EN sin barra final", () => {
-    expect(hreflangAlternates("/opinion/critica-tecnologica")).toEqual({
+    expect(hreflangAlternates("/tags/etica")).toEqual({
+      canonical: "/tags/etica",
+      languages: {
+        es: `${siteConfig.url}/tags/etica`,
+        en: `${siteConfig.url}/en/tags/etica`,
+        "x-default": `${siteConfig.url}/tags/etica`,
+      },
+    });
+  });
+
+  it("con esOnly omite la variante EN cuando el cuerpo solo existe en español", () => {
+    expect(hreflangAlternates("/opinion/critica-tecnologica", { esOnly: true })).toEqual({
       canonical: "/opinion/critica-tecnologica",
       languages: {
         es: `${siteConfig.url}/opinion/critica-tecnologica`,
-        en: `${siteConfig.url}/en/opinion/critica-tecnologica`,
         "x-default": `${siteConfig.url}/opinion/critica-tecnologica`,
       },
     });
+  });
+
+  it("la colección de opinión sí anuncia su variante EN", () => {
+    expect(hreflangAlternates("/opinion").languages["en"]).toBe(`${siteConfig.url}/en/opinion`);
   });
 
   it("normaliza la barra final de la ruta de entrada", () => {
