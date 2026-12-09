@@ -106,13 +106,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.1</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.2</strong> (2026-12-09)</summary>
 
-## [0.19.1] — 2026-12-09
+## [0.19.2] — 2026-12-09 · corrección SEO
 
 ### Corregido
 
-- Los archivos sin extensión del export (`/apple-icon`, `/opinion/:slug/opengraph-image`) se sirven como `image/png` y el manifest como `application/manifest+json`; los feeds usan sus tipos RSS, Atom y JSON. Evita previews sociales e iconos PWA rotos.
+- Los artículos de opinión dejan de anunciar una traducción EN inexistente: `hreflang` solo `es` + `x-default`, `/en/opinion/:slug` canonicaliza al artículo ES y el cambio de idioma desde un artículo lleva a la colección `/en/opinion`.
 
 </details>
 <!-- RELEASE_SECTION_END -->
