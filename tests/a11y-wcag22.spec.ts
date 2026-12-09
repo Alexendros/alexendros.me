@@ -18,6 +18,7 @@ const pages = [
   { name: "artículo (en): protocolos", path: "/en/opinion/protocolos-vs-plataformas" },
   { name: "tags", path: "/tags" },
   { name: "tags (en)", path: "/en/tags" },
+  { name: "buscar", path: "/search" },
   { name: "tag: Alexendros", path: "/tags/alexendros" },
   { name: "tag: Alexendros (en)", path: "/en/tags/alexendros" },
   { name: "legal: aviso legal", path: "/legal/aviso-legal" },

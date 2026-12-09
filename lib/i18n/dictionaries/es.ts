@@ -170,6 +170,9 @@ const es: TranslationDict = {
     loadError: "No se pudo cargar el índice de búsqueda. Intenta de nuevo más tarde.",
     loading: "Cargando índice de búsqueda...",
     clear: "Limpiar búsqueda",
+    pageTitle: "Buscar",
+    pageLead:
+      "Busca en los artículos de opinión. También puedes abrir el buscador con Ctrl/⌘K desde cualquier página.",
   },
 
   errors: {

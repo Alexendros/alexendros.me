@@ -11,6 +11,7 @@ const pages = [
   { name: "opinion: escape del feudo", path: "/opinion/escape-del-feudo-algoritmico" },
   { name: "opinion: protocolos vs plataformas", path: "/opinion/protocolos-vs-plataformas" },
   { name: "tags (index)", path: "/tags" },
+  { name: "buscar", path: "/search" },
   { name: "tags: Alexendros", path: "/tags/alexendros" },
   { name: "legal: aviso legal", path: "/legal/aviso-legal" },
   { name: "legal: privacidad", path: "/legal/privacidad" },

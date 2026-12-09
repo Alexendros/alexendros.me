@@ -41,7 +41,7 @@ export function ReadingProgress({ targetId }: Props) {
       const progress = span > 0 ? clamp((window.scrollY - start) / span, 0, 1) : 0;
 
       bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-      bar.dataset.progress = String(Math.round(progress * 100));
+      bar.dataset["progress"] = String(Math.round(progress * 100));
     };
 
     const onScroll = () => {

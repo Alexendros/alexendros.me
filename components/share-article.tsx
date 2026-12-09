@@ -10,7 +10,7 @@ interface Props {
   /** URL canónica absoluta del artículo. */
   url: string;
   title: string;
-  text?: string;
+  text?: string | undefined;
 }
 
 /**

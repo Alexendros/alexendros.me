@@ -4,8 +4,9 @@ import { PRINCIPLE_LINKS } from "@/lib/principles";
 import { extractToc } from "@/lib/content/toc";
 import {
   CACHE_VERSION,
-  NAV_CACHE,
+  DATA_PATTERNS,
   NEVER_CACHE,
+  PAGES_CACHE,
   selectStrategy,
   STATIC_CACHE,
   STATIC_PATTERNS,
@@ -53,19 +54,12 @@ describe("extractToc", () => {
 
   it("extrae solo los niveles solicitados por defecto (h2-h3)", () => {
     expect(extractToc(markdown)).toEqual([
-      { id: "qu-es-un-protocolo", text: "Qué es un protocolo", level: 2 },
-      { id: "c-mo-funciona", text: "¿Cómo funciona?", level: 3 },
+      { id: "qué-es-un-protocolo", text: "Qué es un protocolo", level: 2 },
+      { id: "cómo-funciona", text: "¿Cómo funciona?", level: 3 },
     ]);
   });
 
-  /**
-   * Bug conocido (fuera del alcance de esta fase): `extractToc` elimina los
-   * caracteres acentuados en vez de conservarlos, mientras que `rehype-slug`
-   * (github-slugger) SÍ los conserva. En artículos con acentos el ancla del
-   * TOC no coincide con el `id` real del encabezado. Se deja como fallo
-   * esperado para que el arreglo futuro lo convierta en verde.
-   */
-  it.fails("debería generar los mismos ids que rehype-slug/github-slugger", () => {
+  it("genera los mismos ids que rehype-slug/github-slugger", () => {
     expect(extractToc(markdown)).toEqual([
       { id: "qué-es-un-protocolo", text: "Qué es un protocolo", level: 2 },
       { id: "cómo-funciona", text: "¿Cómo funciona?", level: 3 },
@@ -82,9 +76,19 @@ describe("extractToc", () => {
     expect(extractToc("# Uno", -5, 0).map((item) => item.level)).toEqual([1]);
   });
 
-  it("colapsa separadores y elimina acentos como rehype-slug", () => {
+  it("colapsa separadores y conserva el texto normalizado", () => {
     expect(extractToc("## El problema: no posees casi nada")).toEqual([
       { id: "el-problema-no-posees-casi-nada", text: "El problema: no posees casi nada", level: 2 },
+    ]);
+  });
+
+  it("conserva acentos y elimina el marcado inline", () => {
+    expect(extractToc("## **Qué** es `OpenPGP` y [más](https://example.com)")).toEqual([
+      {
+        id: "qué-es-openpgp-y-más",
+        text: "**Qué** es `OpenPGP` y [más](https://example.com)",
+        level: 2,
+      },
     ]);
   });
 
@@ -96,8 +100,8 @@ describe("extractToc", () => {
 describe("sw-strategy", () => {
   it("expone una versión coherente en los nombres de caché", () => {
     expect(STATIC_CACHE).toBe(`ax-static-${CACHE_VERSION}`);
-    expect(NAV_CACHE).toBe(`ax-nav-${CACHE_VERSION}`);
-    expect(CACHE_VERSION).toBe("v3");
+    expect(PAGES_CACHE).toBe(`ax-pages-${CACHE_VERSION}`);
+    expect(CACHE_VERSION).toBe("v4");
   });
 
   it("nunca cachea el service worker ni los bundles de workbox", () => {
@@ -106,18 +110,21 @@ describe("sw-strategy", () => {
     expect(selectStrategy("/workbox-abc123.js", "no-cors")).toBe("never-cache");
   });
 
-  it("aplica cache-first a assets estáticos e índice de búsqueda", () => {
-    for (const path of ["/_next/static/chunks/main.js", "/search-index.json"]) {
+  it("aplica cache-first a assets estáticos", () => {
+    for (const path of ["/_next/static/chunks/main.js", "/visualmanual/v0.2.0/tokens.css"]) {
       expect(selectStrategy(path, "no-cors")).toBe("static-cache-first");
       expect(selectStrategy(path, "navigate")).toBe("static-cache-first");
     }
     expect(STATIC_PATTERNS).toHaveLength(2);
   });
 
-  it("usa la red para navegaciones y passthrough para el resto", () => {
-    expect(selectStrategy("/opinion/soberania-digital", "navigate")).toBe("navigation");
+  it("usa network-first para datos y stale-while-revalidate al navegar", () => {
+    for (const path of ["/search-index.json", "/feed.xml", "/feed-opinion.atom"]) {
+      expect(selectStrategy(path, "same-origin")).toBe("data-network-first");
+    }
+    expect(DATA_PATTERNS).toHaveLength(2);
+    expect(selectStrategy("/opinion/soberania-digital", "navigate")).toBe("navigation-swr");
     expect(selectStrategy("/manifest.json", "no-cors")).toBe("passthrough");
-    expect(selectStrategy("/feed.xml", "same-origin")).toBe("passthrough");
   });
 });
 

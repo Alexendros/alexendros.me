@@ -11,14 +11,14 @@ export type JsonLdLanguage = "es" | "en";
 export interface CollectionArticleRef {
   title: string;
   url: string;
-  description?: string;
-  date?: string;
+  description?: string | undefined;
+  date?: string | undefined;
 }
 
 interface CollectionPageInput {
   url: string;
   name: string;
-  description?: string;
+  description?: string | undefined;
   inLanguage: JsonLdLanguage;
   articles: CollectionArticleRef[];
 }
@@ -26,7 +26,7 @@ interface CollectionPageInput {
 interface ItemListInput {
   url: string;
   name: string;
-  description?: string;
+  description?: string | undefined;
   inLanguage: JsonLdLanguage;
   articles: CollectionArticleRef[];
 }

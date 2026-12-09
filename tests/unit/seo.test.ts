@@ -51,8 +51,8 @@ describe("hreflangAlternates", () => {
   it("normaliza la barra final de la ruta de entrada", () => {
     const alternates = hreflangAlternates("/tags/etica/");
     expect(alternates.canonical).toBe("/tags/etica");
-    expect(alternates.languages.es).toBe(`${siteConfig.url}/tags/etica`);
-    expect(alternates.languages.en).toBe(`${siteConfig.url}/en/tags/etica`);
+    expect(alternates.languages["es"]).toBe(`${siteConfig.url}/tags/etica`);
+    expect(alternates.languages["en"]).toBe(`${siteConfig.url}/en/tags/etica`);
   });
 
   it("colapsa barras duplicadas sin romper el esquema", () => {
@@ -73,6 +73,7 @@ describe("buildBreadcrumbJsonLd", () => {
     expect(jsonLd).toEqual({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${siteConfig.url}/opinion/soberania-digital#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",

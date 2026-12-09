@@ -170,6 +170,9 @@ const en: TranslationDict = {
     loadError: "Could not load the search index. Please try again later.",
     loading: "Loading search index...",
     clear: "Clear search",
+    pageTitle: "Search",
+    pageLead:
+      "Search the opinion articles. You can also open the search dialog with Ctrl/⌘K from any page.",
   },
 
   errors: {

@@ -44,7 +44,8 @@ describe("generateFeeds (master)", () => {
 
   it("emite un canal RSS 2.0 con cabecera y autodescubrimiento", () => {
     expect(rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
-    expect(rss).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
+    expect(rss).toContain('<rss version="2.0"');
+    expect(rss).toContain('xmlns:media="http://search.yahoo.com/mrss/"');
     expect(rss).toContain("<channel>");
     expect(rss).toContain("<title>Alexendros &amp; Cía</title>");
     expect(rss).toContain("<link>https://example.test</link>");
@@ -82,7 +83,9 @@ describe("generateFeeds (master)", () => {
     expect(atom).toContain("<id>https://example.test</id>");
     expect(atom).toContain("<updated>");
     expect(atom).toMatch(/<updated>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z<\/updated>/);
-    expect(atom).toContain('<link href="https://example.test/opinion/nuevo" />');
+    expect(atom).toContain(
+      '<link rel="alternate" type="text/html" href="https://example.test/opinion/nuevo" />',
+    );
     expect(atom).toContain("<summary>Antiguo</summary>");
     expect(atom).toContain("</feed>");
   });
@@ -102,7 +105,9 @@ describe("generateCollectionFeeds", () => {
 
   it("etiqueta el feed Atom de la colección", () => {
     expect(atom).toContain("<title>Opinión · Alexendros &amp; Cía</title>");
-    expect(atom).toContain('<link href="https://example.test/opinion" />');
+    expect(atom).toContain(
+      '<link rel="alternate" type="text/html" href="https://example.test/opinion" />',
+    );
     expect(atom).toContain("<id>https://example.test/opinion</id>");
     expect(atom).toContain("<subtitle>Opinión — Opinión &lt;libre&gt;");
   });

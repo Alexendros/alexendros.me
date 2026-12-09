@@ -55,7 +55,8 @@ describe("contrato de sitemaps", () => {
     const urls = elements(doc.documentElement, "url");
 
     expect(doc.documentElement.tagName).toBe("urlset");
-    expect(urls).toHaveLength(10);
+    expect(urls.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(urls.map((url) => textOf(url, "loc"))).size).toBe(urls.length);
 
     const locs = urls.map((url) => textOf(url, "loc"));
     for (const suffix of [

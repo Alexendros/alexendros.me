@@ -5,33 +5,29 @@ export interface ToCItem {
 }
 
 /**
- * Algoritmo que MATCHEA rehype-slug v6+ en producción:
- *   text.toLowerCase().trim().replace(/[\s\W-]+/g, '-')
+ * Algoritmo que MATCHEA github-slugger (el que usa rehype-slug v6+) sobre el
+ * TEXTO PLANO del encabezado: minúsculas, sin etiquetas ni puntuación ASCII,
+ * espacios → guiones. A diferencia del slug ASCII antiguo, conserva letras
+ * acentuadas y ñ (`Qué es` → `qué-es`), que es lo que emite `rehype-slug`.
  *
- * Notas:
- *  - `trim()` después de lowercase elimina whitespace al final
- *  - `[\s\W-]+` colapsa espacios, no-word chars y dashes en un único '-'
- *  - El resultado esperado mantiene el caso del primer carácter del val final limpiado
- *  - rehype-slug además hace strip de '-' al final si quedan. Pero dado que
- *    nuestra regex colapse múltiples separadores en uno solo, el resultado
- *    nunca debe terminar/comezar con '-' salvo que el texto original sí tenga
- *    separadores que se transformen al inicio/final.
- *
- *  Edge case: "¿Cómo funciona?" → "como-funciona" (acentos fuera de \w no se preservan
- *  según el regex). Esto matchea el comportamiento por defecto de rehype-slug
- *  cuando se llama con un texto puro (sin pasar por el plugin). Verificamos
- *  empíricamente en tests de integración con el plugin activo.
+ * Antes de slugificar se elimina el marcado inline de Markdown para que el id
+ * coincida con el texto renderizado (`**foo**` → `foo`, `[foo](url)` → `foo`).
  */
-function matchSlugify(text: string): string {
-  // github-slugger (usado por rehype-slug v6+) produce slugs así:
-  //   lowercase → replace [^a-z0-9\-]+ with - → colapse - → strip leading/trailing -
-  // Por tanto caracteres como ó, é, ñ se tratan como separador (no unicode-aware /\W/).
+function plainHeadingText(text: string): string {
   return text
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/<\/?[^>]+>/g, "")
+    .replace(/[*_~]{1,3}/g, "")
+    .trim();
+}
+
+function matchSlugify(text: string): string {
+  return plainHeadingText(text)
     .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .replace(/\s+/g, "-");
 }
 
 export function extractToc(markdown: string, minLevel = 2, maxLevel = 3): ToCItem[] {

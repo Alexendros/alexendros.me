@@ -3,8 +3,9 @@ import { siteConfig } from "@/lib/site";
 
 /**
  * Static export emits `out/robots.txt` at build time.
- * `/search` is the client-side search dialog target and `/_next/` holds build
- * assets; neither adds crawlable content.
+ * `/_next/` is intentionally crawlable: Google needs the JS/CSS bundles to
+ * render the static pages. `/search` is `noindex` at the page level but remains
+ * allowed so the `SearchAction` target can be used.
  */
 export const dynamic = "force-static";
 
@@ -13,7 +14,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/search", "/_next/"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

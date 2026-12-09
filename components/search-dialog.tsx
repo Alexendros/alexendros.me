@@ -6,35 +6,7 @@ import { Search, FileText, Command, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { SearchIndexItem } from "@/lib/schemas/search-index";
-
-export function highlightMatches(text: string, query: string): React.ReactNode {
-  if (!query.trim()) return text;
-  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const parts = text.split(new RegExp(`(${escapedQuery})`, "gi"));
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <mark key={i} className="bg-primary/20 text-foreground rounded-sm px-0.5">
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
-}
-
-function getContentSnippet(content: string, query: string, maxLength = 150): string {
-  if (!query.trim()) return content.slice(0, maxLength) + (content.length > maxLength ? "..." : "");
-  const lower = content.toLowerCase();
-  const idx = lower.indexOf(query.toLowerCase());
-  if (idx === -1) return content.slice(0, maxLength) + (content.length > maxLength ? "..." : "");
-
-  const start = Math.max(0, idx - 60);
-  const end = Math.min(content.length, idx + query.length + 60);
-  let snippet = content.slice(start, end);
-  if (start > 0) snippet = "…" + snippet;
-  if (end < content.length) snippet += "…";
-  return snippet;
-}
+import { contentSnippet, highlightMatches, searchIndex } from "@/lib/search";
 
 interface SearchDialogProps {
   open: boolean;
@@ -132,28 +104,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
   const results = useCallback(() => {
     if (!query.trim() || !index.length) return [];
-
-    const q = query.toLowerCase().trim();
-    const scored = index
-      .map((item) => {
-        let score = 0;
-        const titleLower = item.title.toLowerCase();
-        const descLower = item.description.toLowerCase();
-        const tagLower = item.tags.join(" ").toLowerCase();
-        const contentLower = item.content.toLowerCase();
-
-        if (titleLower.includes(q)) score += 100;
-        if (titleLower.startsWith(q)) score += 50;
-        if (tagLower.includes(q)) score += 30;
-        if (descLower.includes(q)) score += 20;
-        if (contentLower.includes(q)) score += 10;
-
-        return { item, score };
-      })
-      .filter((s) => s.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    return scored;
+    return searchIndex(index, query);
   }, [query, index]);
 
   const handleSelect = (slug: string, type: string) => {
@@ -302,7 +253,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground line-clamp-1">
-                  {highlightMatches(getContentSnippet(item.content, query), query)}
+                  {highlightMatches(contentSnippet(item.content, query), query)}
                 </p>
                 {item.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1">
