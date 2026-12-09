@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!article) return {};
 
-  const alts = hreflangAlternates(`/opinion/${slug}`);
+  const alts = hreflangAlternates(`/opinion/${slug}`, { esOnly: true });
 
   return {
     title: article.frontmatter.title,

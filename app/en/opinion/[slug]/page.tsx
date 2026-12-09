@@ -15,12 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getRawContent("opinion", slug);
   if (!article) return {};
-  const alts = hreflangAlternates(`/opinion/${slug}`);
+  const alts = hreflangAlternates(`/opinion/${slug}`, { esOnly: true });
   const og = articleOgImageUrl("opinion", slug);
   return {
     title: article.frontmatter.title,
     description: article.frontmatter.description ?? article.frontmatter.title,
-    alternates: { canonical: `/en/opinion/${slug}`, languages: alts.languages },
+    // El artículo canónico es el ES; esta ruta EN se conserva para navegación
+    // pero no se anuncia como versión traducida.
+    alternates: { canonical: alts.canonical, languages: alts.languages },
     openGraph: {
       title: `${article.frontmatter.title} · Alexendros`,
       description: article.frontmatter.description ?? article.frontmatter.title,
