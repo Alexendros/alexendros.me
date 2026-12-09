@@ -11,8 +11,7 @@
   e2e de este repo. No copies un flujo de monorepo ni el de una CLI.
   No muevas contenido editorial a alexendros.dev desde aquí.
 
-Idioma: este fichero en español, `README.md` y `docs/guides|runbooks` en
-español. No re-traducir sin motivo.
+Idioma: este fichero en español, `README.md` y `docs/` en español. No re-traducir sin motivo.
 
 Lee también [AGENTS.md](AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md) y
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
@@ -56,11 +55,10 @@ comprobación). El CI debe quedar verde: jobs `quality`, `test`, `build` y
 ## Reglas
 
 - Si tu aportación afecta a la arquitectura o a una decisión transversal,
-  documenta la decisión en [`docs/architecture/decisions/`](docs/architecture/decisions/)
-  siguiendo MADR 4.0.0.
-- La suite activa es Playwright e2e en `tests/`. El job `test` de Vitest
-  pasa vacío (`passWithNoTests`); la cobertura de código ya no se mide.
-  Documentado en [`docs/guides/calidad.md`](docs/guides/calidad.md).
+  documenta la decisión en `docs/` siguiendo MADR 4.0.0.
+- La suite activa es Playwright e2e en `tests/`. Vitest ejecuta tests
+  unitarios y de contratos con cobertura global del 80 % (`pnpm run test:coverage`).
+  Documentado en [`docs/guides.md`](docs/guides.md).
 - No commitear `out/`, `.next/`, `coverage/`, `test-results/` ni secretos.
 - Vulnerabilidades: [SECURITY.md](SECURITY.md), no un issue público.
 
