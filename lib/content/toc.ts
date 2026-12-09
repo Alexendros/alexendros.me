@@ -33,15 +33,24 @@ function matchSlugify(text: string): string {
 export function extractToc(markdown: string, minLevel = 2, maxLevel = 3): ToCItem[] {
   const safeMin = Math.max(1, Math.min(6, minLevel));
   const safeMax = Math.max(safeMin, Math.min(6, maxLevel));
+  // Los encabezados dentro de bloques de código no son encabezados reales.
+  const withoutCode = markdown
+    .replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm, "")
+    .replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, "");
   const headingRegex = new RegExp(`^(#{${safeMin},${safeMax}})\\s+(.+)$`, "gm");
   const items: ToCItem[] = [];
+  const occurrences = new Map<string, number>();
   let match: RegExpExecArray | null;
 
-  while ((match = headingRegex.exec(markdown)) !== null) {
+  while ((match = headingRegex.exec(withoutCode)) !== null) {
     const hashes = match[1] ?? "";
     const text = (match[2] ?? "").trim();
     const level = hashes.length as ToCItem["level"];
-    items.push({ id: matchSlugify(text), text, level });
+    const base = matchSlugify(text);
+    // github-slugger desambigua duplicados con -1, -2…
+    const seen = occurrences.get(base) ?? 0;
+    occurrences.set(base, seen + 1);
+    items.push({ id: seen === 0 ? base : `${base}-${seen}`, text, level });
   }
 
   return items;

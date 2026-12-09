@@ -22,7 +22,10 @@ export { CACHE_VERSION };
 export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
 
 /** Feeds y search-index: network-first (frescura con respaldo). */
-export const DATA_PATTERNS = [/^\/search-index\.json$/, /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom)$/];
+export const DATA_PATTERNS = [
+  /^\/search-index\.json$/,
+  /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom|json)$/,
+];
 
 /** Nunca se cachean ni se interceptan (SW, workbox, analítica de Vercel). */
 export const NEVER_CACHE = [/^\/sw\.js$/, /^\/workbox-.*\.js$/, /^\/_vercel\//, /^\/va\//];

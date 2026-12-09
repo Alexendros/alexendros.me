@@ -148,18 +148,27 @@ export default function CookiePolicyPage() {
               <td data-label="Purpose">Pause or resume decorative animations</td>
               <td data-label="Duration">Until you delete it</td>
             </tr>
+            <tr>
+              <td data-label="Key">
+                <code>ax-reader</code>
+              </td>
+              <td data-label="Content">on or off</td>
+              <td data-label="Purpose">Remember the immersive reading mode on articles</td>
+              <td data-label="Duration">Until you delete it</td>
+            </tr>
           </tbody>
         </table>
         <p>
           The theme is stored both in the <code>ax-th</code> cookie and in the <code>theme</code>{" "}
           key; reduced motion in the <code>ax-rd</code> cookie, and the explicit pause choice in the{" "}
-          <code>motion</code> key. Language and the dismissal of the notice live only in{" "}
-          <code>localStorage</code>. None of this is sent to the server.
+          <code>motion</code> key. Language, the dismissal of the notice and reading mode live only
+          in <code>localStorage</code>. None of this is sent to the server.
         </p>
         <p>
           The site offers an installable version (PWA) that caches the files needed to work offline.
-          This cache (<code>ax-static-v3</code> and <code>ax-nav-v3</code>) contains only the site's
-          own content and is removed when you uninstall the app or clear your browser data.
+          The current caches (<code>ax-static-v4</code>, <code>ax-pages-v4</code> and{" "}
+          <code>ax-data-v4</code>) contain only the site's own content and are removed when you
+          uninstall the app or clear your browser data.
         </p>
       </section>
 

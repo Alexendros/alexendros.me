@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label) return {};
   const path = tagPath(label);
   const alts = hreflangAlternates(path);
+  const isCanonical = tag === slugifyTag(label);
   return {
     title: `#${label} · Etiquetas`,
     description: `Artículos etiquetados con #${label}.`,
@@ -45,6 +46,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: alts.canonical,
       languages: alts.languages,
     },
+    // Las variantes legacy (mayúsculas, acentos o espacios) canonicalizan a la
+    // versión normalizada; se marcan noindex para no competir en el índice.
+    ...(isCanonical ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: `#${label} · Alexendros`,
       description: `Artículos etiquetados con #${label}.`,

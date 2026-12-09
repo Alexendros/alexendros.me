@@ -20,6 +20,7 @@ export function SearchPage() {
   const [items, setItems] = useState<SearchIndexItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const initial = new URLSearchParams(window.location.search).get("q");
@@ -28,6 +29,8 @@ export function SearchPage() {
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
 
     loadSearchIndex()
       .then((data) => {
@@ -44,7 +47,7 @@ export function SearchPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   const results = useMemo(() => searchIndex(items, query), [items, query]);
   const trimmed = query.trim();
@@ -94,6 +97,18 @@ export function SearchPage() {
                   .replace("{query}", trimmed)
               : t("search.shortcut")}
       </p>
+
+      {loadError ? (
+        <p>
+          <button
+            type="button"
+            className="ds-button ds-button--outline ds-button--sm"
+            onClick={() => setAttempt((value) => value + 1)}
+          >
+            {t("search.retry")}
+          </button>
+        </p>
+      ) : null}
 
       {trimmed && !loading && !loadError && results.length === 0 ? (
         <p className="empty-state">{t("search.noResults").replace("{query}", trimmed)}</p>

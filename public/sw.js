@@ -26,7 +26,7 @@ const PRECACHE_URLS = ["/", "/offline.html", "/manifest.json", "/icon.svg"];
 const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
 const DATA_PATTERNS = [
   /^\/search-index\.json$/,
-  /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom)$/,
+  /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom|json)$/,
 ];
 const NEVER_CACHE = [
   /^\/sw\.js$/,

@@ -182,6 +182,14 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             <X className="size-4 text-muted-foreground" />
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => onOpenChange(false)}
+          className="ds-button ds-button--ghost ds-button--icon inline-flex items-center justify-center [border-radius:var(--ax-radius-sm)] min-h-11 min-w-11 p-1 hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
+          aria-label={t("search.close")}
+        >
+          <X className="size-4 text-muted-foreground" aria-hidden="true" />
+        </button>
       </div>
 
       <div className="overflow-y-auto max-h-[60vh] p-2" aria-live="polite">

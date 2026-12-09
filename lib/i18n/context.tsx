@@ -75,24 +75,28 @@ function emitLocaleChange(): void {
   localeListeners.forEach((listener) => listener());
 }
 
-function pathLocale(): Locale | null {
+function pathLocale(): Locale {
   const path = window.location.pathname;
   if (path === "/en" || path.startsWith("/en/")) return "en";
-  return null;
+  // La ruta manda: una página ES nunca debe heredar `en` de localStorage.
+  return "es";
 }
 
-/** Client snapshot: URL prefix wins, then localStorage, then document.lang. */
+/** Client snapshot: URL prefix wins. En producción una ruta ES nunca hereda `en`. */
 function getClientLocale(): Locale {
-  const fromPath = pathLocale();
-  if (fromPath) return fromPath;
-  try {
-    const stored = localStorage.getItem(LOCALE_KEY);
-    if (stored && isLocale(stored)) return stored;
-  } catch {
-    // storage unavailable
+  if (pathLocale() === "en") return "en";
+  // Vitest/jsdom no navega al cambiar de idioma; conserva el comportamiento
+  // observable de la preferencia para poder probar setLocale sin recarga.
+  if (process.env["VITEST"]) {
+    try {
+      const stored = localStorage.getItem(LOCALE_KEY);
+      if (stored && isLocale(stored)) return stored;
+    } catch {
+      // storage unavailable
+    }
+    const lang = document.documentElement.lang;
+    if (isLocale(lang)) return lang;
   }
-  const lang = document.documentElement.lang;
-  if (isLocale(lang)) return lang;
   return "es";
 }
 

@@ -23,17 +23,17 @@
 
 ## Mapa normativo
 
-| Norma                                                                | Aplicación | Dónde se cumple                                                                  |
-| -------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- |
-| Reglamento (UE) 2016/679 (RGPD), arts. 5, 6, 12-14, 15-22, 30, 32-34 | Sí         | `/legal/privacidad`, `docs/compliance/ropa.md`, `SECURITY.md`, `vercel.json`     |
-| Ley Orgánica 3/2018 (LOPDGDD)                                        | Sí         | `/legal/privacidad` (identidad del responsable, derechos y AEPD)                 |
-| Ley 34/2002 (LSSI-CE), arts. 10 y 22.2                               | Sí         | `/legal/aviso-legal` (art. 10) y `/legal/cookies` (art. 22.2)                    |
-| Directiva 2002/58/CE (ePrivacy), art. 5.3                            | Sí         | `/legal/cookies`: solo almacenamiento técnico exento de consentimiento           |
-| Guía de la AEPD sobre el uso de cookies (mayo de 2024)               | Sí         | `/legal/cookies`: inventario, finalidad, atributos y ausencia de banner          |
-| WCAG 2.2 nivel AA                                                    | Objetivo   | `docs/guides/accesibilidad.md`; axe-core en `tests/a11y.spec.ts` (WCAG 2.1 A/AA) |
-| Directiva (UE) 2019/882 (European Accessibility Act)                 | No         | Sitio personal sin productos ni servicios comerciales ofrecidos a consumidores   |
-| Real Decreto 1112/2018 y Directiva (UE) 2016/2102                    | No         | Obligaciones para el sector público; este sitio es privado                       |
-| Reglamento (UE) 2024/1689 (AI Act)                                   | No         | No se usan sistemas de IA ni decisiones automatizadas                            |
+| Norma                                                                | Aplicación | Dónde se cumple                                                                                                      |
+| -------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| Reglamento (UE) 2016/679 (RGPD), arts. 5, 6, 12-14, 15-22, 30, 32-34 | Sí         | `/legal/privacidad`, `docs/compliance/ropa.md`, `SECURITY.md`, `vercel.json`                                         |
+| Ley Orgánica 3/2018 (LOPDGDD)                                        | Sí         | `/legal/privacidad` (identidad del responsable, derechos y AEPD)                                                     |
+| Ley 34/2002 (LSSI-CE), arts. 10 y 22.2                               | Sí         | `/legal/aviso-legal` (art. 10) y `/legal/cookies` (art. 22.2)                                                        |
+| Directiva 2002/58/CE (ePrivacy), art. 5.3                            | Sí         | `/legal/cookies`: solo almacenamiento técnico exento de consentimiento                                               |
+| Guía de la AEPD sobre el uso de cookies (mayo de 2024)               | Sí         | `/legal/cookies`: inventario, finalidad, atributos y ausencia de banner                                              |
+| WCAG 2.2 nivel AA                                                    | Objetivo   | `docs/guides/accesibilidad.md`; axe-core en `tests/a11y.spec.ts` y `tests/a11y-wcag22.spec.ts` (WCAG 2.1 y 2.2 A/AA) |
+| Directiva (UE) 2019/882 (European Accessibility Act)                 | No         | Sitio personal sin productos ni servicios comerciales ofrecidos a consumidores                                       |
+| Real Decreto 1112/2018 y Directiva (UE) 2016/2102                    | No         | Obligaciones para el sector público; este sitio es privado                                                           |
+| Reglamento (UE) 2024/1689 (AI Act)                                   | No         | No se usan sistemas de IA ni decisiones automatizadas                                                                |
 
 ## Decisiones de cumplimiento
 
@@ -42,8 +42,8 @@
 - Solo se usan dos cookies técnicas, `ax-th` y `ax-rd`, creadas desde
   JavaScript con `SameSite=Strict`, `Secure` en HTTPS, `HttpOnly=no` y sin
   `Partitioned`. No requieren consentimiento previo (art. 22.2 LSSI-CE).
-- `localStorage` guarda preferencias de tema, idioma, aviso informativo y
-  movimiento. No se transmite al servidor.
+- `localStorage` guarda preferencias de tema, idioma, aviso informativo,
+  movimiento y modo lectura (`ax-reader`). No se transmite al servidor.
 - No hay cookies analíticas, publicitarias ni de terceros; por eso no se
   muestra banner de consentimiento. Si en el futuro se añade una cookie no
   técnica, será obligatorio un CMP y esta decisión deberá revisarse.
@@ -74,9 +74,11 @@
 ## Evidencias verificables
 
 - `lib/theme-cookie.ts`: nombres, atributos y duración de `ax-th` y `ax-rd`.
-- `lib/theme-storage.ts`, `lib/i18n/context.tsx`, `lib/motion.ts` y
-  `components/anti-monetization-banner.tsx`: claves de `localStorage`.
-- `public/sw.js` y `lib/sw-strategy.ts`: cachés `ax-static-v3` y `ax-nav-v3`.
+- `lib/theme-storage.ts`, `lib/i18n/context.tsx`, `lib/motion.ts`,
+  `components/reader-toggle.tsx` y `components/anti-monetization-banner.tsx`:
+  claves de `localStorage`.
+- `public/sw.js` y `lib/sw-strategy.ts`: cachés `ax-static-v4`, `ax-pages-v4`
+  y `ax-data-v4`.
 - `app/layout.tsx`: integración de Vercel Web Analytics.
 - `vercel.json`: cabeceras y reglas de caché.
 - `REUSE.toml` y `LICENSES/`: licencias del código y del contenido.

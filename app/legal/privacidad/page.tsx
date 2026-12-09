@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
+import { hreflangAlternates } from "@/lib/seo/hreflang";
+
+const alts = hreflangAlternates("/legal/privacidad");
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description: "Política de privacidad de alexendros.me conforme al RGPD y la LOPDGDD.",
-  alternates: { canonical: "/legal/privacidad" },
+  alternates: { canonical: alts.canonical, languages: alts.languages },
 };
 
 export default function PrivacidadPage() {

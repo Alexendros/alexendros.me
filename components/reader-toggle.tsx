@@ -34,7 +34,19 @@ export function ReaderToggle() {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
-    setActive(document.documentElement.getAttribute("data-reader") === "on");
+    const root = document.documentElement;
+    let stored: boolean;
+    try {
+      stored = localStorage.getItem(READER_STORAGE_KEY) === "on";
+    } catch {
+      stored = root.getAttribute("data-reader") === "on";
+    }
+    if (stored) root.setAttribute("data-reader", "on");
+    setActive(stored);
+
+    // Al abandonar el artículo (navegación cliente al listado, a otra ruta),
+    // el atributo global desaparece para no dejar la página sin nav/footer.
+    return () => root.removeAttribute("data-reader");
   }, []);
 
   const toggle = useCallback((next: boolean) => {
@@ -46,7 +58,10 @@ export function ReaderToggle() {
     if (!active) return undefined;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") toggle(false);
+      // Un diálogo modal abierto (p. ej. búsqueda) gestiona su propio Escape:
+      // cerrar el modal no debe desactivar también el modo lectura.
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      toggle(false);
     };
 
     window.addEventListener("keydown", onKeyDown);

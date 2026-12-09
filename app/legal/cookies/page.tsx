@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
+import { hreflangAlternates } from "@/lib/seo/hreflang";
+
+const alts = hreflangAlternates("/legal/cookies");
 
 export const metadata: Metadata = {
   title: "Política de cookies",
   description:
     "Política de cookies de alexendros.me conforme al artículo 22.2 de la LSSI-CE y la Guía de la AEPD.",
-  alternates: { canonical: "/legal/cookies" },
+  alternates: { canonical: alts.canonical, languages: alts.languages },
 };
 
 export default function CookiesPage() {
@@ -138,19 +141,27 @@ export default function CookiesPage() {
               <td data-label="Finalidad">Pausar o reanudar las animaciones decorativas</td>
               <td data-label="Duración">Hasta que la borres</td>
             </tr>
+            <tr>
+              <td data-label="Clave">
+                <code>ax-reader</code>
+              </td>
+              <td data-label="Contenido">on u off</td>
+              <td data-label="Finalidad">Recordar el modo lectura inmersivo de los artículos</td>
+              <td data-label="Duración">Hasta que la borres</td>
+            </tr>
           </tbody>
         </table>
         <p>
           El tema se guarda a la vez en la cookie <code>ax-th</code> y en la clave{" "}
           <code>theme</code>; el movimiento reducido, en la cookie <code>ax-rd</code>, y la elección
-          explícita de pausa, en la clave <code>motion</code>. El idioma y el cierre del aviso solo
-          viven en <code>localStorage</code>. Nada de esto se envía al servidor.
+          explícita de pausa, en la clave <code>motion</code>. El idioma, el cierre del aviso y el
+          modo lectura solo viven en <code>localStorage</code>. Nada de esto se envía al servidor.
         </p>
         <p>
           El sitio ofrece una versión instalable (PWA) que guarda en caché los archivos necesarios
-          para funcionar sin conexión. Esta caché (<code>ax-static-v3</code> y{" "}
-          <code>ax-nav-v3</code>) contiene únicamente contenido del propio sitio y se elimina al
-          desinstalar la aplicación o limpiar los datos del navegador.
+          para funcionar sin conexión. Las cachés actuales (<code>ax-static-v4</code>,{" "}
+          <code>ax-pages-v4</code> y <code>ax-data-v4</code>) contienen únicamente contenido del
+          propio sitio y se eliminan al desinstalar la aplicación o limpiar los datos del navegador.
         </p>
       </section>
 

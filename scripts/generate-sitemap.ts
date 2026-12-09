@@ -91,6 +91,10 @@ async function main() {
     urlEntry(`${BASE}/en`, NOW, "monthly", "0.9"),
     urlEntry(`${BASE}/en/opinion`, NOW, "weekly", "0.7"),
     urlEntry(`${BASE}/en/tags`, NOW, "monthly", "0.5"),
+    urlEntry(`${BASE}/en/legal/aviso-legal`, NOW, "yearly", "0.2"),
+    urlEntry(`${BASE}/en/legal/privacidad`, NOW, "yearly", "0.2"),
+    urlEntry(`${BASE}/en/legal/cookies`, NOW, "yearly", "0.2"),
+    urlEntry(`${BASE}/en/legal/licencia`, NOW, "yearly", "0.3"),
     ...tagEntries,
   ].join("\n");
 

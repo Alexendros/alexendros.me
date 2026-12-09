@@ -81,7 +81,7 @@ export const legalFaq: Record<Locale, Record<LegalFaqPage, LegalFaqEntry[]>> = {
       {
         question: "¿Qué otros datos guarda el navegador?",
         answer:
-          "El tema se guarda a la vez en la cookie ax-th y en la clave theme; el movimiento reducido, en la cookie ax-rd, y la elección explícita de pausa, en la clave motion. El idioma y el cierre del aviso solo viven en localStorage. Nada de esto se envía al servidor.",
+          "El tema se guarda a la vez en la cookie ax-th y en la clave theme; el movimiento reducido, en la cookie ax-rd, y la elección explícita de pausa, en la clave motion. El idioma, el cierre del aviso y el modo lectura (ax-reader) solo viven en localStorage. Nada de esto se envía al servidor.",
       },
       {
         question: "¿Se usa analítica o publicidad?",
@@ -186,7 +186,7 @@ export const legalFaq: Record<Locale, Record<LegalFaqPage, LegalFaqEntry[]>> = {
       {
         question: "What other data does the browser store?",
         answer:
-          "The theme is stored both in the ax-th cookie and in the theme key; reduced motion in the ax-rd cookie, and the explicit pause choice in the motion key. Language and the dismissal of the notice live only in localStorage. None of this is sent to the server.",
+          "The theme is stored both in the ax-th cookie and in the theme key; reduced motion in the ax-rd cookie, and the explicit pause choice in the motion key. Language, the dismissal of the notice and reading mode (ax-reader) live only in localStorage. None of this is sent to the server.",
       },
       {
         question: "Is analytics or advertising used?",

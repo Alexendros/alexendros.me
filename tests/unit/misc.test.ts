@@ -59,11 +59,17 @@ describe("extractToc", () => {
     ]);
   });
 
-  it("genera los mismos ids que rehype-slug/github-slugger", () => {
-    expect(extractToc(markdown)).toEqual([
-      { id: "qué-es-un-protocolo", text: "Qué es un protocolo", level: 2 },
-      { id: "cómo-funciona", text: "¿Cómo funciona?", level: 3 },
+  it("desambigua encabezados repetidos como github-slugger", () => {
+    expect(extractToc("## Uno\n## Uno\n### Uno").map((item) => item.id)).toEqual([
+      "uno",
+      "uno-1",
+      "uno-2",
     ]);
+  });
+
+  it("ignora encabezados dentro de bloques de código", () => {
+    const source = ["## Real", "```md", "## Falso", "```", "## Otro real"].join("\n");
+    expect(extractToc(source).map((item) => item.id)).toEqual(["real", "otro-real"]);
   });
 
   it("permite ampliar el rango de niveles", () => {
@@ -119,7 +125,7 @@ describe("sw-strategy", () => {
   });
 
   it("usa network-first para datos y stale-while-revalidate al navegar", () => {
-    for (const path of ["/search-index.json", "/feed.xml", "/feed-opinion.atom"]) {
+    for (const path of ["/search-index.json", "/feed.xml", "/feed-opinion.atom", "/feed.json"]) {
       expect(selectStrategy(path, "same-origin")).toBe("data-network-first");
     }
     expect(DATA_PATTERNS).toHaveLength(2);

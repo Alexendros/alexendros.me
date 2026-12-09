@@ -5,8 +5,8 @@
  *  - Performance: 0.95 es el objetivo; el export local mide 0.92-0.93 porque
  *    no hay CDN/Brotli de Vercel. Se fija 0.90 como suelo anti-regresión.
  *  - Accessibility 0.95 y Best Practices 0.95 (local mide 0.96).
- *  - SEO 0.90: `public/robots.txt` declara RSS/Atom y Lighthouse 12 lo marca
- *    como directivas desconocidas (92). Fuera del alcance de esta fase.
+ *  - SEO 0.90: suelo anti-regresión; `app/robots.ts` ya solo emite directivas
+ *    estándar (Allow, Host, Sitemap).
  *  - LCP 2.5 s es el objetivo de producción; en local (sin CDN) mide 3.1-3.3 s,
  *    así que aquí se fija 3.5 s como error y 2.5 s queda documentado arriba.
  *  - CLS 0.1 error, TBT 200 ms warn e INP 200 ms warn.

@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
+import { hreflangAlternates } from "@/lib/seo/hreflang";
+
+const alts = hreflangAlternates("/legal/aviso-legal");
 
 export const metadata: Metadata = {
   title: "Aviso legal",
   description: "Aviso legal de alexendros.me conforme al artículo 10 de la LSSI-CE.",
-  alternates: { canonical: "/legal/aviso-legal" },
+  alternates: { canonical: alts.canonical, languages: alts.languages },
 };
 
 export default function AvisoLegalPage() {

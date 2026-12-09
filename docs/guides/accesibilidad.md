@@ -19,16 +19,18 @@ Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA**, del W3C.
 
 - **Conformidad plena:** no declarada.
 - **Estado:** conformidad parcial verificada mediante pruebas automatizadas.
-- **Alcance comprobado:** las rutas incluidas en `tests/a11y.spec.ts` y
-  `tests/a11y-baseline.spec.ts` (inicio ES/EN, opinión, etiquetas, páginas
-  legales y 404), con axe-core y las etiquetas `wcag2a`, `wcag2aa`, `wcag21a`
-  y `wcag21aa`. El job `a11y` de CI exige cero violaciones.
+- **Alcance comprobado:** las rutas incluidas en `tests/a11y.spec.ts`,
+  `tests/a11y-wcag22.spec.ts` y `tests/a11y-baseline.spec.ts` (inicio ES/EN,
+  opinión, etiquetas, búsqueda, páginas legales y 404), con axe-core y las
+  etiquetas `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a` y `wcag22aa`.
+  El job `a11y` de CI ejecuta los dos primeros y exige cero violaciones.
 - **Lighthouse:** el presupuesto de CI exige una puntuación de accesibilidad
   igual o superior a 0,95.
 
-La verificación automatizada cubre WCAG 2.1 A/AA, no la totalidad de WCAG 2.2.
-Los criterios nuevos de 2.2 no cuentan todavía con una prueba automatizada
-específica.
+La verificación automatizada cubre WCAG 2.1 y 2.2 A/AA mediante axe-core,
+incluidos el tamaño mínimo de objetivo (2.5.8) y el reflujo a 320 px (1.4.10)
+en `tests/a11y-wcag22.spec.ts`. Sigue sin cubrir la totalidad de los criterios
+ni sustituye una auditoría manual.
 
 ## Medidas implementadas
 
@@ -53,10 +55,9 @@ específica.
 - Las pruebas automatizadas se ejecutan en Chromium mediante Playwright; no
   cubren todos los navegadores ni tecnologías de asistencia.
 - Los criterios 2.4.11 (foco no oculto), 2.5.7 (movimientos de arrastre),
-  2.5.8 (tamaño mínimo de objetivo), 3.2.6 (ayuda coherente), 3.3.7 (entrada
-  redundante) y 3.3.8 (autenticación accesible) no se han verificado
-  formalmente. Algunos no aplican por el tipo de sitio, pero no se declaran
-  conformes.
+  3.2.6 (ayuda coherente), 3.3.7 (entrada redundante) y 3.3.8 (autenticación
+  accesible) no se han verificado formalmente. Algunos no aplican por el tipo
+  de sitio, pero no se declaran conformes.
 - Los enlaces externos se rigen por la accesibilidad de sus propios sitios.
 
 ## Comunicar una barrera

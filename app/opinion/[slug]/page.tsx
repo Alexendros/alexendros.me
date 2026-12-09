@@ -66,6 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function OpinionArticle({ params }: Props) {
   const { slug } = await params;
+  return <OpinionArticleView slug={slug} locale="es" />;
+}
+
+/**
+ * Vista compartida ES/EN para que ambos árboles emitan el mismo HTML, pero con
+ * `url`, `@id` e `inLanguage` coherentes con su prefijo real.
+ */
+export async function OpinionArticleView({ slug, locale }: { slug: string; locale: "es" | "en" }) {
   const article = await getRawContent("opinion", slug);
 
   if (!article) notFound();
@@ -79,7 +87,10 @@ export default async function OpinionArticle({ params }: Props) {
   const tocItems = extractToc(article.content);
   const ogImage = articleOgImageUrl("opinion", slug);
   const published = article.frontmatter.date;
-  const canonicalUrl = `${siteConfig.url}/opinion/${slug}`;
+  const prefix = locale === "en" ? "/en" : "";
+  const canonicalUrl = `${siteConfig.url}${prefix}/opinion/${slug}`;
+  const sectionUrl = `${siteConfig.url}${prefix}/opinion`;
+  const sectionLabel = locale === "en" ? "Opinion" : "Opinión";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -88,7 +99,7 @@ export default async function OpinionArticle({ params }: Props) {
     description: article.frontmatter.description,
     datePublished: published,
     dateModified: published,
-    inLanguage: "es",
+    inLanguage: locale,
     keywords: article.frontmatter.tags?.join(", "),
     image: ogImage,
     author: {
@@ -103,10 +114,10 @@ export default async function OpinionArticle({ params }: Props) {
       alternateName: siteConfig.name,
       url: siteConfig.url,
     },
-    url: `${siteConfig.url}/opinion/${slug}`,
+    url: canonicalUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteConfig.url}/opinion/${slug}`,
+      "@id": canonicalUrl,
     },
   };
 
@@ -120,8 +131,8 @@ export default async function OpinionArticle({ params }: Props) {
       />
       <BreadcrumbJsonLd
         items={[
-          { name: "Opinión", href: `${siteConfig.url}/opinion` },
-          { name: article.frontmatter.title, href: `${siteConfig.url}/opinion/${slug}` },
+          { name: sectionLabel, href: sectionUrl },
+          { name: article.frontmatter.title, href: canonicalUrl },
         ]}
       />
 

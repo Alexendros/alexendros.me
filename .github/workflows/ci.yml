@@ -164,8 +164,8 @@ jobs:
           node-version-file: ".nvmrc"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Vitest (passWithNoTests)
-        run: pnpm run test -- --coverage
+      - name: Vitest (cobertura con umbral)
+        run: pnpm run test:coverage
 
   build:
     name: build

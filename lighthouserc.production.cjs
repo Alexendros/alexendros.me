@@ -10,8 +10,8 @@
  *  - Performance 0.95 · Best Practices 0.95 · LCP 2.5 s error · CLS 0.1 error.
  *  - Accessibility 0.95: el 1.0 está bloqueado por un contraste insuficiente
  *    del tema claro en la home (app/styles, fuera de esta fase). Medido 96.
- *  - SEO 0.90: el 1.0 está bloqueado por las directivas RSS/Atom de
- *    public/robots.txt que Lighthouse 12 marca como desconocidas. Medido 92.
+ *  - SEO 0.90: suelo anti-regresión; `app/robots.ts` ya solo emite directivas
+ *    estándar. Revisable al alza tras la próxima medición en producción.
  *  - TBT 200 ms warn e INP 200 ms warn (Lighthouse 12 lo marca notApplicable
  *    en cargas sin interacción; la medición real está en scripts/perf-audit.mjs).
  *

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getAllTags, getArticlesByTag, getContentCollection } from "@/lib/content/loader";
+import { getAllTags, getContentCollection } from "@/lib/content/loader";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
-import { ItemListJsonLd } from "@/components/collection-json-ld";
 import { siteConfig } from "@/lib/site";
 import { LocaleLink } from "@/components/locale-link";
 import { tagPath } from "@/lib/seo/tags";
@@ -41,33 +40,39 @@ interface TagsIndexPageProps {
 export default async function TagsIndexPage({ locale = "es" }: TagsIndexPageProps) {
   const tags = await getAllTags();
   const articles = await getContentCollection("opinion");
-  const tagsWithCount = await Promise.all(
-    tags.map(async (tag) => ({ tag, count: (await getArticlesByTag(tag)).length })),
-  );
+  const counts = new Map<string, number>();
+  for (const article of articles) {
+    for (const tag of article.frontmatter.tags) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+  }
+  const tagsWithCount = tags.map((tag) => ({ tag, count: counts.get(tag) ?? 0 }));
   const prefix = locale === "en" ? "/en" : "";
   const pageUrl = `${siteConfig.url}${prefix}/tags`;
-  const itemList = (
-    <ItemListJsonLd
-      id="tags-item-list-json-ld"
-      url={pageUrl}
-      name={locale === "en" ? "Tags" : "Etiquetas"}
-      description={
-        locale === "en" ? "Browse articles by tag." : "Navega los artículos por etiqueta."
-      }
-      inLanguage={locale}
-      articles={articles.map((article) => ({
-        title: article.frontmatter.title,
-        url: `${siteConfig.url}${prefix}/opinion/${article.slug}`,
-        description: article.frontmatter.description,
-        date: article.frontmatter.date,
-      }))}
-    />
-  );
+  const itemListName = locale === "en" ? "Tags" : "Etiquetas";
+  const tagListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${pageUrl}#tags`,
+    name: itemListName,
+    inLanguage: locale,
+    numberOfItems: tags.length,
+    itemListElement: tags.map((tag, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `#${tag}`,
+      url: `${siteConfig.url}${prefix}${tagPath(tag)}`,
+    })),
+  };
 
   if (tags.length === 0) {
     return (
       <>
-        {itemList}
+        <script
+          type="application/ld+json"
+          id="tags-item-list-json-ld"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(tagListJsonLd) }}
+        />
         <BreadcrumbJsonLd
           items={[
             {
@@ -90,7 +95,11 @@ export default async function TagsIndexPage({ locale = "es" }: TagsIndexPageProp
 
   return (
     <>
-      {itemList}
+      <script
+        type="application/ld+json"
+        id="tags-item-list-json-ld"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tagListJsonLd) }}
+      />
       <BreadcrumbJsonLd
         items={[
           {

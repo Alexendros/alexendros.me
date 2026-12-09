@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { LegalFaqJsonLd } from "@/components/legal-faq-json-ld";
 import { siteConfig } from "@/lib/site";
+import { hreflangAlternates } from "@/lib/seo/hreflang";
+
+const alts = hreflangAlternates("/legal/licencia");
 
 export const metadata: Metadata = {
   title: "Licencia",
   description:
     "Licencias de los contenidos y del código fuente de alexendros.me: CC BY-NC-SA 4.0 y MIT.",
-  alternates: { canonical: "/legal/licencia" },
+  alternates: { canonical: alts.canonical, languages: alts.languages },
 };
 
 export default function LicenciaPage() {

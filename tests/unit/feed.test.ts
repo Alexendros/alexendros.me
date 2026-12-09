@@ -37,7 +37,7 @@ const older = {
 };
 
 describe("generateFeeds (master)", () => {
-  const { rss, atom } = generateFeeds({
+  const { rss, atom, json } = generateFeeds({
     site,
     collections: { opinion: [older, newer] },
   });
@@ -89,10 +89,26 @@ describe("generateFeeds (master)", () => {
     expect(atom).toContain("<summary>Antiguo</summary>");
     expect(atom).toContain("</feed>");
   });
+
+  it("emite un JSON Feed 1.1 con items ordenados y url propia", () => {
+    const feed = JSON.parse(json) as {
+      version: string;
+      feed_url: string;
+      language: string;
+      items: Array<{ id: string }>;
+    };
+    expect(feed.version).toBe("https://jsonfeed.org/version/1.1");
+    expect(feed.feed_url).toBe("https://example.test/feed.json");
+    expect(feed.language).toBe("es");
+    expect(feed.items.map((entry) => entry.id)).toEqual([
+      "https://example.test/opinion/nuevo",
+      "https://example.test/opinion/antiguo",
+    ]);
+  });
 });
 
 describe("generateCollectionFeeds", () => {
-  const { rss, atom } = generateCollectionFeeds(site, "opinion", "Opinión", [newer, older]);
+  const { rss, atom, json } = generateCollectionFeeds(site, "opinion", "Opinión", [newer, older]);
 
   it("etiqueta el canal con la colección y el sitio", () => {
     expect(rss).toContain("<title>Opinión · Alexendros &amp; Cía</title>");
@@ -110,6 +126,12 @@ describe("generateCollectionFeeds", () => {
     );
     expect(atom).toContain("<id>https://example.test/opinion</id>");
     expect(atom).toContain("<subtitle>Opinión — Opinión &lt;libre&gt;");
+  });
+
+  it("etiqueta el JSON Feed de la colección", () => {
+    const feed = JSON.parse(json) as { title: string; feed_url: string };
+    expect(feed.title).toBe("Opinión · Alexendros & Cía");
+    expect(feed.feed_url).toBe("https://example.test/feed-opinion.json");
   });
 
   it("preserva el orden recibido en los feeds de colección", () => {

@@ -139,8 +139,25 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
 
         {/* PWA: manifest + apple touch icon */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)" />
+        {/* Feeds: autodescubrimiento para lectores RSS/Atom/JSON */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Alexendros (RSS)"
+          href="/feed.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/atom+xml"
+          title="Alexendros (Atom)"
+          href="/feed.atom"
+        />
+        <link
+          rel="alternate"
+          type="application/feed+json"
+          title="Alexendros (JSON Feed)"
+          href="/feed.json"
+        />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -153,10 +170,10 @@ h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spaci
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/visualmanual/v0.2.0/components.css" />
 
-        {/* Pre-paint locale: read localStorage and set lang before paint */}
+        {/* Pre-paint locale: la ruta manda; nunca hereda `en` de localStorage en páginas ES. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var l=null;try{l=localStorage.getItem('ax-locale')}catch(e){};var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0||l==='en'){document.documentElement.lang='en'}}catch(e){}})()`,
+            __html: `(function(){try{var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0){document.documentElement.lang='en'}}catch(e){}})()`,
           }}
         />
         {/* Pre-paint banner offset: reserve nav space before first paint to avoid CLS */}

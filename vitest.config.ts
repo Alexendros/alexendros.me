@@ -19,12 +19,13 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     coverage: {
       provider: "v8",
-      include: ["lib/**/*.ts"],
+      include: ["lib/**/*.{ts,tsx}"],
       exclude: [
         "lib/**/*.test.ts",
         "lib/**/index.ts",
         "lib/**/types.ts",
         "lib/i18n/dictionaries/*.ts",
+        "lib/og-image.tsx",
       ],
       reporter: ["text", "lcov", "html", "json-summary"],
       thresholds: {

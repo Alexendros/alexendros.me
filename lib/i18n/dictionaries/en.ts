@@ -168,8 +168,10 @@ const en: TranslationDict = {
     sectionOpinion: "Opinion",
     shortcut: "Search (Ctrl/⌘K)",
     loadError: "Could not load the search index. Please try again later.",
+    retry: "Try again",
     loading: "Loading search index...",
     clear: "Clear search",
+    close: "Close search",
     pageTitle: "Search",
     pageLead:
       "Search the opinion articles. You can also open the search dialog with Ctrl/⌘K from any page.",
