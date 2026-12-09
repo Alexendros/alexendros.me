@@ -113,6 +113,7 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 ### Corregido
 
 - El fallback offline del service worker funciona en producción: Vercel sirve el export con URL limpia (`/offline`), así que el SW precachea y usa `/offline` además de `/offline.html` (caché `v5`). `/offline.html` redirige a `/offline` para clientes antiguos.
+- La página de respaldo deja de servirse sin estilos: `offline.css` propio y autocontenido, precacheado por el SW.
 
 </details>
 <!-- RELEASE_SECTION_END -->

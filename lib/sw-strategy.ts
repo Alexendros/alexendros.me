@@ -23,7 +23,7 @@ export const OFFLINE_URLS = ["/offline", "/offline.html"];
 export { CACHE_VERSION };
 
 /** Assets inmutables: cache-first. */
-export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
+export const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//, /^\/offline\.css$/];
 
 /** Feeds y search-index: network-first (frescura con respaldo). */
 export const DATA_PATTERNS = [

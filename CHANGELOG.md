@@ -18,6 +18,7 @@ y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 ### Corregido
 
 - El fallback offline del service worker funciona en producción: Vercel sirve el export con URL limpia (`/offline`), así que el SW precachea y usa `/offline` además de `/offline.html` (caché `v5`). `/offline.html` redirige a `/offline` para clientes antiguos.
+- La página de respaldo deja de servirse sin estilos: `offline.css` propio y autocontenido, precacheado por el SW.
 
 ## [0.19.2] — 2026-12-09 · corrección SEO
 

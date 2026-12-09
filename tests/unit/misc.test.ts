@@ -125,11 +125,15 @@ describe("sw-strategy", () => {
   });
 
   it("aplica cache-first a assets estáticos", () => {
-    for (const path of ["/_next/static/chunks/main.js", "/visualmanual/v0.2.0/tokens.css"]) {
+    for (const path of [
+      "/_next/static/chunks/main.js",
+      "/visualmanual/v0.2.0/tokens.css",
+      "/offline.css",
+    ]) {
       expect(selectStrategy(path, "no-cors")).toBe("static-cache-first");
       expect(selectStrategy(path, "navigate")).toBe("static-cache-first");
     }
-    expect(STATIC_PATTERNS).toHaveLength(2);
+    expect(STATIC_PATTERNS).toHaveLength(3);
   });
 
   it("usa network-first para datos y stale-while-revalidate al navegar", () => {
