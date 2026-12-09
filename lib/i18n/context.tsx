@@ -98,7 +98,7 @@ function getClientLocale(): Locale {
 
 function navigateForLocale(newLocale: Locale): boolean {
   // Vitest/jsdom exercises the localStorage path without full page navigation.
-  if (process.env.VITEST) return false;
+  if (process.env["VITEST"]) return false;
   const path = window.location.pathname;
   const search = window.location.search;
   const hash = window.location.hash;

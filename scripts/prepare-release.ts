@@ -232,9 +232,13 @@ function parseArgs(argv: string[]): Args {
     else if (t === "--check") a.check = true;
     else if (t === "--dry-run") a.dryRun = true;
     else if (t === "--allow-dirty") a.allowDirty = true;
-    else if (t === "--version") a.version = argv[++i];
-    else if (t === "--date") a.date = argv[++i];
-    else throw new Error(`Flag desconocido: ${t}`);
+    else if (t === "--version") {
+      const value = argv[++i];
+      if (value !== undefined) a.version = value;
+    } else if (t === "--date") {
+      const value = argv[++i];
+      if (value !== undefined) a.date = value;
+    } else throw new Error(`Flag desconocido: ${t}`);
   }
   if (a.write && a.check) throw new Error("--write y --check son excluyentes");
   return a;

@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 interface FeaturedProps {
   slug: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
   date: string;
   readingTime: number;
 }
@@ -39,7 +39,7 @@ export function OpinionFeatured({ slug, title, description, date, readingTime }:
 interface ArchiveItem {
   slug: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
   date: string;
   readingTime: number;
 }
