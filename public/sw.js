@@ -24,9 +24,9 @@ const CURRENT_CACHES = [STATIC_CACHE, PAGES_CACHE, DATA_CACHE];
 // local usan el fichero (`/offline.html`). Se precachean ambas y se usa la
 // primera disponible para no romper el fallback en ningún entorno.
 const OFFLINE_URLS = ["/offline", "/offline.html"];
-const PRECACHE_URLS = ["/", ...OFFLINE_URLS, "/manifest.json", "/icon.svg"];
+const PRECACHE_URLS = ["/", ...OFFLINE_URLS, "/offline.css", "/manifest.json", "/icon.svg"];
 
-const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//];
+const STATIC_PATTERNS = [/^\/_next\/static\//, /^\/visualmanual\//, /^\/offline\.css$/];
 const DATA_PATTERNS = [
   /^\/search-index\.json$/,
   /^\/feed(?:-[a-z0-9-]+)?\.(?:xml|atom|json)$/,
