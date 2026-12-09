@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllTags, getArticlesByTag, resolveTagLabel } from "@/lib/content/loader";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
+import { ItemListJsonLd } from "@/components/collection-json-ld";
 import { siteConfig } from "@/lib/site";
 import { slugifyTag, tagPath } from "@/lib/seo/tags";
 import { rootOgImageUrl } from "@/lib/seo/og";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
+import type { JsonLdLanguage } from "@/lib/seo/collection";
 import { LocaleLink } from "@/components/locale-link";
 import {
   TagPageHeader,
@@ -16,6 +18,7 @@ import {
 
 interface Props {
   params: Promise<{ tag: string }>;
+  locale?: JsonLdLanguage;
 }
 
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
@@ -58,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function TagPage({ params }: Props) {
+export default async function TagPage({ params, locale = "es" }: Props) {
   const { tag } = await params;
   const label = await resolveTagLabel(tag);
   if (!label) notFound();
@@ -67,15 +70,32 @@ export default async function TagPage({ params }: Props) {
   if (articles.length === 0) notFound();
 
   const path = tagPath(label);
+  const prefix = locale === "en" ? "/en" : "";
+  const pageUrl = `${siteConfig.url}${prefix}${path}`;
 
   return (
     <>
+      <ItemListJsonLd
+        id="tag-item-list-json-ld"
+        url={pageUrl}
+        name={`#${label}`}
+        description={
+          locale === "en" ? `Articles tagged #${label}.` : `Artículos etiquetados con #${label}.`
+        }
+        inLanguage={locale}
+        articles={articles.map((article) => ({
+          title: article.frontmatter.title,
+          url: `${siteConfig.url}${prefix}/${article.type}/${article.slug}`,
+          description: article.frontmatter.description,
+          date: article.frontmatter.date,
+        }))}
+      />
       <BreadcrumbJsonLd
         items={[
-          { name: "Etiquetas", href: `${siteConfig.url}/tags` },
+          { name: locale === "en" ? "Tags" : "Etiquetas", href: `${siteConfig.url}${prefix}/tags` },
           {
             name: `#${label}`,
-            href: `${siteConfig.url}${path}`,
+            href: pageUrl,
           },
         ]}
       />

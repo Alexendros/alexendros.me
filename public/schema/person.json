@@ -1,6 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://alexendros.me/#person",
   "name": "Alejandro Domingo Agustí",
   "alternateName": "Alexendros",
   "url": "https://alexendros.me",
