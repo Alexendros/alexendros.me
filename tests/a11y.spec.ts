@@ -27,7 +27,7 @@ function analyze(page: Page) {
         "label-content-name-mismatch": { enabled: true },
       },
     })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
     .analyze();
 }
 

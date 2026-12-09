@@ -25,7 +25,7 @@ for (const { name, path } of pages) {
       await page.waitForLoadState("networkidle");
 
       const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
         .analyze();
 
       expect(results.violations).toHaveLength(0);
