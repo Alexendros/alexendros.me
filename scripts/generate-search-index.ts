@@ -2,17 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { getContentCollection, getRawContent } from "@/lib/content/loader";
 import type { CollectionType } from "@/lib/content/types";
-
-interface SearchIndexItem {
-  slug: string;
-  type: CollectionType;
-  title: string;
-  description: string;
-  tags: string[];
-  content: string;
-  /** Absolute path for client-only search (no Schema.org SearchAction). */
-  url: string;
-}
+import type { SearchIndexItem } from "@/lib/schemas/search-index";
 
 function stripMarkdown(md: string): string {
   return md
