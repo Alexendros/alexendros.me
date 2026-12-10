@@ -104,23 +104,17 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.3</strong> (2026-12-09)</summary>
+<summary><strong>v0.19.4</strong> (2026-12-10)</summary>
 
-## [0.19.3] — 2026-12-09
-
-### Corregido
-
-- El fallback offline del service worker funciona en producción: Vercel sirve el export con URL limpia (`/offline`), así que el SW (caché `v5`) precachea y usa `/offline` además de `/offline.html`; `/offline.html` redirige a `/offline` para clientes antiguos.
-- La página de respaldo deja de servirse sin estilos: `offline.css` propio y autocontenido, precacheado y servido cache-first.
+## [0.19.4] — 2026-12-10 · rendimiento y docs
 
 ### Cambiado
 
-- Documentación: síntesis radical a 13 archivos .md (7 raíz + 7 docs/), purga de 7 directorios históricos y 10 archivos obsoletos, consolidación en docs/SECURITY.md, docs/guides.md, docs/runbooks.md, tests/README.md; migración DESIGN.md/STYLEGUIDE.md/ROADMAP.md a docs/; actualización AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md, README.md
+- La animación del h1 del hero pasa de opacidad a `transform`: con `opacity: 0` inicial Chrome no contaba el h1 como LCP hasta pasado el fundido (~0.7 s). La animación se declara ya en el CSS crítico inline.
 
-### Añadido
+### Corregido
 
-- Licencia propietaria en LICENSES/proprietary.txt y LICENSE; badge README actualizado a Proprietary
-- Eliminados .zed/ y .impeccable/
+- Enlace roto en `docs/runbooks.md` (`../guides.md` → `guides.md`).
 
 </details>
 <!-- RELEASE_SECTION_END -->

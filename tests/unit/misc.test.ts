@@ -146,6 +146,25 @@ describe("sw-strategy", () => {
   });
 });
 
+describe("hero: la animación no retrasa el LCP", () => {
+  const css = readFileSync("app/styles/components.css", "utf8");
+  const layout = readFileSync("app/layout.tsx", "utf8");
+
+  it("anima solo transform (una opacidad inicial 0 pospone el LCP del h1)", () => {
+    expect(css).toContain("animation: hero-rise");
+    const keyframes = /@keyframes hero-rise\s*\{([\s\S]*?)\n {2}\}/.exec(css)?.[1] ?? "";
+    expect(keyframes).toContain("translateY");
+    expect(keyframes).not.toMatch(/opacity\s*:/);
+  });
+
+  it("el CSS crítico inline usa la misma animación sin opacity", () => {
+    const inline = /@keyframes hero-rise\{([\s\S]*?)\}\s*@media/.exec(layout)?.[1] ?? "";
+    expect(inline).toContain("transform");
+    expect(inline).not.toMatch(/opacity\s*:/);
+    expect(layout).not.toContain("hero-fade-in");
+  });
+});
+
 describe("siteConfig", () => {
   it("publica el dominio canónico y el contacto", () => {
     expect(siteConfig.url).toBe("https://alexendros.me");

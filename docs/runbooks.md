@@ -14,7 +14,7 @@ branch protection ni org settings.
 
 ### Jobs `quality` / `test` / `build` / `smoke` en rojo
 
-1. Reproduzca en local los comandos del [job](../guides.md#jobs-del-pipeline-principal).
+1. Reproduzca en local los comandos del [job](guides.md#jobs-del-pipeline-principal).
 2. `quality` + format: `pnpm run format` y vuelva a `format:check`.
 3. `quality` + vercel: `pnpm run verify:vercel`.
 4. `test`: Vitest con cobertura 80%. Si falla, revise `vitest.config.ts` y el script `pnpm run test`.

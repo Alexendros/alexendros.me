@@ -833,9 +833,11 @@
     color: var(--muted-foreground);
   }
 
-  /* ── Hero h1 animación ───────────────────────────── */
+  /* ── Hero h1 animación ─────────────────────────────
+     Solo transform: si la opacidad arranca en 0, Chrome no cuenta el h1 como
+     LCP hasta que deja de ser transparente, y retrasa la métrica ~0.7 s. */
   .hero-animate {
-    animation: hero-fade-in 0.7s ease-out forwards;
+    animation: hero-rise 0.7s ease-out forwards;
   }
   .hero-tagline {
     font-size: var(--text-sm);
@@ -843,20 +845,17 @@
     font-style: italic;
   }
 
-  @keyframes hero-fade-in {
+  @keyframes hero-rise {
     from {
-      opacity: 0;
       transform: translateY(0.75rem);
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-animate {
       animation: none;
-      opacity: 1;
       transform: none;
     }
   }
