@@ -132,8 +132,9 @@ body{padding-top:var(--ax-banner-offset)}
 .mobile-only{display:block}@media(min-width:48rem){.mobile-only{display:none}}
 .segment{display:inline-flex;align-items:stretch;height:2rem;border:1px solid var(--ds-border, currentColor);border-radius:999px;background:transparent}.segment button{height:100%;min-height:0;padding:0 .75rem;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.8rem}.segment button[aria-pressed=true]{background:var(--ds-primary, var(--foreground));color:var(--ds-primary-foreground, var(--background))}
 h1.display,.hero h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;line-height:.98;text-wrap:balance;color:var(--ds-foreground, var(--ax-text-primary));-webkit-text-fill-color:var(--ds-foreground, var(--ax-text-primary));background:none}
-@keyframes hero-fade-in{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.hero-animate{animation:none;opacity:1;transform:none}}`,
+.hero-animate{animation:hero-rise .7s ease-out forwards}
+@keyframes hero-rise{from{transform:translateY(.75rem)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-animate{animation:none;transform:none}}`,
           }}
         />
 
