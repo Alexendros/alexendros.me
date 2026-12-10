@@ -55,6 +55,31 @@ for (const { name, path } of pages) {
   });
 }
 
+test.describe("a11y WCAG 2.1 AA · buscador (diálogo)", () => {
+  test("sin violaciones axe-core con resultados abiertos", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox").fill("soberania");
+    await page.getByRole("option").first().waitFor();
+
+    const results = await analyze(page);
+
+    if (results.violations.length > 0) {
+      const summary = results.violations
+        .map(
+          (v) =>
+            `[${v.impact}] ${v.id}: ${v.description}\n  Nodes: ${v.nodes.map((n) => n.target.join(", ")).join(" | ")}`,
+        )
+        .join("\n\n");
+      console.error(`Violations on search dialog:\n${summary}`);
+    }
+
+    expect(results.violations).toHaveLength(0);
+  });
+});
+
 test.describe("a11y WCAG 2.5.3 · contacto", () => {
   for (const path of ["/", "/en"]) {
     test(`el nombre accesible incluye el texto visible en ${path}`, async ({ page }) => {

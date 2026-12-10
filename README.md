@@ -104,19 +104,18 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.5</strong> (2026-12-10)</summary>
+<summary><strong>v0.19.6</strong> (2026-12-10)</summary>
 
-## [0.19.5] — 2026-12-10 · accesibilidad del buscador
+## [0.19.6] — 2026-12-10 · contraste del buscador
 
-### Cambiado
+### Corregido
 
-- El buscador implementa el patrón `combobox`/`listbox`: el campo anuncia el número de resultados, la lista se expone como opciones y la opción activa se mueve con las flechas (Enter abre el artículo).
-- El estado se anuncia en una sola región viva; antes la live region envolvía la lista y releía todos los resultados en cada pulsación.
+- Chips de etiquetas del buscador: `text-muted-foreground/60` daba 2.88:1 sobre el fondo del diálogo; ahora usan el color completo (≥4.5:1).
+- La opción del buscador llevaba `aria-label` solo con el título, de modo que el nombre accesible no contenía el texto visible (WCAG 2.5.3); se elimina y el nombre se deriva del contenido.
 
 ### Añadido
 
-- Runbook de auditoría manual con lector de pantalla (Orca, NVDA, VoiceOver) para home, artículo y buscador.
-- Test e2e del contrato combobox/listbox y de la navegación por teclado.
+- Test axe del diálogo del buscador con resultados abiertos.
 
 </details>
 <!-- RELEASE_SECTION_END -->
