@@ -26,6 +26,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const wasOpenRef = useRef(false);
   const openRef = useRef(open);
   const titleId = useId();
+  const listId = `${titleId}-results`;
+  const groupLabelId = `${titleId}-group`;
   const router = useRouter();
   const { t } = useI18n();
 
@@ -142,6 +144,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      aria-modal="true"
       className={cn(
         "search-dialog search-dialog__content ds-dialog",
         "fixed top-[15vh] left-1/2 z-[var(--ax-z-modal)] m-0 w-full max-w-lg -translate-x-1/2 p-0",
@@ -160,11 +163,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         <input
           ref={inputRef}
           type="text"
+          role="combobox"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("search.placeholder")}
           className="ds-input flex-1 bg-transparent text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]"
           aria-label={t("search.placeholder")}
+          aria-autocomplete="list"
+          aria-haspopup="listbox"
+          aria-expanded={opinionResults.length > 0}
+          aria-controls={opinionResults.length > 0 ? listId : undefined}
           aria-activedescendant={activeResultId}
           onKeyDown={onInputKeyDown}
           disabled={loadError}
@@ -192,9 +200,23 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         </button>
       </div>
 
-      <div className="overflow-y-auto max-h-[60vh] p-2" aria-live="polite">
+      <div className="overflow-y-auto max-h-[60vh] p-2">
+        {/* Una sola live region con el mensaje de estado: evita que el lector
+            relea la lista completa en cada pulsación. */}
+        <p role="status" className="sr-only">
+          {loading
+            ? t("search.loading")
+            : query.trim() && scored.length === 0
+              ? t("search.noResults").replace("{query}", query)
+              : query.trim() && scored.length > 0
+                ? t("search.results")
+                    .replace("{count}", String(scored.length))
+                    .replace("{query}", query)
+                : ""}
+        </p>
+
         {loading && (
-          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+          <p aria-hidden="true" className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.loading")}
           </p>
         )}
@@ -206,16 +228,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         )}
 
         {!loading && !loadError && query.trim() && scored.length === 0 && (
-          <p className="px-3 py-8 text-center text-sm text-muted-foreground">
+          <p aria-hidden="true" className="px-3 py-8 text-center text-sm text-muted-foreground">
             {t("search.noResults").replace("{query}", query)}
-          </p>
-        )}
-
-        {!loading && !loadError && query.trim() && scored.length > 0 && (
-          <p className="sr-only">
-            {t("search.results")
-              .replace("{count}", String(scored.length))
-              .replace("{query}", query)}
           </p>
         )}
 
@@ -225,51 +239,59 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           </p>
         )}
 
-        {opinionResults.length > 0 && (
+        {!loading && !loadError && opinionResults.length > 0 && (
           <div>
-            <p className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+            <p
+              id={groupLabelId}
+              className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground"
+            >
               {t("search.sectionOpinion")}
             </p>
-            {opinionResults.map(({ item }, index) => (
-              <button
-                key={`opinion-${item.slug}`}
-                type="button"
-                id={`${titleId}-result-${item.slug}`}
-                data-result-slug={item.slug}
-                data-active={index === selectedIndex ? "true" : undefined}
-                tabIndex={-1}
-                onClick={() => handleSelect(item.slug, item.type)}
-                className={cn(
-                  "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
-                  "transition-colors duration-100",
-                  "hover:bg-muted focus-visible:bg-muted",
-                  index === selectedIndex && "bg-muted",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
-                )}
-              >
-                <div className="flex items-center gap-2">
-                  <FileText className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span className="font-medium text-foreground text-sm">
-                    {highlightMatches(item.title, query)}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground line-clamp-1">
-                  {highlightMatches(contentSnippet(item.content, query), query)}
-                </p>
-                {item.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex text-[10px] font-mono text-muted-foreground/60"
-                      >
-                        #{highlightMatches(tag, query)}
-                      </span>
-                    ))}
+            <div role="listbox" id={listId} aria-labelledby={groupLabelId}>
+              {opinionResults.map(({ item }, index) => (
+                <button
+                  key={`opinion-${item.slug}`}
+                  type="button"
+                  role="option"
+                  aria-selected={index === selectedIndex}
+                  aria-label={item.title}
+                  id={`${titleId}-result-${item.slug}`}
+                  data-result-slug={item.slug}
+                  data-active={index === selectedIndex ? "true" : undefined}
+                  tabIndex={-1}
+                  onClick={() => handleSelect(item.slug, item.type)}
+                  className={cn(
+                    "flex w-full flex-col gap-1 [border-radius:var(--ax-radius-md)] px-3 py-2.5 text-left",
+                    "transition-colors duration-100",
+                    "hover:bg-muted focus-visible:bg-muted",
+                    index === selectedIndex && "bg-muted",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ax-ring)]",
+                  )}
+                >
+                  <div className="flex items-center gap-2">
+                    <FileText className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="font-medium text-foreground text-sm">
+                      {highlightMatches(item.title, query)}
+                    </span>
                   </div>
-                )}
-              </button>
-            ))}
+                  <p className="text-xs text-muted-foreground line-clamp-1">
+                    {highlightMatches(contentSnippet(item.content, query), query)}
+                  </p>
+                  {item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex text-[10px] font-mono text-muted-foreground/60"
+                        >
+                          #{highlightMatches(tag, query)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
