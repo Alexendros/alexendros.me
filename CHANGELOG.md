@@ -13,6 +13,16 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.19.4] — 2026-12-10 · rendimiento y docs
+
+### Cambiado
+
+- La animación del h1 del hero pasa de opacidad a `transform`: con `opacity: 0` inicial Chrome no contaba el h1 como LCP hasta pasado el fundido (~0.7 s). La animación se declara ya en el CSS crítico inline.
+
+### Corregido
+
+- Enlace roto en `docs/runbooks.md` (`../guides.md` → `guides.md`).
+
 ## [0.19.3] — 2026-12-09
 
 ### Corregido
