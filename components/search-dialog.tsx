@@ -254,7 +254,6 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   type="button"
                   role="option"
                   aria-selected={index === selectedIndex}
-                  aria-label={item.title}
                   id={`${titleId}-result-${item.slug}`}
                   data-result-slug={item.slug}
                   data-active={index === selectedIndex ? "true" : undefined}
@@ -282,7 +281,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="inline-flex text-[10px] font-mono text-muted-foreground/60"
+                          className="inline-flex text-[10px] font-mono text-muted-foreground"
                         >
                           #{highlightMatches(tag, query)}
                         </span>

@@ -13,6 +13,17 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [Unreleased] · contraste del buscador
+
+### Corregido
+
+- Chips de etiquetas del buscador: `text-muted-foreground/60` daba 2.88:1 sobre el fondo del diálogo; ahora usan el color completo (≥4.5:1).
+- La opción del buscador llevaba `aria-label` solo con el título, de modo que el nombre accesible no contenía el texto visible (WCAG 2.5.3); se elimina y el nombre se deriva del contenido.
+
+### Añadido
+
+- Test axe del diálogo del buscador con resultados abiertos.
+
 ## [0.19.5] — 2026-12-10 · accesibilidad del buscador
 
 ### Cambiado
