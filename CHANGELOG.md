@@ -13,6 +13,18 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.19.5] — 2026-12-10 · accesibilidad del buscador
+
+### Cambiado
+
+- El buscador implementa el patrón `combobox`/`listbox`: el campo anuncia el número de resultados, la lista se expone como opciones y la opción activa se mueve con las flechas (Enter abre el artículo).
+- El estado se anuncia en una sola región viva; antes la live region envolvía la lista y releía todos los resultados en cada pulsación.
+
+### Añadido
+
+- Runbook de auditoría manual con lector de pantalla (Orca, NVDA, VoiceOver) para home, artículo y buscador.
+- Test e2e del contrato combobox/listbox y de la navegación por teclado.
+
 ## [0.19.4] — 2026-12-10 · rendimiento y docs
 
 ### Cambiado

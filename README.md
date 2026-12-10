@@ -104,17 +104,19 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.4</strong> (2026-12-10)</summary>
+<summary><strong>v0.19.5</strong> (2026-12-10)</summary>
 
-## [0.19.4] — 2026-12-10 · rendimiento y docs
+## [0.19.5] — 2026-12-10 · accesibilidad del buscador
 
 ### Cambiado
 
-- La animación del h1 del hero pasa de opacidad a `transform`: con `opacity: 0` inicial Chrome no contaba el h1 como LCP hasta pasado el fundido (~0.7 s). La animación se declara ya en el CSS crítico inline.
+- El buscador implementa el patrón `combobox`/`listbox`: el campo anuncia el número de resultados, la lista se expone como opciones y la opción activa se mueve con las flechas (Enter abre el artículo).
+- El estado se anuncia en una sola región viva; antes la live region envolvía la lista y releía todos los resultados en cada pulsación.
 
-### Corregido
+### Añadido
 
-- Enlace roto en `docs/runbooks.md` (`../guides.md` → `guides.md`).
+- Runbook de auditoría manual con lector de pantalla (Orca, NVDA, VoiceOver) para home, artículo y buscador.
+- Test e2e del contrato combobox/listbox y de la navegación por teclado.
 
 </details>
 <!-- RELEASE_SECTION_END -->

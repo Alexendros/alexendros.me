@@ -83,3 +83,42 @@ Para correcciones críticas en una versión publicada:
 ### Changelog
 
 El `CHANGELOG.md` de raíz sigue el formato [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/), y el proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/). Cada release publica también su sección en GitHub Releases como mirror público.
+
+---
+
+## 4. Auditoría manual con lector de pantalla
+
+### Propósito
+
+Completar lo que axe-core y el árbol de accesibilidad no pueden medir: locución
+real, verbosidad, orden de lectura y anuncios dinámicos. Se ejecuta sobre
+producción (`https://alexendros.me`) después de cada release que toque UI.
+
+### Rutas y recorrido
+
+1. **Home**: Tab desde el inicio (skip link), logo, navegación, tema e idioma,
+   aviso anti-monetización y hero. Compruebe que se anuncia el `h1` una vez y
+   que los botones de icono dicen qué hacen.
+2. **Artículo** `/opinion/soberania-digital`: índice («En este artículo»),
+   progreso de lectura, botones «Copiar enlace de la sección», «Modo lectura» y
+   «Compartir artículo». El cuerpo debe anunciarse en español.
+3. **Buscador** (Ctrl/⌘K): al abrir, el foco entra en el campo y se anuncia como
+   combobox; al escribir, la opción activa y el número de resultados; flechas
+   abajo/arriba mueven la opción; Enter abre el artículo; Escape cierra.
+
+### Qué comprobar en cada punto
+
+- El nombre accesible coincide con el texto visible (WCAG 2.5.3).
+- Los cambios de estado se anuncian una sola vez, sin repetir listas.
+- Ningún control queda sin nombre ni fuera del orden de tabulación.
+- El foco visible no se pierde tras cerrar diálogos o menús.
+
+### Lectores
+
+- **Orca** (Linux): `orca --replace`; interrumpir con `Orca+Espacio`.
+- **NVDA** (Windows): `nvda`; modo navegación con `flechas`, modo foco con `Enter`.
+- **VoiceOver** (macOS/iOS): `Cmd+F5` o gestos; rotor con `VO+U`.
+
+Anote hallazgos como issues con ruta, lector y versión. Los automatismos
+(`axe` en `pnpm run test:a11y`, `tests/search-dialog-a11y.spec.ts` y la pasada de
+teclado/AX) son el mínimo; este runbook es la verificación humana.
