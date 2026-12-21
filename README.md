@@ -104,18 +104,13 @@ Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades:
 
 <!-- RELEASE_SECTION_START -->
 <details>
-<summary><strong>v0.19.6</strong> (2026-12-10)</summary>
+<summary><strong>v0.19.7</strong> (2026-12-21)</summary>
 
-## [0.19.6] — 2026-12-10 · contraste del buscador
+## [0.19.7] — 2026-12-21
 
-### Corregido
+### Seguridad
 
-- Chips de etiquetas del buscador: `text-muted-foreground/60` daba 2.88:1 sobre el fondo del diálogo; ahora usan el color completo (≥4.5:1).
-- La opción del buscador llevaba `aria-label` solo con el título, de modo que el nombre accesible no contenía el texto visible (WCAG 2.5.3); se elimina y el nombre se deriva del contenido.
-
-### Añadido
-
-- Test axe del diálogo del buscador con resultados abiertos.
+- Override de `vite` a `>=8.1.7` (CVE-2026-140097 / GHSA-p4f5-76q4-ffq7).
 
 </details>
 <!-- RELEASE_SECTION_END -->
