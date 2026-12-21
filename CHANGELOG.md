@@ -13,6 +13,12 @@ Todos los cambios destacables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto se adhiere a [SemVer 2.0.0](https://semver.org/lang/es/).
 
+## [0.19.7] — 2026-12-21
+
+### Seguridad
+
+- Override de `vite` a `>=8.1.7` (CVE-2026-140097 / GHSA-p4f5-76q4-ffq7).
+
 ## [0.19.6] — 2026-12-10 · contraste del buscador
 
 ### Corregido
